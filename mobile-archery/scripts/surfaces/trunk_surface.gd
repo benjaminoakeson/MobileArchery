@@ -42,14 +42,14 @@ func rebuild() -> void:
 	_top = -INF
 	if not is_inside_tree() or not is_instance_valid(trees):
 		return
-	var to_local := global_transform.affine_inverse()
+	var to_surface := global_transform.affine_inverse()
 	for tree: MeshInstance3D in trees.find_children("*", "MeshInstance3D", true, false):
-		_add_trunk(to_local * tree.global_transform)
+		_add_trunk(to_surface * tree.global_transform)
 	for group: MultiMeshInstance3D in trees.find_children("*", "MultiMeshInstance3D", true, false):
 		if group.multimesh == null:
 			continue
 		for i in group.multimesh.instance_count:
-			_add_trunk(to_local * group.global_transform * group.multimesh.get_instance_transform(i))
+			_add_trunk(to_surface * group.global_transform * group.multimesh.get_instance_transform(i))
 
 
 func get_trunk_count() -> int:
