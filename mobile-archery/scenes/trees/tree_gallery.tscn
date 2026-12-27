@@ -1,0 +1,130 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/trees/tree_patch.gd" id="patch"]
+[ext_resource type="Material" path="res://shaders/forest_sky/forest_sky.tres" id="sky"]
+[ext_resource type="Material" path="res://materials/ground/grass.tres" id="grass"]
+[ext_resource type="PackedScene" path="res://models/trees/oak_1.glb" id="oak_1"]
+[ext_resource type="PackedScene" path="res://models/trees/oak_2.glb" id="oak_2"]
+[ext_resource type="PackedScene" path="res://models/trees/maple_1.glb" id="maple_1"]
+[ext_resource type="PackedScene" path="res://models/trees/maple_2.glb" id="maple_2"]
+[ext_resource type="PackedScene" path="res://models/trees/cherry_1.glb" id="cherry_1"]
+[ext_resource type="PackedScene" path="res://models/trees/cherry_2.glb" id="cherry_2"]
+[ext_resource type="PackedScene" path="res://models/trees/birch_1.glb" id="birch_1"]
+[ext_resource type="PackedScene" path="res://models/trees/birch_2.glb" id="birch_2"]
+[ext_resource type="PackedScene" path="res://models/trees/willow_1.glb" id="willow_1"]
+[ext_resource type="PackedScene" path="res://models/trees/willow_2.glb" id="willow_2"]
+[ext_resource type="PackedScene" path="res://models/trees/pine_1.glb" id="pine_1"]
+[ext_resource type="PackedScene" path="res://models/trees/pine_2.glb" id="pine_2"]
+[ext_resource type="PackedScene" path="res://models/trees/pine_snowy_1.glb" id="pine_snowy_1"]
+[ext_resource type="PackedScene" path="res://models/trees/pine_snowy_2.glb" id="pine_snowy_2"]
+[ext_resource type="PackedScene" path="res://models/trees/cypress_1.glb" id="cypress_1"]
+[ext_resource type="PackedScene" path="res://models/trees/cypress_2.glb" id="cypress_2"]
+[ext_resource type="PackedScene" path="res://models/trees/palm_1.glb" id="palm_1"]
+[ext_resource type="PackedScene" path="res://models/trees/palm_2.glb" id="palm_2"]
+[ext_resource type="PackedScene" path="res://models/trees/acacia_1.glb" id="acacia_1"]
+[ext_resource type="PackedScene" path="res://models/trees/acacia_2.glb" id="acacia_2"]
+[ext_resource type="PackedScene" path="res://models/trees/dead_1.glb" id="dead_1"]
+[ext_resource type="PackedScene" path="res://models/trees/dead_2.glb" id="dead_2"]
+
+[sub_resource type="Sky" id="Sky"]
+sky_material = ExtResource("sky")
+
+[sub_resource type="Environment" id="Environment"]
+background_mode = 2
+sky = SubResource("Sky")
+ambient_light_source = 3
+
+[sub_resource type="PlaneMesh" id="Ground"]
+material = ExtResource("grass")
+size = Vector2(200, 200)
+
+[node name="TreeGallery" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.8660254, -0.3213938, 0.38302222, 0, 0.76604444, 0.6427876, -0.5, -0.55667037, 0.66341394, 0, 0, 0)
+
+[node name="Ground" type="MeshInstance3D" parent="."]
+mesh = SubResource("Ground")
+
+[node name="Camera" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 26)
+keep_aspect = 0
+fov = 60.0
+
+[node name="Species" type="Node3D" parent="."]
+
+[node name="Oak1" parent="Species" instance=ExtResource("oak_1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 0, 0)
+
+[node name="Oak2" parent="Species" instance=ExtResource("oak_2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 0, -9)
+
+[node name="Maple1" parent="Species" instance=ExtResource("maple_1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32, 0, 0)
+
+[node name="Maple2" parent="Species" instance=ExtResource("maple_2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32, 0, -9)
+
+[node name="Cherry1" parent="Species" instance=ExtResource("cherry_1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 0, 0)
+
+[node name="Cherry2" parent="Species" instance=ExtResource("cherry_2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 0, -9)
+
+[node name="Birch1" parent="Species" instance=ExtResource("birch_1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0, 0)
+
+[node name="Birch2" parent="Species" instance=ExtResource("birch_2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0, -9)
+
+[node name="Willow1" parent="Species" instance=ExtResource("willow_1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 0)
+
+[node name="Willow2" parent="Species" instance=ExtResource("willow_2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -9)
+
+[node name="Pine1" parent="Species" instance=ExtResource("pine_1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Pine2" parent="Species" instance=ExtResource("pine_2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -9)
+
+[node name="PineSnowy1" parent="Species" instance=ExtResource("pine_snowy_1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 0)
+
+[node name="PineSnowy2" parent="Species" instance=ExtResource("pine_snowy_2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -9)
+
+[node name="Cypress1" parent="Species" instance=ExtResource("cypress_1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 0)
+
+[node name="Cypress2" parent="Species" instance=ExtResource("cypress_2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, -9)
+
+[node name="Palm1" parent="Species" instance=ExtResource("palm_1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 0)
+
+[node name="Palm2" parent="Species" instance=ExtResource("palm_2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, -9)
+
+[node name="Acacia1" parent="Species" instance=ExtResource("acacia_1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0, 0)
+
+[node name="Acacia2" parent="Species" instance=ExtResource("acacia_2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0, -9)
+
+[node name="Dead1" parent="Species" instance=ExtResource("dead_1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, 0)
+
+[node name="Dead2" parent="Species" instance=ExtResource("dead_2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, -9)
+
+[node name="Forest" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -58)
+script = ExtResource("patch")
+trees = Array[PackedScene]([ExtResource("oak_1"), ExtResource("oak_2"), ExtResource("birch_1"), ExtResource("birch_2"), ExtResource("pine_1"), ExtResource("pine_2"), ExtResource("maple_1"), ExtResource("maple_2")])
+count = 400
+size = Vector2(120, 80)
