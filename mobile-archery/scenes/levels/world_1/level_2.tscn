@@ -25,6 +25,7 @@
 [ext_resource type="Script" uid="uid://2lif4qj0j8ly" path="res://scripts/currency/currency_data.gd" id="23_l47vo"]
 [ext_resource type="Resource" path="res://resources/currency/gold_coin.tres" id="24_s3dds"]
 [ext_resource type="Resource" path="res://resources/currency/gold_bar.tres" id="25_qapmu"]
+[ext_resource type="Script" path="res://scripts/currency/currency_collector.gd" id="40_collector"]
 
 [sub_resource type="Sky" id="Sky_gt1ig"]
 sky_material = ExtResource("12_nob5f")
@@ -34,7 +35,7 @@ background_mode = 2
 sky = SubResource("Sky_gt1ig")
 ambient_light_source = 3
 
-[node name="Level2" type="Node3D" unique_id=1165374548 node_paths=PackedStringArray("player", "arrow_system", "preview_camera", "shot_round", "results_camera", "currency_spray")]
+[node name="Level2" type="Node3D" unique_id=1165374548 node_paths=PackedStringArray("player", "arrow_system", "preview_camera", "shot_round", "results_camera", "currency_spray", "currency_collector")]
 physics_interpolation_mode = 2
 script = ExtResource("1_vxvcx")
 player = NodePath("Player")
@@ -43,6 +44,7 @@ preview_camera = NodePath("PreviewCamera")
 shot_round = NodePath("ShotRound")
 results_camera = NodePath("ResultsCamera")
 currency_spray = NodePath("CurrencySpray")
+currency_collector = NodePath("CurrencyCollector")
 
 [node name="SimulationClock" type="Node" parent="." unique_id=106800713]
 script = ExtResource("2_fn0hq")
@@ -176,6 +178,11 @@ physics_interpolation_mode = 1
 script = ExtResource("22_53twn")
 clock = NodePath("../SimulationClock")
 currencies = Array[ExtResource("23_l47vo")]([ExtResource("24_s3dds"), ExtResource("25_qapmu")])
+
+[node name="CurrencyCollector" type="Node" parent="." node_paths=PackedStringArray("clock", "spray")]
+script = ExtResource("40_collector")
+clock = NodePath("../SimulationClock")
+spray = NodePath("../CurrencySpray")
 
 [connection signal="arrow_landed" from="ArrowSystem" to="HUD/ShotResult" method="show_landing"]
 [connection signal="arrow_landed" from="ArrowSystem" to="HitSound" method="play_hit"]

@@ -3,6 +3,9 @@ extends Node3D
 ## Pays out points as currency that sprays out of the back of an arrow and piles up on the ground.
 ## Visual only, and slows and pauses with the game. Pieces are pooled.
 
+## A piece has come to rest. It stays there unless it is taken out.
+signal landed(item: CurrencyItem)
+
 @export var clock: SimulationClock
 ## What it pays with. An amount is paid with the most valuable pieces that fit in it, so this needs
 ## one with a value of 1.
@@ -27,6 +30,14 @@ extends Node3D
 ## Compared to normal gravity. Less keeps pieces in the air for longer.
 @export_range(0.05, 2.0, 0.05) var fall_scale: float = 0.65
 
+@export_group("Landing")
+## A piece slower than this counts as lying still.
+@export_range(0.01, 2.0, 0.01, "suffix:m/s") var still_speed: float = 0.15
+## Time a piece has to lie still to count as landed.
+@export_range(0.05, 3.0, 0.05, "suffix:s") var rest_time: float = 0.25
+## Counts as landed after this long, even if it still rolls.
+@export_range(0.5, 20.0, 0.5, "suffix:s") var longest_fall_time: float = 4.0
+
 @export_group("Clearing")
 ## Time to shrink away when the pieces are cleared.
 @export_range(0.01, 5.0, 0.01, "suffix:s") var shrink_time: float = 0.3
@@ -34,8 +45,6 @@ extends Node3D
 ## The unused pieces of each of the currencies.
 var _pools: Array[Array] = []
 var _used: Array[CurrencyItem] = []
-## Which of the currencies each used piece is.
-var _used_kinds: PackedInt32Array = []
 var _random := RandomNumberGenerator.new()
 var _shrink_left: float = 0.0
 var _is_clearing: bool = false
@@ -71,11 +80,17 @@ func _process(delta: float) -> void:
 		for item in _used:
 			item.set_model_size(item_size * _shrink_left / shrink_time)
 		return
-	var is_waiting := false
-	for item in _used:
-		is_waiting = item.wait(time, _get_speed()) or is_waiting
-	# From here on the physics engine does the rest.
-	if not is_waiting:
+	var is_busy := false
+	# Backward, because a piece that lands can be taken out.
+	for i in range(_used.size() - 1, -1, -1):
+		var item := _used[i]
+		if item.wait(time, _get_speed()):
+			is_busy = true
+		elif item.check_landed(time, still_speed, rest_time, longest_fall_time):
+			landed.emit(item)
+		elif not item.has_landed():
+			is_busy = true
+	if not is_busy:
 		set_process(false)
 
 
@@ -116,6 +131,21 @@ func pay(amount: int, arrow: Arrow) -> void:
 		set_process(true)
 
 
+## Hands over a piece, which then isn't cleared with the others. Give it back with put_back().
+func take_out(item: CurrencyItem) -> void:
+	_used.erase(item)
+
+
+## Puts away a piece that was taken out, to be used again.
+func put_back(item: CurrencyItem) -> void:
+	item.put_away()
+	_pools[item.kind].append(item)
+
+
+func get_value(item: CurrencyItem) -> int:
+	return currencies[item.kind].value
+
+
 ## Takes all pieces away, shrinking first unless it should happen at once.
 func clear(is_instant: bool = false) -> void:
 	if not is_instant and not _used.is_empty():
@@ -124,11 +154,9 @@ func clear(is_instant: bool = false) -> void:
 			_shrink_left = shrink_time
 			set_process(true)
 		return
-	for i in _used.size():
-		_used[i].put_away()
-		_pools[_used_kinds[i]].append(_used[i])
+	for item in _used:
+		put_back(item)
 	_used.clear()
-	_used_kinds.clear()
 	_is_clearing = false
 	set_process(false)
 
@@ -137,7 +165,6 @@ func _take_item(kind: int) -> void:
 	var item: CurrencyItem = _create_item(kind) if _pools[kind].is_empty() else _pools[kind].pop_back()
 	if item != null:
 		_used.append(item)
-		_used_kinds.append(kind)
 
 
 func _create_item(kind: int) -> CurrencyItem:
@@ -149,6 +176,7 @@ func _create_item(kind: int) -> CurrencyItem:
 		return null
 	if currencies[kind].material != null:
 		item.set_material(currencies[kind].material)
+	item.kind = kind
 	add_child(item)
 	return item
 

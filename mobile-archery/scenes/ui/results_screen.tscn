@@ -12,6 +12,7 @@
 [ext_resource type="AudioStream" path="res://sounds/mega_high_score.wav" id="s_mega_high"]
 [ext_resource type="AudioStream" path="res://sounds/super_mega_hyper_score.wav" id="s_super_mega_hyper"]
 [ext_resource type="AudioStream" path="res://sounds/perfect_score.wav" id="s_perfect"]
+[ext_resource type="PackedScene" path="res://scenes/ui/wallet_display.tscn" id="6_wallet"]
 
 [sub_resource type="Gradient" id="Gradient_shade"]
 offsets = PackedFloat32Array(0, 0.22, 0.45)
@@ -64,7 +65,7 @@ minimum_score = 30
 sound = ExtResource("s_perfect")
 volume_db = -1.5
 
-[node name="ResultsScreen" type="Control" node_paths=PackedStringArray("total_label", "points_label", "score_sounds", "button", "content")]
+[node name="ResultsScreen" type="Control" node_paths=PackedStringArray("total_label", "points_label", "score_sounds", "wallet_display", "button", "content")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -77,6 +78,7 @@ script = ExtResource("1_results")
 total_label = NodePath("SafeArea/Header/Score/Total")
 points_label = NodePath("Points")
 score_sounds = NodePath("ScoreSounds")
+wallet_display = NodePath("SafeArea/WalletCorner/Wallet")
 button = NodePath("SafeArea/Menu")
 content = NodePath("SafeArea")
 slide = Vector2(0, -220)
@@ -139,6 +141,17 @@ size_flags_horizontal = 4
 size_flags_vertical = 8
 focus_mode = 0
 text = "Menu"
+
+[node name="WalletCorner" type="MarginContainer" parent="SafeArea"]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+mouse_filter = 2
+theme_override_constants/margin_right = -40
+theme_override_constants/margin_bottom = 210
+
+[node name="Wallet" parent="SafeArea/WalletCorner" instance=ExtResource("6_wallet")]
+layout_mode = 2
 
 [node name="Points" type="Label" parent="."]
 layout_mode = 0

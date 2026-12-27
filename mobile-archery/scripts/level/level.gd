@@ -5,6 +5,8 @@ extends Node3D
 
 ## The round is over, with the points of every shot in order.
 signal round_finished(shot_points: PackedInt32Array)
+## Paid out currency worth this much has reached its goal on the screen.
+signal currency_collected(value: int)
 
 enum State { PREVIEW, STARTING, ROUND, FINISHED }
 
@@ -16,6 +18,8 @@ enum State { PREVIEW, STARTING, ROUND, FINISHED }
 @export var results_camera: ResultsCamera
 ## Pays out the points of a round. Leave empty for no currency.
 @export var currency_spray: CurrencySpray
+## Brings the currency to a goal on the screen. Leave empty to let it lie on the ground.
+@export var currency_collector: CurrencyCollector
 
 var _state := State.FINISHED
 
@@ -27,6 +31,8 @@ func _ready() -> void:
 	preview_camera.handed_over.connect(_begin_round)
 	shot_round.last_shot_fired.connect(_on_last_shot_fired)
 	shot_round.finished.connect(_on_round_finished)
+	if currency_collector != null:
+		currency_collector.collected.connect(currency_collected.emit)
 	_begin_round()
 
 
@@ -57,6 +63,16 @@ func start_round() -> bool:
 func pay_shot(shot: int) -> void:
 	if currency_spray != null and _state == State.FINISHED:
 		currency_spray.pay(shot_round.get_points(shot), shot_round.get_arrow(shot))
+
+
+func pays_currency() -> bool:
+	return currency_spray != null
+
+
+## Sets where on the screen the currency of a round is brought to.
+func set_currency_goal(goal: Control) -> void:
+	if currency_collector != null:
+		currency_collector.goal = goal
 
 
 func _begin_round() -> void:

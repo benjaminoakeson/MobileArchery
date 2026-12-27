@@ -10,6 +10,7 @@ signal shot_shown(shot: int)
 ## Shows the points of one shot. Placed freely, so it can't be inside a container.
 @export var points_label: Label
 @export var score_sounds: ScoreSoundPlayer
+@export var wallet_display: WalletDisplay
 
 @export_group("Counting")
 ## Pause before the first shot, while the camera moves to the target.
@@ -43,7 +44,7 @@ var _shots_shown: int = 0
 func _ready() -> void:
 	super()
 	set_process_unhandled_input(false)
-	if total_label == null or points_label == null or score_sounds == null:
+	if total_label == null or points_label == null or score_sounds == null or wallet_display == null:
 		push_error("%s is missing parts." % get_path())
 		return
 	total_label.offset_transform_enabled = true

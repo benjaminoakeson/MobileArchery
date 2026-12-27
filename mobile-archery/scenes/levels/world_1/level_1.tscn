@@ -37,6 +37,7 @@
 [ext_resource type="Script" uid="uid://devkng6iaf5do" path="res://addons/proton_scatter/src/shapes/box_shape.gd" id="35_8dfrm"]
 [ext_resource type="Script" uid="uid://d4nvtbotwrdim" path="res://scripts/surfaces/trunk_surface.gd" id="36_hcwvd"]
 [ext_resource type="Resource" path="res://resources/wood_surface.tres" id="37_p1v0d"]
+[ext_resource type="Script" path="res://scripts/currency/currency_collector.gd" id="40_collector"]
 
 [sub_resource type="Sky" id="Sky_gt1ig"]
 sky_material = ExtResource("8_1dnv2")
@@ -81,7 +82,7 @@ size = Vector3(236.17787, 4, 259.06308)
 script = ExtResource("35_8dfrm")
 size = Vector3(17, 8, 34.4273)
 
-[node name="Level1" type="Node3D" unique_id=1165374548 node_paths=PackedStringArray("player", "arrow_system", "preview_camera", "shot_round", "results_camera", "currency_spray")]
+[node name="Level1" type="Node3D" unique_id=1165374548 node_paths=PackedStringArray("player", "arrow_system", "preview_camera", "shot_round", "results_camera", "currency_spray", "currency_collector")]
 physics_interpolation_mode = 2
 script = ExtResource("15_level")
 player = NodePath("Player")
@@ -90,6 +91,7 @@ preview_camera = NodePath("PreviewCamera")
 shot_round = NodePath("ShotRound")
 results_camera = NodePath("ResultsCamera")
 currency_spray = NodePath("CurrencySpray")
+currency_collector = NodePath("CurrencyCollector")
 
 [node name="SimulationClock" type="Node" parent="." unique_id=106800713]
 script = ExtResource("1_rus1i")
@@ -223,6 +225,11 @@ physics_interpolation_mode = 1
 script = ExtResource("21_mivmh")
 clock = NodePath("../SimulationClock")
 currencies = Array[ExtResource("22_vsmon")]([ExtResource("29_p1v0d"), ExtResource("30_tulfa")])
+
+[node name="CurrencyCollector" type="Node" parent="." node_paths=PackedStringArray("clock", "spray")]
+script = ExtResource("40_collector")
+clock = NodePath("../SimulationClock")
+spray = NodePath("../CurrencySpray")
 
 [node name="Oaks" type="Node3D" parent="." unique_id=1320671982]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -48)
