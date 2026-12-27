@@ -1,0 +1,69 @@
+class_name Level
+extends Node3D
+## Root of a level. Moves between its preview and a round of shots.
+## Run on its own, without a menu, it goes straight into a round and keeps starting new ones.
+
+## The round is over, with the points of every shot in order.
+signal round_finished(shot_points: PackedInt32Array)
+
+enum State { PREVIEW, STARTING, ROUND, FINISHED }
+
+@export var player: Player
+@export var arrow_system: ArrowSystem
+@export var preview_camera: PreviewCamera
+@export var shot_round: ShotRound
+## Shows the target after a round. Leave empty to stay at the player's view.
+@export var results_camera: ResultsCamera
+
+var _state := State.FINISHED
+
+
+func _ready() -> void:
+	if player == null or arrow_system == null or preview_camera == null or shot_round == null:
+		push_error("%s is missing parts." % get_path())
+		return
+	preview_camera.handed_over.connect(_begin_round)
+	shot_round.last_shot_fired.connect(_on_last_shot_fired)
+	shot_round.finished.connect(_on_round_finished)
+	_begin_round()
+
+
+## Shows the level from behind the player, cleared of earlier shots. Glides there unless it should cut.
+func show_preview(is_cut: bool = false) -> void:
+	_state = State.PREVIEW
+	player.active = false
+	shot_round.stop()
+	if results_camera != null:
+		results_camera.stop()
+	preview_camera.show_view(is_cut)
+	player.reset_aim()
+	arrow_system.clear()
+
+
+## Flies from the preview to the player and starts the round. Returns false outside the preview.
+func start_round() -> bool:
+	if _state != State.PREVIEW:
+		return false
+	_state = State.STARTING
+	preview_camera.hand_over(player.camera)
+	return true
+
+
+func _begin_round() -> void:
+	_state = State.ROUND
+	shot_round.begin()
+	player.active = true
+
+
+func _on_last_shot_fired() -> void:
+	player.active = false
+
+
+func _on_round_finished(shot_points: PackedInt32Array) -> void:
+	_state = State.FINISHED
+	if round_finished.get_connections().is_empty():
+		_begin_round()
+		return
+	if results_camera != null:
+		results_camera.show_view()
+	round_finished.emit(shot_points)

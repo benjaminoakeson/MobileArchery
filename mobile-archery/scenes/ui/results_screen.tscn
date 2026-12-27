@@ -1,0 +1,154 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/menu/results_screen.gd" id="1_results"]
+[ext_resource type="Script" path="res://scripts/menu/safe_area.gd" id="2_safe"]
+[ext_resource type="Theme" path="res://resources/menu_theme.tres" id="3_theme"]
+[ext_resource type="Script" path="res://scripts/audio/score_sound_player.gd" id="4_player"]
+[ext_resource type="Script" path="res://scripts/audio/score_sound.gd" id="5_sound"]
+[ext_resource type="AudioStream" path="res://sounds/low_score.wav" id="s_low"]
+[ext_resource type="AudioStream" path="res://sounds/mid_score.wav" id="s_mid"]
+[ext_resource type="AudioStream" path="res://sounds/high_score.wav" id="s_high"]
+[ext_resource type="AudioStream" path="res://sounds/super_high_score.wav" id="s_super_high"]
+[ext_resource type="AudioStream" path="res://sounds/mega_high_score.wav" id="s_mega_high"]
+[ext_resource type="AudioStream" path="res://sounds/super_mega_hyper_score.wav" id="s_super_mega_hyper"]
+[ext_resource type="AudioStream" path="res://sounds/perfect_score.wav" id="s_perfect"]
+
+[sub_resource type="Gradient" id="Gradient_shade"]
+offsets = PackedFloat32Array(0, 0.22, 0.45)
+colors = PackedColorArray(0.03, 0.05, 0.08, 0.75, 0.03, 0.05, 0.08, 0.5, 0.03, 0.05, 0.08, 0)
+
+[sub_resource type="GradientTexture2D" id="Texture_shade"]
+gradient = SubResource("Gradient_shade")
+width = 4
+height = 256
+fill_to = Vector2(0, 1)
+
+[sub_resource type="Resource" id="Score_low"]
+script = ExtResource("5_sound")
+minimum_score = 0
+sound = ExtResource("s_low")
+volume_db = -5.0
+
+[sub_resource type="Resource" id="Score_mid"]
+script = ExtResource("5_sound")
+minimum_score = 8
+sound = ExtResource("s_mid")
+
+[sub_resource type="Resource" id="Score_high"]
+script = ExtResource("5_sound")
+minimum_score = 15
+sound = ExtResource("s_high")
+volume_db = -3.0
+
+[sub_resource type="Resource" id="Score_super_high"]
+script = ExtResource("5_sound")
+minimum_score = 20
+sound = ExtResource("s_super_high")
+volume_db = -6.0
+
+[sub_resource type="Resource" id="Score_mega_high"]
+script = ExtResource("5_sound")
+minimum_score = 24
+sound = ExtResource("s_mega_high")
+volume_db = -4.0
+
+[sub_resource type="Resource" id="Score_super_mega_hyper"]
+script = ExtResource("5_sound")
+minimum_score = 27
+sound = ExtResource("s_super_mega_hyper")
+volume_db = -3.5
+
+[sub_resource type="Resource" id="Score_perfect"]
+script = ExtResource("5_sound")
+minimum_score = 30
+sound = ExtResource("s_perfect")
+volume_db = -1.5
+
+[node name="ResultsScreen" type="Control" node_paths=PackedStringArray("total_label", "points_label", "score_sounds", "button", "content")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("3_theme")
+script = ExtResource("1_results")
+total_label = NodePath("SafeArea/Header/Score/Total")
+points_label = NodePath("Points")
+score_sounds = NodePath("ScoreSounds")
+button = NodePath("SafeArea/Menu")
+content = NodePath("SafeArea")
+slide = Vector2(0, -220)
+
+[node name="Shade" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("Texture_shade")
+expand_mode = 1
+
+[node name="SafeArea" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_safe")
+padding = 96
+
+[node name="Header" type="VBoxContainer" parent="SafeArea"]
+layout_mode = 2
+size_flags_vertical = 0
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="SafeArea/Header"]
+layout_mode = 2
+theme_override_constants/outline_size = 32
+theme_override_font_sizes/font_size = 170
+text = "Results"
+horizontal_alignment = 1
+
+[node name="Score" type="HBoxContainer" parent="SafeArea/Header"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 28
+alignment = 1
+
+[node name="Label" type="Label" parent="SafeArea/Header/Score"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 110
+text = "Score:"
+
+[node name="Total" type="Label" parent="SafeArea/Header/Score"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8, 0.22, 1)
+theme_override_font_sizes/font_size = 150
+text = "0"
+
+[node name="Menu" type="Button" parent="SafeArea"]
+custom_minimum_size = Vector2(440, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+focus_mode = 0
+text = "Menu"
+
+[node name="Points" type="Label" parent="."]
+layout_mode = 0
+offset_right = 200.0
+offset_bottom = 200.0
+theme_override_colors/font_color = Color(1, 0.8, 0.22, 1)
+theme_override_constants/outline_size = 40
+theme_override_font_sizes/font_size = 240
+text = "+10"
+
+[node name="ScoreSounds" type="AudioStreamPlayer" parent="."]
+script = ExtResource("4_player")
+sounds = Array[ExtResource("5_sound")]([SubResource("Score_low"), SubResource("Score_mid"), SubResource("Score_high"), SubResource("Score_super_high"), SubResource("Score_mega_high"), SubResource("Score_super_mega_hyper"), SubResource("Score_perfect")])

@@ -1,0 +1,37 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/menu/menu_screen.gd" id="1_screen"]
+[ext_resource type="Script" path="res://scripts/menu/safe_area.gd" id="2_safe"]
+[ext_resource type="Theme" path="res://resources/menu_theme.tres" id="3_theme"]
+
+[node name="PreviewScreen" type="Control" node_paths=PackedStringArray("button", "content")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("3_theme")
+script = ExtResource("1_screen")
+button = NodePath("SafeArea/Play")
+content = NodePath("SafeArea")
+
+[node name="SafeArea" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_safe")
+padding = 96
+
+[node name="Play" type="Button" parent="SafeArea"]
+custom_minimum_size = Vector2(440, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+focus_mode = 0
+text = "Play"

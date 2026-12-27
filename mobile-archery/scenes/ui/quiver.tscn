@@ -1,0 +1,60 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/quiver.gd" id="1_quiver"]
+[ext_resource type="Texture2D" path="res://textures/quiver/quiver_arrow.svg" id="2_arrow"]
+[ext_resource type="Texture2D" path="res://textures/quiver/quiver_back.svg" id="3_back"]
+[ext_resource type="Texture2D" path="res://textures/quiver/quiver_front.svg" id="4_front"]
+
+[node name="Quiver" type="Control" node_paths=PackedStringArray("count_label")]
+custom_minimum_size = Vector2(390, 624)
+offset_transform_enabled = true
+offset_transform_position = Vector2(-40, 160)
+offset_transform_rotation = 0.4363323
+offset_transform_pivot = Vector2(195, 257)
+offset_transform_pivot_ratio = Vector2(0, 0)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 390.0
+offset_bottom = 624.0
+mouse_filter = 2
+script = ExtResource("1_quiver")
+arrow_texture = ExtResource("2_arrow")
+count_label = NodePath("Count")
+
+[node name="Back" type="TextureRect" parent="."]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_back")
+expand_mode = 1
+
+[node name="Front" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("4_front")
+expand_mode = 1
+
+[node name="Count" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_top = 0.52
+anchor_right = 1.0
+anchor_bottom = 0.73
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0.1, 0.1, 0.12, 1)
+theme_override_constants/outline_size = 24
+theme_override_font_sizes/font_size = 92
+text = "3"
+horizontal_alignment = 1
+vertical_alignment = 1

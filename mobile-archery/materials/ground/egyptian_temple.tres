@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" uid="uid://xkmlgwpteoc7" path="res://textures/sand/EgyptianTempleNormal.png" id="1_albedo"]
+[ext_resource type="Texture2D" uid="uid://du6nql2b73ayy" path="res://textures/sand/SandstoneNormal.png" id="2_normal"]
+
+[resource]
+albedo_texture = ExtResource("1_albedo")
+roughness = 0.85
+normal_enabled = true
+normal_texture = ExtResource("2_normal")
+uv1_scale = Vector3(0.25, 0.25, 0.25)
+uv1_triplanar = true
+uv1_world_triplanar = true

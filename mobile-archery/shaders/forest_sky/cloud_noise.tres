@@ -1,0 +1,10 @@
+[gd_resource type="NoiseTexture3D" format=3 uid="uid://bcloudnoise01"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_cloud"]
+frequency = 0.02
+fractal_octaves = 2
+
+[resource]
+noise = SubResource("FastNoiseLite_cloud")
+seamless = true
+seamless_blend_skirt = 0.3

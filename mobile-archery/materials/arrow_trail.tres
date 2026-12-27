@@ -1,0 +1,49 @@
+[gd_resource type="ShaderMaterial" format=4 uid="uid://0urye73yhs3h"]
+
+[ext_resource type="Shader" uid="uid://dinlrtvfiul5h" path="res://shaders/arrow_trail.gdshader" id="1_trail"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_trail")
+shader_parameter/path = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/head_time = 0.0
+shader_parameter/span = 0.1
+shader_parameter/now = 0.0
+shader_parameter/lifetime = 0.8
+shader_parameter/swirl = 0.0
+shader_parameter/seed = 0.0
+shader_parameter/air_spin = 0.0
+shader_parameter/arrow_speed = 30.0
+shader_parameter/woosh = 0.0
+shader_parameter/impact_distance = 0.6
+shader_parameter/impact_normal = Vector3(0, 0, 1)
+shader_parameter/color = Color(0.94, 0.98, 1, 1)
+shader_parameter/core_opacity = 0.55
+shader_parameter/core_swirl_opacity = 0.25
+shader_parameter/line_opacity = 0.16
+shader_parameter/wisp_opacity = 0.55
+shader_parameter/loose_wisp_opacity = 0.55
+shader_parameter/core_width = Vector2(0.02, 0.05)
+shader_parameter/line_width = Vector2(0.006, 0.01)
+shader_parameter/wisp_width = Vector2(0.012, 0.13)
+shader_parameter/fletching_radius = 0.045
+shader_parameter/swirl_radius = 0.16
+shader_parameter/swirl_time = 0.25
+shader_parameter/unevenness = 0.85
+shader_parameter/breakup = 0.8
+shader_parameter/flow_speed = 0.7
+shader_parameter/flow_frequency = 3.2
+shader_parameter/flow_detail = 0.3
+shader_parameter/straight_flow = 0.12
+shader_parameter/rush_distance = 3.2
+shader_parameter/rush_time = 0.35
+shader_parameter/rush_reach = 8.0
+shader_parameter/rush_gather = 0.9
+shader_parameter/rush_radius = 0.036
+shader_parameter/rush_turn = 1.3
+shader_parameter/rush_spread = 0.03
+shader_parameter/rush_width = 0.03
+shader_parameter/rush_opacity = 0.8
+shader_parameter/rush_fade = 0.2
+shader_parameter/start_fade = 0.8
+shader_parameter/camera_fade = Vector2(0.25, 1.4)

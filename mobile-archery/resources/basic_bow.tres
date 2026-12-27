@@ -1,0 +1,6 @@
+[gd_resource type="Resource" script_class="BowStats" format=3 uid="uid://kg6g7cc1brxb"]
+
+[ext_resource type="Script" uid="uid://bfxuvxjjf4jkj" path="res://scripts/player/bow_stats.gd" id="1_bow"]
+
+[resource]
+script = ExtResource("1_bow")

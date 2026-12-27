@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/arrow/arrow.gd" id="1_arrow"]
+[ext_resource type="Script" path="res://scripts/arrow/arrow_trail.gd" id="2_trail"]
+[ext_resource type="Script" path="res://scripts/arrow/trail_mesh.gd" id="3_mesh"]
+[ext_resource type="Material" path="res://materials/arrow_trail.tres" id="4_air"]
+[ext_resource type="PackedScene" path="res://models/arrow.glb" id="5_model"]
+
+[sub_resource type="PrimitiveMesh" id="TrailMesh_air"]
+script = ExtResource("3_mesh")
+
+[node name="Arrow" type="Node3D" node_paths=PackedStringArray("model", "trail")]
+script = ExtResource("1_arrow")
+model = NodePath("Model")
+trail = NodePath("Trail")
+
+[node name="Model" parent="." instance=ExtResource("5_model")]
+
+[node name="Trail" type="MeshInstance3D" parent="."]
+material_override = ExtResource("4_air")
+mesh = SubResource("TrailMesh_air")
+script = ExtResource("2_trail")

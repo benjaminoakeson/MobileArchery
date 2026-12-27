@@ -1,0 +1,121 @@
+[gd_scene format=3 uid="uid://dkr17lib7a8ri"]
+
+[ext_resource type="Script" uid="uid://f5nq6w2io45m" path="res://scripts/player/player.gd" id="1_player"]
+[ext_resource type="Script" uid="uid://bw13aosk5doo6" path="res://scripts/player/aim_controller.gd" id="2_aim"]
+[ext_resource type="Script" uid="uid://clhjf3kb7qaa5" path="res://scripts/player/gyro_aim_source.gd" id="3_gyro"]
+[ext_resource type="Script" uid="uid://djbmio7rbhi0o" path="res://scripts/player/key_aim_source.gd" id="4_keys"]
+[ext_resource type="Script" uid="uid://b66wtbvk7ga0r" path="res://scripts/player/draw_input.gd" id="5_draw"]
+[ext_resource type="Script" uid="uid://beoilxg3rbenn" path="res://scripts/ui/draw_overlay.gd" id="6_overlay"]
+[ext_resource type="Resource" uid="uid://kg6g7cc1brxb" path="res://resources/basic_bow.tres" id="7_bow"]
+[ext_resource type="Script" uid="uid://2bw7gutquud" path="res://scripts/camera/draw_zoom.gd" id="8_zoom"]
+[ext_resource type="PackedScene" path="res://scenes/bow.tscn" id="9_model"]
+[ext_resource type="Script" uid="uid://cpkob53rorpm1" path="res://scripts/audio/bow_sounds.gd" id="10_qfm1y"]
+[ext_resource type="AudioStream" uid="uid://by12wf3epuoqo" path="res://sounds/bow_engage.wav" id="11_fulsm"]
+[ext_resource type="Script" uid="uid://bngdnsy1rmxb5" path="res://scripts/audio/draw_creak.gd" id="12_4r5pv"]
+[ext_resource type="AudioStream" uid="uid://dwdmmo6t8y6ob" path="res://sounds/begin_draw.wav" id="13_60mlk"]
+[ext_resource type="AudioStream" uid="uid://dak3frb1ea0lu" path="res://sounds/halfway_draw.wav" id="14_i4ail"]
+[ext_resource type="AudioStream" uid="uid://d36ll3pv62oer" path="res://sounds/full_draw.wav" id="15_a38lo"]
+[ext_resource type="AudioStream" uid="uid://d4c0mcfpnwnqf" path="res://sounds/max_draw.wav" id="16_4ni07"]
+[ext_resource type="AudioStream" uid="uid://r8cu1fuk7jq" path="res://sounds/arrow_launch.wav" id="17_l71n6"]
+[ext_resource type="Script" path="res://scripts/ui/shot_preview.gd" id="18_preview"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_7uodg"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_3tacb"]
+radius = 0.25
+height = 0.5
+
+[sub_resource type="Gradient" id="Gradient_strength"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 0.85, 0.1, 1, 0.95, 0.12, 0.08, 1)
+
+[node name="Player" type="Node3D" unique_id=13235907 node_paths=PackedStringArray("draw_input", "aim", "camera", "arrow_spawn", "draw_overlay", "shot_preview", "draw_zoom", "bow_model", "bow_sounds")]
+script = ExtResource("1_player")
+bow = ExtResource("7_bow")
+draw_input = NodePath("DrawInput")
+aim = NodePath("AimPivot")
+camera = NodePath("AimPivot/ShoulderCamera")
+arrow_spawn = NodePath("AimPivot/ArrowSpawn")
+draw_overlay = NodePath("HUD/DrawOverlay")
+shot_preview = NodePath("HUD/ShotPreview")
+draw_zoom = NodePath("DrawZoom")
+bow_model = NodePath("AimPivot/ArrowSpawn/Bow")
+bow_sounds = NodePath("BowSounds")
+
+[node name="Body" type="MeshInstance3D" parent="." unique_id=1954617827]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0, 0)
+mesh = SubResource("CapsuleMesh_7uodg")
+
+[node name="Eye" type="MeshInstance3D" parent="." unique_id=1523789808]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0.5, -0.5)
+mesh = SubResource("SphereMesh_3tacb")
+
+[node name="AimPivot" type="Node3D" parent="." unique_id=1657416430 node_paths=PackedStringArray("sources")]
+script = ExtResource("2_aim")
+sources = [NodePath("GyroAimSource"), NodePath("KeyAimSource")]
+
+[node name="GyroAimSource" type="Node" parent="AimPivot" unique_id=100881347]
+script = ExtResource("3_gyro")
+
+[node name="KeyAimSource" type="Node" parent="AimPivot" unique_id=558959889]
+script = ExtResource("4_keys")
+
+[node name="ArrowSpawn" type="Marker3D" parent="AimPivot" unique_id=1112899712]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35, 0.6, -0.7)
+
+[node name="Bow" parent="AimPivot/ArrowSpawn" unique_id=1204515110 instance=ExtResource("9_model")]
+
+[node name="ShoulderCamera" type="Camera3D" parent="AimPivot" unique_id=971191726]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 1.1, 1.5)
+keep_aspect = 0
+current = true
+
+[node name="DrawInput" type="Node" parent="." unique_id=1538331406]
+script = ExtResource("5_draw")
+
+[node name="DrawZoom" type="Node" parent="." unique_id=1117840885 node_paths=PackedStringArray("camera")]
+script = ExtResource("8_zoom")
+camera = NodePath("../AimPivot/ShoulderCamera")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1564303211]
+
+[node name="ShotPreview" type="Control" parent="HUD"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("18_preview")
+
+[node name="DrawOverlay" type="Control" parent="HUD" unique_id=1537589305]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("6_overlay")
+strength_colors = SubResource("Gradient_strength")
+
+[node name="BowSounds" type="Node" parent="." unique_id=1736049548 node_paths=PackedStringArray("engage", "creak", "max_draw", "launch")]
+script = ExtResource("10_qfm1y")
+engage = NodePath("Engage")
+creak = NodePath("Creak")
+max_draw = NodePath("MaxDraw")
+launch = NodePath("Launch")
+
+[node name="Engage" type="AudioStreamPlayer" parent="BowSounds" unique_id=436500858]
+stream = ExtResource("11_fulsm")
+
+[node name="Creak" type="AudioStreamPlayer" parent="BowSounds" unique_id=1874727462]
+script = ExtResource("12_4r5pv")
+clips = Array[AudioStreamWAV]([ExtResource("13_60mlk"), ExtResource("14_i4ail"), ExtResource("15_a38lo")])
+
+[node name="MaxDraw" type="AudioStreamPlayer" parent="BowSounds" unique_id=2019641141]
+stream = ExtResource("16_4ni07")
+
+[node name="Launch" type="AudioStreamPlayer" parent="BowSounds" unique_id=159927076]
+stream = ExtResource("17_l71n6")

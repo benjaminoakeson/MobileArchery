@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="PackedScene" uid="uid://dwh0qt4s2cfgb" path="res://scenes/levels/world_1/level_1.tscn" id="2_level"]
+[ext_resource type="PackedScene" path="res://scenes/ui/preview_screen.tscn" id="3_preview"]
+[ext_resource type="PackedScene" path="res://scenes/ui/results_screen.tscn" id="4_results"]
+[ext_resource type="Script" path="res://scripts/audio/music_player.gd" id="5_music"]
+[ext_resource type="AudioStream" uid="uid://mokvg04vivl8" path="res://sounds/ConesWorldTheme.mp3" id="6_theme"]
+
+[node name="Main" type="Node" node_paths=PackedStringArray("level_parent", "preview_screen", "results_screen", "music")]
+script = ExtResource("1_main")
+level_scene = ExtResource("2_level")
+level_parent = NodePath("LevelParent")
+preview_screen = NodePath("Menu/PreviewScreen")
+results_screen = NodePath("Menu/ResultsScreen")
+music = NodePath("Music")
+
+[node name="LevelParent" type="Node" parent="."]
+
+[node name="Menu" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="PreviewScreen" parent="Menu" instance=ExtResource("3_preview")]
+
+[node name="ResultsScreen" parent="Menu" instance=ExtResource("4_results")]
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_theme")
+volume_db = -4.0
+script = ExtResource("5_music")

@@ -1,0 +1,161 @@
+class_name Player
+extends Node3D
+## Connects the player's parts: draw input, aim, camera and on-screen feedback.
+
+signal shot_fired(shot: ShotData)
+
+@export var clock: SimulationClock
+@export var bow: BowStats
+## Predicts shots for the preview. Leave empty for no preview.
+@export var arrow_system: ArrowSystem
+## Distance in front of the camera where arrows cross the center of the screen, ignoring drop and curve.
+@export_range(1.0, 100.0, 0.1, "or_greater", "suffix:m") var aim_distance: float = 11.4
+
+@export_group("Parts")
+@export var draw_input: DrawInput
+@export var aim: AimController
+@export var camera: Camera3D
+@export var arrow_spawn: Node3D
+@export var draw_overlay: DrawOverlay
+@export var shot_preview: ShotPreview
+@export var draw_zoom: DrawZoom
+@export var bow_model: BowModel
+@export var bow_sounds: BowSounds
+
+## Whether the player may shoot. Turning this off cancels the current draw.
+var active: bool = true:
+	set(value):
+		active = value
+		if is_node_ready():
+			_update_draw_enabled()
+
+var _busy: bool = false
+var _last_strength: float = 0.0
+var _strength: float = 0.0
+var _curve: float = 0.0
+## Reused every frame while drawing.
+var _preview_shot := ShotData.new()
+var _preview_path := ShotPath.new()
+
+
+func _ready() -> void:
+	# Preview the shot after the aim and zoom have moved for this frame.
+	process_priority = 50
+	set_process(false)
+	if bow == null:
+		push_warning("%s has no BowStats, using defaults." % get_path())
+		bow = BowStats.new()
+	draw_input.engaged.connect(_on_draw_engaged)
+	draw_input.drawn.connect(_on_draw_changed)
+	draw_input.released.connect(_on_draw_released)
+	draw_input.cancelled.connect(_on_draw_cancelled)
+	bow_model.clock = clock
+	# Hold the bow along the shot. The camera turns with it, so this stays right while aiming.
+	arrow_spawn.look_at(_get_aim_point())
+	if clock != null:
+		clock.paused_changed.connect(_on_clock_paused_changed)
+	_update_draw_enabled()
+
+
+func _process(_delta: float) -> void:
+	# Letting go this early cancels, so there is no shot to show.
+	if _strength < draw_input.minimum_strength:
+		shot_preview.hide()
+		return
+	_set_up_shot(_preview_shot, _strength, _curve)
+	arrow_system.predict(_preview_shot, _preview_path)
+	shot_preview.show_shot(_preview_path, camera, aim_distance)
+
+
+## Blocks drawing the bow, for example while the camera is following a shot.
+func set_busy(is_busy: bool) -> void:
+	_busy = is_busy
+	if not _busy:
+		bow_model.set_arrow_nocked(true)
+	_update_draw_enabled()
+
+
+## Turns the aim back to straight ahead.
+func reset_aim() -> void:
+	aim.recenter()
+
+
+## Shows the bow as it was drawn for the last shot, for replays. Turning it off puts it at rest.
+func show_last_draw(is_shown: bool) -> void:
+	bow_model.set_draw(_last_strength if is_shown else 0.0)
+
+
+## Lets the string go without shooting, for replays.
+func release_string() -> void:
+	bow_model.release()
+	bow_sounds.play_launch()
+
+
+func _on_draw_engaged(anchor: Vector2) -> void:
+	aim.engaged = true
+	_strength = 0.0
+	_curve = 0.0
+	set_process(arrow_system != null and shot_preview != null)
+	bow_model.set_draw(0.0)
+	bow_model.set_arrow_nocked(true)
+	draw_overlay.begin_draw(anchor, draw_input.get_deadzone_pixels())
+	bow_sounds.begin_draw()
+
+
+func _on_draw_changed(handle: Vector2, strength: float, curve: float) -> void:
+	_strength = strength
+	_curve = curve
+	draw_overlay.update_draw(handle, strength, curve)
+	draw_zoom.strength = strength
+	bow_model.set_draw(strength)
+	bow_sounds.update_draw(strength)
+
+
+func _on_draw_released(strength: float, curve: float) -> void:
+	_end_draw()
+	_last_strength = strength
+	bow_model.set_arrow_nocked(false)
+	bow_model.release()
+	bow_sounds.play_launch()
+	var shot := ShotData.new()
+	_set_up_shot(shot, strength, curve)
+	shot_fired.emit(shot)
+
+
+func _on_draw_cancelled() -> void:
+	_end_draw()
+	bow_model.relax()
+
+
+## Fills in the shot that letting go right now would fire.
+func _set_up_shot(shot: ShotData, strength: float, curve: float) -> void:
+	var arrow_speed := bow.get_speed(strength, draw_input.minimum_strength)
+	shot.origin = arrow_spawn.global_position
+	var direction := shot.origin.direction_to(_get_aim_point())
+	shot.velocity = direction * arrow_speed
+	# Curve sideways along the ground, never up or down.
+	var right := direction.cross(Vector3.UP).normalized()
+	shot.curve_acceleration = right * bow.get_curve_acceleration(curve, arrow_speed)
+	shot.spin = bow.get_spin(curve)
+
+
+func _get_aim_point() -> Vector3:
+	return camera.global_position - camera.global_basis.z.normalized() * aim_distance
+
+
+func _end_draw() -> void:
+	aim.engaged = false
+	set_process(false)
+	if shot_preview != null:
+		shot_preview.hide()
+	draw_overlay.end_draw()
+	draw_zoom.strength = 0.0
+	bow_sounds.end_draw()
+
+
+func _on_clock_paused_changed(_is_paused: bool) -> void:
+	_update_draw_enabled()
+
+
+func _update_draw_enabled() -> void:
+	draw_input.enabled = active and not _busy and (clock == null or not clock.paused)
