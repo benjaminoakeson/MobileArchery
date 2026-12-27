@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="SurfaceData" format=3]
+
+[ext_resource type="Script" uid="uid://btl4l88vhdsqc" path="res://scripts/surfaces/surface_data.gd" id="1_data"]
+[ext_resource type="AudioStream" uid="uid://dvb40ekob71ot" path="res://sounds/wood_hit.wav" id="2_hit"]
+
+[resource]
+script = ExtResource("1_data")
+hit_sound = ExtResource("2_hit")
