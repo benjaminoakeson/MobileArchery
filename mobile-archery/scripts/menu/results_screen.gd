@@ -3,6 +3,9 @@ extends MenuScreen
 ## Adds up the points of a round: each shot's points pop up and fly into the score.
 ## Tapping skips to the final score. The button shows up once everything is counted.
 
+## The points of a shot pop up, or were skipped to. Shots count from 0.
+signal shot_shown(shot: int)
+
 @export var total_label: Label
 ## Shows the points of one shot. Placed freely, so it can't be inside a container.
 @export var points_label: Label
@@ -34,6 +37,7 @@ var _punch_tween: Tween
 var _points: PackedInt32Array = []
 var _total: int = 0
 var _shots_added: int = 0
+var _shots_shown: int = 0
 
 
 func _ready() -> void:
@@ -59,6 +63,7 @@ func show_points(shot_points: PackedInt32Array) -> void:
 	_points = shot_points
 	_total = 0
 	_shots_added = 0
+	_shots_shown = 0
 	total_label.text = "0"
 	button.hide()
 	button.disabled = true
@@ -92,6 +97,8 @@ func _skip() -> void:
 			_total += _points[i]
 		_shots_added = _points.size()
 		_show_total(true)
+	while _shots_shown < _points.size():
+		_announce_shot()
 	_finish_count()
 
 
@@ -101,6 +108,12 @@ func _show_shot(points: int) -> void:
 	points_label.pivot_offset = points_label.size * 0.5
 	_pop(0.0)
 	points_label.show()
+	_announce_shot()
+
+
+func _announce_shot() -> void:
+	_shots_shown += 1
+	shot_shown.emit(_shots_shown - 1)
 
 
 func _pop(amount: float) -> void:

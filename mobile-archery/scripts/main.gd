@@ -26,6 +26,7 @@ func _ready() -> void:
 		return
 	level_parent.add_child(_level)
 	_level.round_finished.connect(results_screen.show_points)
+	results_screen.shot_shown.connect(_level.pay_shot)
 	preview_screen.confirmed.connect(_on_play_confirmed)
 	results_screen.confirmed.connect(_on_menu_confirmed)
 	_show_preview(true)

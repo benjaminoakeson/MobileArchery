@@ -11,15 +11,32 @@
 [ext_resource type="Script" uid="uid://ch02rq7c8m23m" path="res://scripts/ui/shot_result_label.gd" id="9_y83wn"]
 [ext_resource type="Script" uid="uid://b3ixxgu83grgm" path="res://scripts/audio/hit_sound_player.gd" id="10_0bcqx"]
 [ext_resource type="Script" uid="uid://d2t6uo57m705s" path="res://scripts/audio/slow_motion_audio.gd" id="11_80whr"]
-[ext_resource type="Material" path="res://materials/ground/grass.tres" id="12_jgx4c"]
+[ext_resource type="Material" uid="uid://cshk0u5hsm636" path="res://materials/ground/grass.tres" id="12_jgx4c"]
 [ext_resource type="Script" uid="uid://bp65q35xhe1l" path="res://scripts/surfaces/box_surface.gd" id="13_tdd3r"]
-[ext_resource type="Resource" path="res://resources/grass_surface.tres" id="14_tbnxg"]
-[ext_resource type="Script" path="res://scripts/level/level.gd" id="15_level"]
-[ext_resource type="Script" path="res://scripts/level/shot_round.gd" id="16_round"]
-[ext_resource type="Script" path="res://scripts/camera/preview_camera.gd" id="17_preview"]
-[ext_resource type="Script" path="res://scripts/menu/safe_area.gd" id="18_safe"]
+[ext_resource type="Resource" uid="uid://cpb7e3jvnqfbp" path="res://resources/grass_surface.tres" id="14_tbnxg"]
+[ext_resource type="Script" uid="uid://b4r6ax486gr4w" path="res://scripts/level/level.gd" id="15_level"]
+[ext_resource type="Script" uid="uid://rvwqq3dxe2cb" path="res://scripts/level/shot_round.gd" id="16_round"]
+[ext_resource type="Script" uid="uid://cx0ep6djojxip" path="res://scripts/camera/preview_camera.gd" id="17_preview"]
+[ext_resource type="Script" uid="uid://5xmivlug3rt1" path="res://scripts/menu/safe_area.gd" id="18_safe"]
 [ext_resource type="PackedScene" path="res://scenes/ui/quiver.tscn" id="19_quiver"]
-[ext_resource type="Script" path="res://scripts/camera/results_camera.gd" id="20_results"]
+[ext_resource type="Script" uid="uid://bxroxya32tbc4" path="res://scripts/camera/results_camera.gd" id="20_results"]
+[ext_resource type="Script" uid="uid://doam2ytdeytj" path="res://scripts/surfaces/surface_body.gd" id="21_jgx4c"]
+[ext_resource type="Script" uid="uid://buf87ns23p01t" path="res://scripts/currency/currency_spray.gd" id="21_mivmh"]
+[ext_resource type="Script" uid="uid://2lif4qj0j8ly" path="res://scripts/currency/currency_data.gd" id="22_vsmon"]
+[ext_resource type="Script" uid="uid://dgqq1tf8prx5s" path="res://addons/proton_scatter/src/scatter.gd" id="26_5gsi0"]
+[ext_resource type="Script" uid="uid://ba8jou0xje0c7" path="res://addons/proton_scatter/src/stack/modifier_stack.gd" id="27_yrpq0"]
+[ext_resource type="Script" uid="uid://b5s7ggmsi8g5u" path="res://addons/proton_scatter/src/modifiers/base_modifier.gd" id="28_hcwvd"]
+[ext_resource type="Resource" path="res://resources/currency/gold_coin.tres" id="29_p1v0d"]
+[ext_resource type="Script" uid="uid://gjjh4mw1wn51" path="res://addons/proton_scatter/src/modifiers/create_inside_random.gd" id="29_tulfa"]
+[ext_resource type="Script" uid="uid://dc4rwlje6dfca" path="res://addons/proton_scatter/src/modifiers/relax.gd" id="30_h52m7"]
+[ext_resource type="Resource" path="res://resources/currency/gold_bar.tres" id="30_tulfa"]
+[ext_resource type="Script" uid="uid://buai2c1o7cd53" path="res://addons/proton_scatter/src/modifiers/remove_outside_shapes.gd" id="31_dc1t0"]
+[ext_resource type="Script" uid="uid://b0332hlb7q5t1" path="res://addons/proton_scatter/src/modifiers/randomize_transforms.gd" id="32_0jk4r"]
+[ext_resource type="Script" uid="uid://c85i0481q4uog" path="res://addons/proton_scatter/src/scatter_item.gd" id="33_kc58x"]
+[ext_resource type="Script" uid="uid://dx7e7heldjwmg" path="res://addons/proton_scatter/src/scatter_shape.gd" id="34_2o3ef"]
+[ext_resource type="Script" uid="uid://devkng6iaf5do" path="res://addons/proton_scatter/src/shapes/box_shape.gd" id="35_8dfrm"]
+[ext_resource type="Script" uid="uid://d4nvtbotwrdim" path="res://scripts/surfaces/trunk_surface.gd" id="36_hcwvd"]
+[ext_resource type="Resource" path="res://resources/wood_surface.tres" id="37_p1v0d"]
 
 [sub_resource type="Sky" id="Sky_gt1ig"]
 sky_material = ExtResource("8_1dnv2")
@@ -29,13 +46,50 @@ background_mode = 2
 sky = SubResource("Sky_gt1ig")
 ambient_light_source = 3
 
-[node name="Level1" type="Node3D" unique_id=1165374548 node_paths=PackedStringArray("player", "arrow_system", "preview_camera", "shot_round", "results_camera")]
+[sub_resource type="Resource" id="Resource_5gsi0"]
+script = ExtResource("29_tulfa")
+amount = 1000
+restrict_height = true
+reference_frame = 1
+
+[sub_resource type="Resource" id="Resource_yrpq0"]
+script = ExtResource("30_h52m7")
+iterations = 10
+offset_step = 0.4
+consecutive_step_multiplier = 0.95
+use_computeshader = false
+restrict_height = true
+
+[sub_resource type="Resource" id="Resource_hcwvd"]
+script = ExtResource("31_dc1t0")
+
+[sub_resource type="Resource" id="Resource_p1v0d"]
+script = ExtResource("32_0jk4r")
+rotation = Vector3(0, 180, 0)
+scale = Vector3(1.5, 1.5, 1.5)
+reference_frame = 2
+
+[sub_resource type="Resource" id="Resource_tulfa"]
+script = ExtResource("27_yrpq0")
+stack = Array[ExtResource("28_hcwvd")]([SubResource("Resource_5gsi0"), SubResource("Resource_yrpq0"), SubResource("Resource_hcwvd"), SubResource("Resource_p1v0d")])
+
+[sub_resource type="Resource" id="Resource_3guk5"]
+script = ExtResource("35_8dfrm")
+size = Vector3(236.17787, 4, 259.06308)
+
+[sub_resource type="Resource" id="Resource_hlbgt"]
+script = ExtResource("35_8dfrm")
+size = Vector3(17, 8, 34.4273)
+
+[node name="Level1" type="Node3D" unique_id=1165374548 node_paths=PackedStringArray("player", "arrow_system", "preview_camera", "shot_round", "results_camera", "currency_spray")]
+physics_interpolation_mode = 2
 script = ExtResource("15_level")
 player = NodePath("Player")
 arrow_system = NodePath("ArrowSystem")
 preview_camera = NodePath("PreviewCamera")
 shot_round = NodePath("ShotRound")
 results_camera = NodePath("ResultsCamera")
+currency_spray = NodePath("CurrencySpray")
 
 [node name="SimulationClock" type="Node" parent="." unique_id=106800713]
 script = ExtResource("1_rus1i")
@@ -59,20 +113,20 @@ fov = 60.0
 script = ExtResource("5_gw7qx")
 clock = NodePath("../SimulationClock")
 
-[node name="PreviewCamera" type="Camera3D" parent="."]
+[node name="PreviewCamera" type="Camera3D" parent="." unique_id=595749831]
 transform = Transform3D(1, 0, 0, 0, 0.9848078, 0.17364818, 0, -0.17364818, 0.9848078, 0, 3.1, 5.5)
 keep_aspect = 0
 fov = 60.0
 script = ExtResource("17_preview")
 
-[node name="ResultsCamera" type="Camera3D" parent="." node_paths=PackedStringArray("target")]
+[node name="ResultsCamera" type="Camera3D" parent="." unique_id=357559605 node_paths=PackedStringArray("target")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.85, -7.3)
 keep_aspect = 0
 fov = 55.0
 script = ExtResource("20_results")
 target = NodePath("../MainTarget")
 
-[node name="ShotRound" type="Node" parent="." node_paths=PackedStringArray("arrow_system", "shot_camera")]
+[node name="ShotRound" type="Node" parent="." unique_id=636196909 node_paths=PackedStringArray("arrow_system", "shot_camera")]
 script = ExtResource("16_round")
 arrow_system = NodePath("../ArrowSystem")
 shot_camera = NodePath("../ShotCamera")
@@ -122,7 +176,7 @@ text = "Replay
 Tap to skip"
 horizontal_alignment = 1
 
-[node name="SafeArea" type="MarginContainer" parent="HUD"]
+[node name="SafeArea" type="MarginContainer" parent="HUD" unique_id=1654472756]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -132,7 +186,7 @@ mouse_filter = 2
 script = ExtResource("18_safe")
 padding = 0
 
-[node name="Quiver" parent="HUD/SafeArea" instance=ExtResource("19_quiver")]
+[node name="Quiver" parent="HUD/SafeArea" unique_id=738220724 instance=ExtResource("19_quiver")]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 8
@@ -151,8 +205,8 @@ replay = NodePath("../ReplayCamera")
 [node name="Level" type="CSGCombiner3D" parent="." unique_id=999109091]
 
 [node name="CSGBox3D" type="CSGBox3D" parent="Level" unique_id=1056792172]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -49.5)
-size = Vector3(11, 1, 100)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -123.67383)
+size = Vector3(234, 1, 260.34766)
 material = ExtResource("12_jgx4c")
 
 [node name="Surface" type="Node3D" parent="Level/CSGBox3D" unique_id=320454736 node_paths=PackedStringArray("box")]
@@ -160,8 +214,54 @@ script = ExtResource("13_tdd3r")
 box = NodePath("..")
 data = ExtResource("14_tbnxg")
 
-[connection signal="arrow_landed" from="ArrowSystem" to="HitSound" method="play_hit"]
+[node name="Body" type="StaticBody3D" parent="Level/CSGBox3D/Surface" unique_id=1690978921 node_paths=PackedStringArray("surface")]
+script = ExtResource("21_jgx4c")
+surface = NodePath("..")
+
+[node name="CurrencySpray" type="Node3D" parent="." unique_id=1169246290 node_paths=PackedStringArray("clock")]
+physics_interpolation_mode = 1
+script = ExtResource("21_mivmh")
+clock = NodePath("../SimulationClock")
+currencies = Array[ExtResource("22_vsmon")]([ExtResource("29_p1v0d"), ExtResource("30_tulfa")])
+
+[node name="Oaks" type="Node3D" parent="." unique_id=1320671982]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -48)
+script = ExtResource("26_5gsi0")
+global_seed = 5
+modifier_stack = SubResource("Resource_tulfa")
+Performance/use_chunks = true
+Performance/chunk_dimensions = Vector3(30, 30, 30)
+
+[node name="Oak1" type="Node3D" parent="Oaks" unique_id=740748997]
+script = ExtResource("33_kc58x")
+source_scale_multiplier = 0.6
+override_cast_shadow = 0
+path = "res://models/trees/oak_1.glb"
+
+[node name="Oak2" type="Node3D" parent="Oaks" unique_id=300730074]
+script = ExtResource("33_kc58x")
+source_scale_multiplier = 0.6
+override_cast_shadow = 0
+path = "res://models/trees/oak_2.glb"
+
+[node name="ForestArea" type="Node3D" parent="Oaks" unique_id=638238355]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -74.96335)
+script = ExtResource("34_2o3ef")
+shape = SubResource("Resource_3guk5")
+
+[node name="ShootingLane" type="Node3D" parent="Oaks" unique_id=992914024]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 34.178684)
+script = ExtResource("34_2o3ef")
+negative = true
+shape = SubResource("Resource_hlbgt")
+
+[node name="Trunks" type="Node3D" parent="Oaks" unique_id=795787519 node_paths=PackedStringArray("trees")]
+script = ExtResource("36_hcwvd")
+trees = NodePath("..")
+data = ExtResource("37_p1v0d")
+
 [connection signal="arrow_landed" from="ArrowSystem" to="HUD/ShotResult" method="show_landing"]
+[connection signal="arrow_landed" from="ArrowSystem" to="HitSound" method="play_hit"]
 [connection signal="arrow_missed" from="ArrowSystem" to="HUD/ShotResult" method="show_miss"]
 [connection signal="view_changed" from="ShotCamera" to="Player" method="set_busy"]
 [connection signal="arrow_landed" from="ReplayCamera" to="HitSound" method="play_hit"]

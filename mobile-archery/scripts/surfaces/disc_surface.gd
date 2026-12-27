@@ -15,6 +15,16 @@ func _ready() -> void:
 		push_error("%s has no shape, arrows will pass through it." % get_path())
 
 
+## Without the rounded rim, which makes no visible difference to things bumping into it.
+func create_physics_shape() -> Shape3D:
+	if shape == null:
+		return null
+	var physics_shape := CylinderShape3D.new()
+	physics_shape.radius = shape.radius
+	physics_shape.height = shape.thickness
+	return physics_shape
+
+
 ## The distance to a convex shape along a straight path is itself convex, so stepping by
 ## distance / closing speed never passes the first contact and settles in a few iterations.
 func _cast_local(from: Vector3, to: Vector3) -> float:

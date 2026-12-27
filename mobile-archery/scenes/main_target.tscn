@@ -1,17 +1,22 @@
 [gd_scene format=3 uid="uid://bco0k77qjvwxi"]
 
-[ext_resource type="Material" path="res://materials/main_target.tres" id="1_lkoqg"]
-[ext_resource type="Script" path="res://scripts/rounded_disc_mesh.gd" id="2_disc"]
-[ext_resource type="Script" path="res://scripts/target/target.gd" id="3_target"]
-[ext_resource type="Script" path="res://scripts/surfaces/disc_surface.gd" id="4_surface"]
-[ext_resource type="Resource" path="res://resources/target_surface.tres" id="5_data"]
+[ext_resource type="Material" uid="uid://cjurdxnm7y176" path="res://materials/main_target.tres" id="1_lkoqg"]
+[ext_resource type="Script" uid="uid://cliidahu0xufe" path="res://scripts/rounded_disc_mesh.gd" id="2_disc"]
+[ext_resource type="Script" uid="uid://s3boj16javwc" path="res://scripts/target/target.gd" id="3_target"]
+[ext_resource type="Script" uid="uid://f6lw6pyqbdpo" path="res://scripts/surfaces/disc_surface.gd" id="4_surface"]
+[ext_resource type="Resource" uid="uid://bc3tqiwmp3bg4" path="res://resources/target_surface.tres" id="5_data"]
 [ext_resource type="AudioStream" uid="uid://76w6m6o6c17i" path="res://sounds/bullseye_hit.wav" id="6_bullseye"]
+[ext_resource type="Script" uid="uid://doam2ytdeytj" path="res://scripts/surfaces/surface_body.gd" id="7_khy71"]
 
 [sub_resource type="PrimitiveMesh" id="RoundedDiscMesh_face"]
+resource_local_to_scene = false
+resource_name = ""
+lightmap_size_hint = Vector2i(0, 0)
+custom_aabb = AABB(0, 0, 0, 0, 0, 0)
+flip_faces = false
+add_uv2 = false
+uv2_padding = 2.0
 script = ExtResource("2_disc")
-radius = 0.61
-thickness = 0.15
-edge_radius = 0.05
 
 [node name="MainTarget" type="Node3D" unique_id=585100635 node_paths=PackedStringArray("surface")]
 script = ExtResource("3_target")
@@ -27,3 +32,7 @@ mesh = SubResource("RoundedDiscMesh_face")
 script = ExtResource("4_surface")
 shape = SubResource("RoundedDiscMesh_face")
 data = ExtResource("5_data")
+
+[node name="Body" type="StaticBody3D" parent="Face/Surface" unique_id=1315051118 node_paths=PackedStringArray("surface")]
+script = ExtResource("7_khy71")
+surface = NodePath("..")

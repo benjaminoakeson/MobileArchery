@@ -1,0 +1,34 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/currency/currency_item.gd" id="1_item"]
+[ext_resource type="PackedScene" path="res://models/gold_bar.glb" id="2_model"]
+[ext_resource type="Material" path="res://materials/gold/gold.tres" id="3_material"]
+
+[sub_resource type="PhysicsMaterial" id="Physics"]
+friction = 0.6
+bounce = 0.15
+
+[sub_resource type="ConvexPolygonShape3D" id="Shape"]
+points = PackedVector3Array(-0.096, -0.055, -0.196, -0.096, -0.055, 0.196, 0.096, -0.055, -0.196, 0.096, -0.055, 0.196, -0.069, 0.055, -0.169, -0.069, 0.055, 0.169, 0.069, 0.055, -0.169, 0.069, 0.055, 0.169)
+
+[node name="GoldBar" type="RigidBody3D" node_paths=PackedStringArray("model", "mesh", "collider")]
+collision_layer = 2
+collision_mask = 3
+physics_material_override = SubResource("Physics")
+mass = 0.8
+angular_damp = 0.8
+script = ExtResource("1_item")
+model = NodePath("Model")
+mesh = NodePath("Model/GoldBar")
+collider = NodePath("Collider")
+spin_scale = 0.7
+
+[node name="Model" parent="." instance=ExtResource("2_model")]
+
+[node name="GoldBar" parent="Model" index="0"]
+material_override = ExtResource("3_material")
+
+[node name="Collider" type="CollisionShape3D" parent="."]
+shape = SubResource("Shape")
+
+[editable path="Model"]

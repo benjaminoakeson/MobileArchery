@@ -1,4 +1,4 @@
-[gd_resource type="StandardMaterial3D" format=3]
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cshk0u5hsm636"]
 
 [ext_resource type="Texture2D" uid="uid://dy5p0n88yo210" path="res://textures/grass/GrassTexture.png" id="1_albedo"]
 [ext_resource type="Texture2D" uid="uid://bcxtxmwgphft" path="res://textures/grass/GrassNormal.png" id="2_normal"]

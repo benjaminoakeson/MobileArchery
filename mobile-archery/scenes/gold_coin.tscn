@@ -1,0 +1,35 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/currency/currency_item.gd" id="1_item"]
+[ext_resource type="PackedScene" path="res://models/gold_coin.glb" id="2_model"]
+[ext_resource type="Material" path="res://materials/gold/gold.tres" id="3_material"]
+
+[sub_resource type="PhysicsMaterial" id="Physics"]
+friction = 0.5
+bounce = 0.35
+
+[sub_resource type="CylinderShape3D" id="Shape"]
+radius = 0.2
+height = 0.054
+
+[node name="GoldCoin" type="RigidBody3D" node_paths=PackedStringArray("model", "mesh", "collider")]
+collision_layer = 2
+collision_mask = 3
+physics_material_override = SubResource("Physics")
+mass = 0.2
+angular_damp = 0.8
+script = ExtResource("1_item")
+model = NodePath("Model")
+mesh = NodePath("Model/GoldCoin")
+collider = NodePath("Collider")
+spin_scale = 2.2
+
+[node name="Model" parent="." instance=ExtResource("2_model")]
+
+[node name="GoldCoin" parent="Model" index="0"]
+material_override = ExtResource("3_material")
+
+[node name="Collider" type="CollisionShape3D" parent="."]
+shape = SubResource("Shape")
+
+[editable path="Model"]

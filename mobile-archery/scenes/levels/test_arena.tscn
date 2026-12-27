@@ -11,9 +11,9 @@
 [ext_resource type="Script" uid="uid://b3ixxgu83grgm" path="res://scripts/audio/hit_sound_player.gd" id="9_3h0lk"]
 [ext_resource type="Script" uid="uid://d2t6uo57m705s" path="res://scripts/audio/slow_motion_audio.gd" id="10_0271w"]
 [ext_resource type="Material" uid="uid://bforestsky001" path="res://shaders/forest_sky/forest_sky.tres" id="11_sky"]
-[ext_resource type="Material" path="res://materials/ground/grass.tres" id="12_o4ynd"]
-[ext_resource type="Script" path="res://scripts/surfaces/box_surface.gd" id="13_box"]
-[ext_resource type="Resource" path="res://resources/grass_surface.tres" id="14_grass"]
+[ext_resource type="Material" uid="uid://cshk0u5hsm636" path="res://materials/ground/grass.tres" id="12_o4ynd"]
+[ext_resource type="Script" uid="uid://bp65q35xhe1l" path="res://scripts/surfaces/box_surface.gd" id="13_box"]
+[ext_resource type="Resource" uid="uid://cpb7e3jvnqfbp" path="res://resources/grass_surface.tres" id="14_grass"]
 
 [sub_resource type="Sky" id="Sky_gt1ig"]
 sky_material = ExtResource("11_sky")
@@ -24,6 +24,7 @@ sky = SubResource("Sky_gt1ig")
 ambient_light_source = 3
 
 [node name="TestArena" type="Node3D" unique_id=380248811]
+physics_interpolation_mode = 2
 
 [node name="SimulationClock" type="Node" parent="." unique_id=1556765341]
 script = ExtResource("3_clock")
@@ -102,7 +103,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1.5, -30)
 script = ExtResource("9_3h0lk")
 close_player = NodePath("Close")
 
-[node name="Close" type="AudioStreamPlayer" parent="HitSound"]
+[node name="Close" type="AudioStreamPlayer" parent="HitSound" unique_id=1905139786]
 
 [node name="SlowMotionAudio" type="Node" parent="." unique_id=957063651 node_paths=PackedStringArray("clock", "replay")]
 script = ExtResource("10_0271w")
@@ -116,13 +117,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -38.5)
 size = Vector3(40, 1, 78)
 material = ExtResource("12_o4ynd")
 
-[node name="Surface" type="Node3D" parent="Level/CSGBox3D" node_paths=PackedStringArray("box")]
+[node name="Surface" type="Node3D" parent="Level/CSGBox3D" unique_id=637798273 node_paths=PackedStringArray("box")]
 script = ExtResource("13_box")
 box = NodePath("..")
 data = ExtResource("14_grass")
 
-[connection signal="arrow_landed" from="ArrowSystem" to="HitSound" method="play_hit"]
 [connection signal="arrow_landed" from="ArrowSystem" to="HUD/ShotResult" method="show_landing"]
+[connection signal="arrow_landed" from="ArrowSystem" to="HitSound" method="play_hit"]
 [connection signal="arrow_missed" from="ArrowSystem" to="HUD/ShotResult" method="show_miss"]
 [connection signal="view_changed" from="ShotCamera" to="Player" method="set_busy"]
 [connection signal="arrow_landed" from="ReplayCamera" to="HitSound" method="play_hit"]

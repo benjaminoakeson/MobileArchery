@@ -64,5 +64,10 @@ func get_normal(_local_point: Vector3) -> Vector3:
 	return get_front()
 
 
+## A physics shape that matches this surface, for SurfaceBody. Arrows never use it.
+func create_physics_shape() -> Shape3D:
+	return null
+
+
 func _cast_local(_from: Vector3, _to: Vector3) -> float:
 	return NO_HIT

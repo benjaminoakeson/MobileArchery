@@ -8,6 +8,8 @@ enum State { IDLE, FLYING, LANDING, LODGED }
 @export var model: Node3D
 ## The air trail behind the arrow. Leave empty for none.
 @export var trail: ArrowTrail
+## Distance from the tip to the back end.
+@export_range(0.1, 2.0, 0.01, "suffix:m") var length: float = 0.71
 
 var state := State.IDLE
 var previous_point: Vector3
@@ -87,6 +89,11 @@ func land(surface: ArrowSurface, local_point: Vector3) -> void:
 	recording.correct_last(current_point)
 	if trail != null:
 		trail.set_impact(hit_point, surface.get_normal(local_point), velocity)
+
+
+## The back end, in world space.
+func get_tail() -> Vector3:
+	return global_transform * Vector3(0.0, 0.0, length)
 
 
 ## Whether the arrow hit a target, instead of the ground or something else.

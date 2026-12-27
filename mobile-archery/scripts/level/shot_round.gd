@@ -22,6 +22,8 @@ signal ended
 
 var _fired: int = 0
 var _points: PackedInt32Array = []
+## The arrow of each shot in _points, or null for one that hit nothing.
+var _arrows: Array[Arrow] = []
 var _is_running: bool = false
 
 
@@ -39,6 +41,7 @@ func _ready() -> void:
 func begin() -> void:
 	_fired = 0
 	_points.clear()
+	_arrows.clear()
 	_is_running = true
 	began.emit(shots)
 
@@ -48,6 +51,16 @@ func stop() -> void:
 	if _is_running:
 		_is_running = false
 		ended.emit()
+
+
+## The points of a shot of the last round, counted from 0.
+func get_points(shot: int) -> int:
+	return _points[shot] if shot < _points.size() else 0
+
+
+## The arrow of a shot of the last round, or null if it is gone or hit nothing.
+func get_arrow(shot: int) -> Arrow:
+	return _arrows[shot] if shot < _arrows.size() and is_instance_valid(_arrows[shot]) else null
 
 
 func _on_arrow_fired(_arrow: Arrow) -> void:
@@ -60,11 +73,11 @@ func _on_arrow_fired(_arrow: Arrow) -> void:
 
 
 func _on_arrow_landed(arrow: Arrow) -> void:
-	_add_points(arrow.hit_surface.target.get_points(arrow.hit_local_point) if arrow.is_on_target() else 0)
+	_add_shot(arrow, arrow.hit_surface.target.get_points(arrow.hit_local_point) if arrow.is_on_target() else 0)
 
 
 func _on_arrow_missed(_arrow: Arrow) -> void:
-	_add_points(0)
+	_add_shot(null, 0)
 
 
 func _on_view_changed(is_active: bool) -> void:
@@ -72,10 +85,11 @@ func _on_view_changed(is_active: bool) -> void:
 		_finish_if_done()
 
 
-func _add_points(points: int) -> void:
+func _add_shot(arrow: Arrow, points: int) -> void:
 	if not _is_running:
 		return
 	_points.append(points)
+	_arrows.append(arrow)
 	if shot_camera == null or not shot_camera.is_active():
 		_finish_if_done()
 

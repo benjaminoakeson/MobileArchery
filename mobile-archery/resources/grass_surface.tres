@@ -1,12 +1,10 @@
-[gd_resource type="Resource" script_class="SurfaceData" format=3]
+[gd_resource type="Resource" script_class="SurfaceData" format=3 uid="uid://cpb7e3jvnqfbp"]
 
-[ext_resource type="Script" path="res://scripts/surfaces/surface_data.gd" id="1_data"]
-[ext_resource type="AudioStream" path="res://sounds/grass_hit.wav" id="2_hit"]
-[ext_resource type="AudioStream" path="res://sounds/close_hit.wav" id="3_close"]
+[ext_resource type="Script" uid="uid://btl4l88vhdsqc" path="res://scripts/surfaces/surface_data.gd" id="1_data"]
+[ext_resource type="AudioStream" uid="uid://csit0mxql83tv" path="res://sounds/grass_hit.wav" id="2_hit"]
+[ext_resource type="AudioStream" uid="uid://cnno83fv4ve00" path="res://sounds/close_hit.wav" id="3_close"]
 
 [resource]
 script = ExtResource("1_data")
-depth_per_speed = 0.002
-max_depth = 0.12
 hit_sound = ExtResource("2_hit")
 close_hit_sound = ExtResource("3_close")

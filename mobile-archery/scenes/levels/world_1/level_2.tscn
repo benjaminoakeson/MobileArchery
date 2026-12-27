@@ -1,0 +1,193 @@
+[gd_scene format=3 uid="uid://bm2cohr3d64s4"]
+
+[ext_resource type="Script" uid="uid://b4r6ax486gr4w" path="res://scripts/level/level.gd" id="1_vxvcx"]
+[ext_resource type="Script" uid="uid://b0300yvxoc46a" path="res://scripts/simulation/simulation_clock.gd" id="2_fn0hq"]
+[ext_resource type="Script" uid="uid://bxe7nskmvrfi" path="res://scripts/arrow/arrow_system.gd" id="3_0ipy1"]
+[ext_resource type="PackedScene" path="res://scenes/arrow.tscn" id="4_a67jt"]
+[ext_resource type="Script" uid="uid://cbu6mpwgqfngd" path="res://scripts/camera/shot_camera.gd" id="5_063ak"]
+[ext_resource type="Script" uid="uid://dmdvhfveru6c0" path="res://scripts/camera/shot_replay.gd" id="6_vmkk2"]
+[ext_resource type="Script" uid="uid://cx0ep6djojxip" path="res://scripts/camera/preview_camera.gd" id="7_oljvo"]
+[ext_resource type="Script" uid="uid://bxroxya32tbc4" path="res://scripts/camera/results_camera.gd" id="8_du4up"]
+[ext_resource type="Script" uid="uid://rvwqq3dxe2cb" path="res://scripts/level/shot_round.gd" id="9_ysef4"]
+[ext_resource type="PackedScene" uid="uid://dkr17lib7a8ri" path="res://scenes/player.tscn" id="10_0wo84"]
+[ext_resource type="PackedScene" uid="uid://bco0k77qjvwxi" path="res://scenes/main_target.tscn" id="11_nee4n"]
+[ext_resource type="Material" uid="uid://bforestsky001" path="res://shaders/forest_sky/forest_sky.tres" id="12_nob5f"]
+[ext_resource type="Script" uid="uid://ch02rq7c8m23m" path="res://scripts/ui/shot_result_label.gd" id="13_2f03v"]
+[ext_resource type="Script" uid="uid://5xmivlug3rt1" path="res://scripts/menu/safe_area.gd" id="14_ivjg2"]
+[ext_resource type="PackedScene" path="res://scenes/ui/quiver.tscn" id="15_y0kgi"]
+[ext_resource type="Script" uid="uid://b3ixxgu83grgm" path="res://scripts/audio/hit_sound_player.gd" id="16_mldhh"]
+[ext_resource type="Script" uid="uid://d2t6uo57m705s" path="res://scripts/audio/slow_motion_audio.gd" id="17_kjejr"]
+[ext_resource type="Material" uid="uid://cshk0u5hsm636" path="res://materials/ground/grass.tres" id="18_mocdy"]
+[ext_resource type="Script" uid="uid://bp65q35xhe1l" path="res://scripts/surfaces/box_surface.gd" id="19_056no"]
+[ext_resource type="Resource" uid="uid://cpb7e3jvnqfbp" path="res://resources/grass_surface.tres" id="20_6ygol"]
+[ext_resource type="Script" uid="uid://doam2ytdeytj" path="res://scripts/surfaces/surface_body.gd" id="21_tnjb6"]
+[ext_resource type="Script" uid="uid://buf87ns23p01t" path="res://scripts/currency/currency_spray.gd" id="22_53twn"]
+[ext_resource type="Script" uid="uid://2lif4qj0j8ly" path="res://scripts/currency/currency_data.gd" id="23_l47vo"]
+[ext_resource type="Resource" path="res://resources/currency/gold_coin.tres" id="24_s3dds"]
+[ext_resource type="Resource" path="res://resources/currency/gold_bar.tres" id="25_qapmu"]
+
+[sub_resource type="Sky" id="Sky_gt1ig"]
+sky_material = ExtResource("12_nob5f")
+
+[sub_resource type="Environment" id="Environment_2p0f5"]
+background_mode = 2
+sky = SubResource("Sky_gt1ig")
+ambient_light_source = 3
+
+[node name="Level2" type="Node3D" unique_id=1165374548 node_paths=PackedStringArray("player", "arrow_system", "preview_camera", "shot_round", "results_camera", "currency_spray")]
+physics_interpolation_mode = 2
+script = ExtResource("1_vxvcx")
+player = NodePath("Player")
+arrow_system = NodePath("ArrowSystem")
+preview_camera = NodePath("PreviewCamera")
+shot_round = NodePath("ShotRound")
+results_camera = NodePath("ResultsCamera")
+currency_spray = NodePath("CurrencySpray")
+
+[node name="SimulationClock" type="Node" parent="." unique_id=106800713]
+script = ExtResource("2_fn0hq")
+
+[node name="ArrowSystem" type="Node3D" parent="." unique_id=412022701 node_paths=PackedStringArray("clock")]
+script = ExtResource("3_0ipy1")
+clock = NodePath("../SimulationClock")
+arrow_scene = ExtResource("4_a67jt")
+max_flight_time = 2.0
+
+[node name="ShotCamera" type="Camera3D" parent="." unique_id=524739111 node_paths=PackedStringArray("clock", "arrow_system", "replay")]
+keep_aspect = 0
+script = ExtResource("5_063ak")
+clock = NodePath("../SimulationClock")
+arrow_system = NodePath("../ArrowSystem")
+replay = NodePath("../ReplayCamera")
+
+[node name="ReplayCamera" type="Camera3D" parent="." unique_id=662502675 node_paths=PackedStringArray("clock")]
+keep_aspect = 0
+fov = 60.0
+script = ExtResource("6_vmkk2")
+clock = NodePath("../SimulationClock")
+
+[node name="PreviewCamera" type="Camera3D" parent="." unique_id=595749831]
+transform = Transform3D(1, 0, 0, 0, 0.9848078, 0.17364818, 0, -0.17364818, 0.9848078, 0, 3.1, 5.5)
+keep_aspect = 0
+fov = 60.0
+script = ExtResource("7_oljvo")
+
+[node name="ResultsCamera" type="Camera3D" parent="." unique_id=357559605 node_paths=PackedStringArray("target")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.85, -7.3)
+keep_aspect = 0
+fov = 55.0
+script = ExtResource("8_du4up")
+target = NodePath("../MainTarget")
+
+[node name="ShotRound" type="Node" parent="." unique_id=636196909 node_paths=PackedStringArray("arrow_system", "shot_camera")]
+script = ExtResource("9_ysef4")
+arrow_system = NodePath("../ArrowSystem")
+shot_camera = NodePath("../ShotCamera")
+
+[node name="Player" parent="." unique_id=13235907 node_paths=PackedStringArray("clock", "arrow_system") instance=ExtResource("10_0wo84")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+clock = NodePath("../SimulationClock")
+arrow_system = NodePath("../ArrowSystem")
+
+[node name="MainTarget" parent="." unique_id=585100635 instance=ExtResource("11_nee4n")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -25)
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=802270971]
+transform = Transform3D(0.8660254, -0.3213938, 0.38302222, 0, 0.76604444, 0.6427876, -0.5, -0.55667037, 0.66341394, 0, 0, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1448628351]
+environment = SubResource("Environment_2p0f5")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1374225561]
+
+[node name="ShotResult" type="Label" parent="HUD" unique_id=1361569565]
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 260.0
+offset_bottom = 420.0
+grow_horizontal = 2
+theme_override_colors/font_outline_color = Color(0.1, 0.1, 0.12, 1)
+theme_override_constants/outline_size = 20
+theme_override_font_sizes/font_size = 110
+horizontal_alignment = 1
+script = ExtResource("13_2f03v")
+
+[node name="ReplayHint" type="Label" parent="HUD" unique_id=2094957187]
+visible = false
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -300.0
+offset_bottom = -180.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_outline_color = Color(0.1, 0.1, 0.12, 1)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 48
+text = "Replay
+Tap to skip"
+horizontal_alignment = 1
+
+[node name="SafeArea" type="MarginContainer" parent="HUD" unique_id=1654472756]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("14_ivjg2")
+padding = 0
+
+[node name="Quiver" parent="HUD/SafeArea" unique_id=738220724 instance=ExtResource("15_y0kgi")]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+
+[node name="HitSound" type="AudioStreamPlayer" parent="." unique_id=547144674 node_paths=PackedStringArray("close_player")]
+script = ExtResource("16_mldhh")
+close_player = NodePath("Close")
+
+[node name="Close" type="AudioStreamPlayer" parent="HitSound" unique_id=1162326664]
+
+[node name="SlowMotionAudio" type="Node" parent="." unique_id=1069758132 node_paths=PackedStringArray("clock", "replay")]
+script = ExtResource("17_kjejr")
+clock = NodePath("../SimulationClock")
+replay = NodePath("../ReplayCamera")
+
+[node name="Level" type="CSGCombiner3D" parent="." unique_id=999109091]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Level" unique_id=1056792172]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -48)
+size = Vector3(50, 1, 103)
+material = ExtResource("18_mocdy")
+
+[node name="Surface" type="Node3D" parent="Level/CSGBox3D" unique_id=320454736 node_paths=PackedStringArray("box")]
+script = ExtResource("19_056no")
+box = NodePath("..")
+data = ExtResource("20_6ygol")
+
+[node name="Body" type="StaticBody3D" parent="Level/CSGBox3D/Surface" unique_id=1690978921 node_paths=PackedStringArray("surface")]
+script = ExtResource("21_tnjb6")
+surface = NodePath("..")
+
+[node name="CurrencySpray" type="Node3D" parent="." unique_id=1169246290 node_paths=PackedStringArray("clock")]
+physics_interpolation_mode = 1
+script = ExtResource("22_53twn")
+clock = NodePath("../SimulationClock")
+currencies = Array[ExtResource("23_l47vo")]([ExtResource("24_s3dds"), ExtResource("25_qapmu")])
+
+[connection signal="arrow_landed" from="ArrowSystem" to="HUD/ShotResult" method="show_landing"]
+[connection signal="arrow_landed" from="ArrowSystem" to="HitSound" method="play_hit"]
+[connection signal="arrow_missed" from="ArrowSystem" to="HUD/ShotResult" method="show_miss"]
+[connection signal="view_changed" from="ShotCamera" to="Player" method="set_busy"]
+[connection signal="arrow_landed" from="ReplayCamera" to="HitSound" method="play_hit"]
+[connection signal="arrow_released" from="ReplayCamera" to="Player" method="release_string"]
+[connection signal="playing_changed" from="ReplayCamera" to="Player" method="show_last_draw"]
+[connection signal="playing_changed" from="ReplayCamera" to="HUD/ReplayHint" method="set_visible"]
+[connection signal="arrow_used" from="ShotRound" to="HUD/SafeArea/Quiver" method="take_arrow"]
+[connection signal="began" from="ShotRound" to="HUD/SafeArea/Quiver" method="fill"]
+[connection signal="ended" from="ShotRound" to="HUD/ShotResult" method="hide"]
+[connection signal="ended" from="ShotRound" to="HUD/SafeArea/Quiver" method="put_away"]
+[connection signal="shot_fired" from="Player" to="ArrowSystem" method="fire"]
+[connection signal="scored" from="MainTarget" to="HUD/ShotResult" method="show_score"]

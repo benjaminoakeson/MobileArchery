@@ -8,6 +8,7 @@
 [ext_resource type="AudioStream" uid="uid://mokvg04vivl8" path="res://sounds/ConesWorldTheme.mp3" id="6_theme"]
 
 [node name="Main" type="Node" node_paths=PackedStringArray("level_parent", "preview_screen", "results_screen", "music")]
+physics_interpolation_mode = 2
 script = ExtResource("1_main")
 level_scene = ExtResource("2_level")
 level_parent = NodePath("LevelParent")

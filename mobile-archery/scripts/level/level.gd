@@ -14,6 +14,8 @@ enum State { PREVIEW, STARTING, ROUND, FINISHED }
 @export var shot_round: ShotRound
 ## Shows the target after a round. Leave empty to stay at the player's view.
 @export var results_camera: ResultsCamera
+## Pays out the points of a round. Leave empty for no currency.
+@export var currency_spray: CurrencySpray
 
 var _state := State.FINISHED
 
@@ -36,6 +38,8 @@ func show_preview(is_cut: bool = false) -> void:
 	if results_camera != null:
 		results_camera.stop()
 	preview_camera.show_view(is_cut)
+	if currency_spray != null:
+		currency_spray.clear(is_cut)
 	player.reset_aim()
 	arrow_system.clear()
 
@@ -47,6 +51,12 @@ func start_round() -> bool:
 	_state = State.STARTING
 	preview_camera.hand_over(player.camera)
 	return true
+
+
+## Sprays the points of a shot of the finished round out of its arrow, as currency.
+func pay_shot(shot: int) -> void:
+	if currency_spray != null and _state == State.FINISHED:
+		currency_spray.pay(shot_round.get_points(shot), shot_round.get_arrow(shot))
 
 
 func _begin_round() -> void:

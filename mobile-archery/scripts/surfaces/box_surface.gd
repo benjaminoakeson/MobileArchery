@@ -24,6 +24,14 @@ func get_normal(local_point: Vector3) -> Vector3:
 	return (global_basis * normal).normalized()
 
 
+func create_physics_shape() -> Shape3D:
+	if box == null:
+		return null
+	var physics_shape := BoxShape3D.new()
+	physics_shape.size = box.size
+	return physics_shape
+
+
 ## The path is inside the box while it is between all three pairs of opposite sides at once.
 func _cast_local(from: Vector3, to: Vector3) -> float:
 	if box == null:

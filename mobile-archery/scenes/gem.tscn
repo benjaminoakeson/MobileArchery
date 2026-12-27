@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://dvnbcmtvmjsm1"]
+
+[ext_resource type="Script" path="res://scripts/currency/currency_item.gd" id="1_item"]
+[ext_resource type="PackedScene" path="res://models/gem.glb" id="2_model"]
+[ext_resource type="Material" path="res://materials/gems/emerald_shader.tres" id="3_material"]
+
+[sub_resource type="PhysicsMaterial" id="Physics"]
+friction = 0.8
+bounce = 0.4
+
+[sub_resource type="SphereShape3D" id="Shape"]
+radius = 0.19
+
+[node name="Gem" type="RigidBody3D" node_paths=PackedStringArray("model", "mesh", "collider")]
+collision_layer = 2
+collision_mask = 3
+physics_material_override = SubResource("Physics")
+mass = 0.15
+angular_damp = 4.0
+linear_damp = 0.3
+script = ExtResource("1_item")
+model = NodePath("Model")
+mesh = NodePath("Model/Gem")
+collider = NodePath("Collider")
+spin_scale = 1.0
+
+[node name="Model" parent="." instance=ExtResource("2_model")]
+
+[node name="Gem" parent="Model" index="0"]
+material_override = ExtResource("3_material")
+
+[node name="Collider" type="CollisionShape3D" parent="."]
+shape = SubResource("Shape")
+
+[editable path="Model"]
