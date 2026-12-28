@@ -33,7 +33,7 @@ script = ExtResource("3_clock")
 script = ExtResource("4_arrows")
 clock = NodePath("../SimulationClock")
 arrow_scene = ExtResource("5_arrow")
-max_flight_time = 2.0
+bounds = AABB(-60, -10, -120, 120, 100, 140)
 
 [node name="ShotCamera" type="Camera3D" parent="." unique_id=704388887 node_paths=PackedStringArray("clock", "arrow_system", "replay")]
 keep_aspect = 0
@@ -100,10 +100,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1.5, -20)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1.5, -30)
 
 [node name="HitSound" type="AudioStreamPlayer" parent="." unique_id=1722776252 node_paths=PackedStringArray("close_player")]
+bus = &"SFX"
 script = ExtResource("9_3h0lk")
 close_player = NodePath("Close")
 
 [node name="Close" type="AudioStreamPlayer" parent="HitSound" unique_id=1905139786]
+bus = &"SFX"
 
 [node name="SlowMotionAudio" type="Node" parent="." unique_id=957063651 node_paths=PackedStringArray("clock", "replay")]
 script = ExtResource("10_0271w")

@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/screen_flash.gd" id="1_flash"]
+
+[sub_resource type="Gradient" id="Gradient_flash"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.45)
+
+[sub_resource type="GradientTexture2D" id="Texture_flash"]
+gradient = SubResource("Gradient_flash")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="ScreenFlash" type="TextureRect"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("Texture_flash")
+expand_mode = 1
+script = ExtResource("1_flash")

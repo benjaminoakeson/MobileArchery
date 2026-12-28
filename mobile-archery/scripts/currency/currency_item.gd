@@ -21,10 +21,8 @@ var _spin: Vector3
 var _fall_scale: float = 1.0
 ## Game speed that the current movement is matched to.
 var _speed: float = 1.0
-## Time since it was thrown, and how long it has been lying still.
-var _thrown_time: float = 0.0
-var _still_time: float = 0.0
-var _has_landed: bool = false
+## Time until it can be collected.
+var _free_left: float = 0.0
 
 
 func _ready() -> void:
@@ -50,17 +48,17 @@ func set_model_size(size: float) -> void:
 
 
 ## Gets ready to be thrown from a point after a delay, tumbling end over end. Spin is in radians per
-## second around its axis, and the turn is how far around that axis it starts.
+## second around its axis, and the turn is how far around that axis it starts. It can be collected once
+## it has been flying for the free time.
 func throw(
-	from: Vector3, velocity: Vector3, spin: Vector3, turn: float, fall_scale: float, delay: float
+	from: Vector3, velocity: Vector3, spin: Vector3, turn: float, fall_scale: float, delay: float,
+	free_time: float
 ) -> void:
 	_velocity = velocity
 	_spin = spin * spin_scale
 	_fall_scale = fall_scale
 	_delay = maxf(delay, 0.001)
-	_thrown_time = 0.0
-	_still_time = 0.0
-	_has_landed = false
+	_free_left = maxf(free_time, 0.001)
 	var axis := Vector3.RIGHT if spin.is_zero_approx() else spin.normalized()
 	var side := axis.cross(Vector3.UP if absf(axis.y) < 0.99 else Vector3.BACK).normalized()
 	var start := Basis(axis, side.cross(axis), side)
@@ -86,20 +84,16 @@ func wait(time: float, speed: float) -> bool:
 	return false
 
 
-## Checks whether it has come to rest after a throw. It counts as still below a speed, and as landed
-## once it stays still for the rest time or the longest time is over. Returns true only once.
-func check_landed(time: float, still_speed: float, rest_time: float, longest_time: float) -> bool:
-	if _has_landed or freeze:
+## Counts down the time it flies freely. Returns true only once, when that is over.
+func count_free_time(time: float) -> bool:
+	if _free_left <= 0.0 or freeze:
 		return false
-	_thrown_time += time
-	var is_still := sleeping or linear_velocity.length() < still_speed * _speed
-	_still_time = _still_time + time if is_still else 0.0
-	_has_landed = _still_time >= rest_time or _thrown_time >= longest_time
-	return _has_landed
+	_free_left -= time
+	return _free_left <= 0.0
 
 
-func has_landed() -> bool:
-	return _has_landed
+func is_flying_freely() -> bool:
+	return _free_left > 0.0
 
 
 ## Takes it out of the physics world but keeps it visible, to be moved by something else.

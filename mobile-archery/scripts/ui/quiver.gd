@@ -2,10 +2,16 @@ class_name Quiver
 extends Control
 ## Shows how many arrows are left: one in the quiver for each, and a number.
 ## Slides in when it is filled and out when it is put away. Its offset transform in the scene is
-## where it rests, so it can be tilted and hang off the screen.
+## where it rests, so it can be tilted and hang off the screen. It has to count for touches as well, or they
+## would only work where the quiver isn't drawn.
+
+## The quiver was tapped, as long as it isn't put away.
+signal pressed
 
 @export var arrow_texture: Texture2D
 @export var count_label: Label
+## Covers the quiver and its arrows.
+@export var button: BaseButton
 
 @export_group("Arrows")
 @export var arrow_size: Vector2 = Vector2(108.0, 540.0)
@@ -35,8 +41,11 @@ var _leave_tween: Tween
 
 func _ready() -> void:
 	mouse_filter = MOUSE_FILTER_IGNORE
-	if arrow_texture == null or count_label == null:
-		push_error("%s needs an arrow texture and a count label." % get_path())
+	if arrow_texture == null or count_label == null or button == null:
+		push_error("%s needs an arrow texture, a count label and a button." % get_path())
+	else:
+		button.pressed.connect(pressed.emit)
+	mouse_behavior_recursive = MOUSE_BEHAVIOR_DISABLED
 	offset_transform_enabled = true
 	_rest_offset = offset_transform_position
 	offset_transform_position = _rest_offset + slide
@@ -51,6 +60,7 @@ func fill(arrows: int) -> void:
 		_leave_tween.kill()
 	_set_leaving(1.0)
 	_set_arrows_left(arrows)
+	mouse_behavior_recursive = MOUSE_BEHAVIOR_INHERITED
 	show()
 	_slide_to(_rest_offset, 1.0, Tween.EASE_OUT)
 
@@ -65,8 +75,15 @@ func take_arrow(arrows_left: int) -> void:
 
 
 func put_away() -> void:
+	# Touches go straight through while it leaves.
+	mouse_behavior_recursive = MOUSE_BEHAVIOR_DISABLED
 	_slide_to(_rest_offset + slide, 0.0, Tween.EASE_IN)
 	_slide_tween.chain().tween_callback(hide)
+
+
+## The middle of its bottom part, on the screen.
+func get_screen_center() -> Vector2:
+	return get_global_transform_with_canvas() * offset_transform_pivot
 
 
 func _draw() -> void:

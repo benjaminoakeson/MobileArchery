@@ -2,8 +2,11 @@
 
 [ext_resource type="Script" path="res://scripts/currency/wallet_display.gd" id="1_display"]
 [ext_resource type="Texture2D" path="res://textures/wallet/wallet.svg" id="2_bag"]
+[ext_resource type="Script" path="res://scripts/audio/rising_sound_player.gd" id="3_rising"]
+[ext_resource type="AudioStream" path="res://sounds/coin.wav" id="4_coin"]
+[ext_resource type="AudioStream" path="res://sounds/gem_drop.wav" id="5_gem"]
 
-[node name="WalletDisplay" type="Control" node_paths=PackedStringArray("count_label", "opening")]
+[node name="WalletDisplay" type="Control" node_paths=PackedStringArray("count_label", "opening", "coin_sounds", "gem_sound")]
 custom_minimum_size = Vector2(270, 310)
 layout_mode = 3
 anchors_preset = 0
@@ -13,6 +16,8 @@ mouse_filter = 2
 script = ExtResource("1_display")
 count_label = NodePath("Count")
 opening = NodePath("Opening")
+coin_sounds = NodePath("CoinSounds")
+gem_sound = NodePath("GemSound")
 
 [node name="Bag" type="TextureRect" parent="."]
 layout_mode = 1
@@ -47,3 +52,12 @@ theme_override_font_sizes/font_size = 76
 text = "0"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="CoinSounds" type="AudioStreamPlayer" parent="."]
+bus = &"SFX"
+script = ExtResource("3_rising")
+sound = ExtResource("4_coin")
+
+[node name="GemSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_gem")
+bus = &"SFX"

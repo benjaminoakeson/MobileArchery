@@ -15,7 +15,7 @@ signal speed_changed(speed: float)
 		if speed == value:
 			return
 		speed = value
-		speed_changed.emit(speed)
+		speed_changed.emit(get_speed())
 @export var paused: bool = false:
 	set(value):
 		if paused == value:
@@ -25,6 +25,14 @@ signal speed_changed(speed: float)
 ## Longest real frame that is simulated. After a longer hitch the game resumes instead of catching up.
 @export_range(0.02, 0.5, 0.01, "suffix:s") var max_frame_time: float = 0.1
 
+## Multiplies the speed for a moment, such as while the player hurries something along. Separate, so that
+## whatever sets one of them doesn't have to know about the other.
+var boost: float = 1.0:
+	set(value):
+		if boost == value:
+			return
+		boost = value
+		speed_changed.emit(get_speed())
 ## Steps run so far.
 var step_count: int = 0
 
@@ -43,8 +51,7 @@ func _process(delta: float) -> void:
 	_pending += scale_delta(delta)
 	while _pending >= step_delta and not paused:
 		_pending -= step_delta
-		step_count += 1
-		stepped.emit(step_delta)
+		_step(step_delta)
 
 
 ## Game time covered by one step.
@@ -52,11 +59,21 @@ func get_step_delta() -> float:
 	return 1.0 / steps_per_second
 
 
+## How fast the game runs right now, with the boost. Being paused is separate.
+func get_speed() -> float:
+	return maxf(speed * boost, 0.0)
+
+
 ## Converts a real frame time to game time, for visuals that should slow and pause with the game.
 func scale_delta(delta: float) -> float:
-	return 0.0 if paused else minf(delta, max_frame_time) * maxf(speed, 0.0)
+	return 0.0 if paused else minf(delta, max_frame_time) * get_speed()
 
 
 ## How far time is between the last step and the next one, from 0 to 1. Use it to smooth visuals.
 func get_step_fraction() -> float:
 	return clampf(_pending * steps_per_second, 0.0, 1.0)
+
+
+func _step(step_delta: float) -> void:
+	step_count += 1
+	stepped.emit(step_delta)

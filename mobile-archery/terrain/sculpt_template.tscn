@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="Terrain3DAssets" path="res://terrain/textures.tres" id="1_e3u0g"]
+[ext_resource type="Script" path="res://terrain/terrain_baker.gd" id="2_v2faq"]
+
+[sub_resource type="Terrain3DMaterial" id="Terrain3DMaterial_e112r"]
+world_background = 0
+
+[node name="Sculpt" type="Node3D" unique_id=953468645]
+
+[node name="Terrain3D" type="Terrain3D" parent="." unique_id=2090865282]
+material = SubResource("Terrain3DMaterial_e112r")
+assets = ExtResource("1_e3u0g")
+collision_mode = 0
+displacement_sharpness = 0.5
+
+[node name="TerrainBaker" type="Node" parent="." unique_id=1929488238 node_paths=PackedStringArray("terrain")]
+script = ExtResource("2_v2faq")
+terrain = NodePath("../Terrain3D")

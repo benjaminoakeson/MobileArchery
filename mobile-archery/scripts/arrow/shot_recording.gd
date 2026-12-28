@@ -7,6 +7,9 @@ var _directions: PackedVector3Array = []
 var _rolls: PackedFloat32Array = []
 ## Distance flown up to each entry.
 var _distances: PackedFloat32Array = []
+## Distance flown up to each glance, and what it glanced off.
+var _glance_distances: PackedFloat32Array = []
+var _glance_data: Array[SurfaceData] = []
 
 
 func clear() -> void:
@@ -14,6 +17,8 @@ func clear() -> void:
 	_directions.clear()
 	_rolls.clear()
 	_distances.clear()
+	_glance_distances.clear()
+	_glance_data.clear()
 
 
 func add(point: Vector3, direction: Vector3, roll: float) -> void:
@@ -33,6 +38,25 @@ func correct_last(point: Vector3) -> void:
 		return
 	_points[last] = point
 	_distances[last] = _distances[last - 1] + _points[last - 1].distance_to(point)
+
+
+## Marks the last entry as a glance.
+func add_glance(data: SurfaceData) -> void:
+	_glance_distances.append(get_length())
+	_glance_data.append(data)
+
+
+func get_glance_count() -> int:
+	return _glance_distances.size()
+
+
+## How far the arrow had flown at a glance, counted from 0.
+func get_glance_distance(glance: int) -> float:
+	return _glance_distances[glance]
+
+
+func get_glance_data(glance: int) -> SurfaceData:
+	return _glance_data[glance]
 
 
 func get_length() -> float:

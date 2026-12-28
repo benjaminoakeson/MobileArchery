@@ -1,0 +1,96 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/menu/quick_menu.gd" id="1_menu"]
+[ext_resource type="Script" path="res://scripts/menu/radial_fan.gd" id="2_fan"]
+[ext_resource type="Script" path="res://scripts/menu/safe_area.gd" id="3_safe"]
+[ext_resource type="Theme" path="res://resources/menu_theme.tres" id="4_theme"]
+[ext_resource type="Texture2D" path="res://textures/menu/exit.svg" id="5_exit"]
+
+[sub_resource type="StyleBoxEmpty" id="Style_backdrop"]
+
+[node name="QuickMenu" type="Control" node_paths=PackedStringArray("fan", "backdrop", "button", "content")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("4_theme")
+script = ExtResource("1_menu")
+fan = NodePath("SafeArea/Fan")
+backdrop = NodePath("Backdrop")
+button = NodePath("SafeArea/Fan/Exit")
+content = NodePath("SafeArea")
+slide = Vector2(0, 0)
+transition_time = 0.25
+
+[node name="Shade" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.03, 0.05, 0.08, 0.6)
+
+[node name="Backdrop" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_mode = 0
+theme_override_styles/hover = SubResource("Style_backdrop")
+theme_override_styles/normal = SubResource("Style_backdrop")
+theme_override_styles/pressed = SubResource("Style_backdrop")
+
+[node name="SafeArea" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("3_safe")
+padding = 24
+
+[node name="Fan" type="Control" parent="SafeArea"]
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("2_fan")
+
+[node name="Exit" type="Button" parent="SafeArea/Fan"]
+custom_minimum_size = Vector2(216, 216)
+layout_mode = 0
+offset_right = 216.0
+offset_bottom = 216.0
+focus_mode = 0
+theme_type_variation = &"TileButton"
+
+[node name="Content" type="VBoxContainer" parent="SafeArea/Fan/Exit"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="SafeArea/Fan/Exit/Content"]
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+texture = ExtResource("5_exit")
+
+[node name="Label" type="Label" parent="SafeArea/Fan/Exit/Content"]
+layout_mode = 2
+theme_type_variation = &"TileLabel"
+text = "Exit"
+horizontal_alignment = 1

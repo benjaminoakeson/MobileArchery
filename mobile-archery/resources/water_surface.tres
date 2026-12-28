@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="SurfaceData" format=3]
+
+[ext_resource type="Script" uid="uid://btl4l88vhdsqc" path="res://scripts/surfaces/surface_data.gd" id="1_data"]
+
+[resource]
+script = ExtResource("1_data")
+depth_per_speed = 0.02
+max_depth = 0.6
+is_liquid = true

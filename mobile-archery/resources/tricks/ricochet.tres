@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="TrickData" format=3]
+
+[ext_resource type="Script" path="res://scripts/scoring/trick_data.gd" id="1_data"]
+[ext_resource type="AudioStream" path="res://sounds/ricochet.wav" id="2_sound"]
+
+[resource]
+script = ExtResource("1_data")
+title = "Ricochet"
+multiplier = 3
+extra_multiplier = 2
+color = Color(1, 0.55, 0.2, 1)
+sound = ExtResource("2_sound")

@@ -1,4 +1,5 @@
-"""Builds the starting arrow and exports it to ../arrow.glb.
+"""Builds the starting arrow and exports it to ../arrow.glb, and its two halves for when it breaks to
+../arrow_front.glb and ../arrow_back.glb.
 
 Run: blender --background --python arrow.py [-- preview.png]
 
@@ -46,6 +47,13 @@ VANE_THICKNESS_EDGE = 0.0010
 # How far the vanes reach into the shaft, so no gap shows.
 VANE_SINK = 0.0010
 
+# Where the shaft breaks, and how far each splinter around it sticks out to the front or back.
+BREAK = 0.330
+SPLINTERS = [0.000, 0.016, -0.006, 0.009, -0.014, 0.004, 0.026, -0.003,
+             -0.018, 0.007, -0.009, 0.019, 0.001, -0.012, 0.012, -0.005]
+# The broken end is hollow this deep.
+BREAK_DEPTH = 0.012
+
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
 
@@ -82,6 +90,30 @@ def lathe(rows, hard_rows=()):
     for row in hard_rows:
         for i in range(SEGMENTS):
             bm.edges.get((loops[row][i], loops[row][(i + 1) % SEGMENTS])).smooth = False
+    return bm
+
+
+def broken_shaft(is_front):
+    """One half of the shaft, with a splintered end. The splinters of both halves fit together."""
+    rows = SHAFT[:2] if is_front else SHAFT[:1:-1]
+    bm = bmesh.new()
+
+    def ring(radius, heights):
+        return [bm.verts.new((radius * math.cos(math.tau * i / SEGMENTS),
+                              radius * math.sin(math.tau * i / SEGMENTS), z)) for i, z in enumerate(heights)]
+
+    loops = [ring(r, [z] * SEGMENTS) for z, r in rows]
+    loops.append(ring(SHAFT_RADIUS, [BREAK + splinter for splinter in SPLINTERS]))
+    for a, b in zip(loops, loops[1:]):
+        for i in range(SEGMENTS):
+            j = (i + 1) % SEGMENTS
+            bm.faces.new((a[i], a[j], b[j], b[i]))
+    bm.faces.new(loops[0])
+    middle = bm.verts.new((0, 0, BREAK + (-BREAK_DEPTH if is_front else BREAK_DEPTH)))
+    for i in range(SEGMENTS):
+        j = (i + 1) % SEGMENTS
+        bm.faces.new((loops[-1][i], loops[-1][j], middle))
+        bm.edges.get((loops[-1][i], loops[-1][j])).smooth = False
     return bm
 
 
@@ -177,6 +209,23 @@ bpy.ops.wm.save_as_mainfile(filepath=str(HERE / "arrow.blend"), compress=True)
 bpy.ops.export_scene.gltf(filepath=str(HERE.parent / "arrow.glb"), export_format="GLB",
                           export_yup=True, export_animations=False, export_texcoords=False)
 
+# --- Halves ----------------------------------------------------------------------------------
+# Not in arrow.blend. They keep the arrow's origin, so together they are where the arrow was.
+halves = [
+    build("ArrowFront", [(lathe(POINT, POINT_EDGES), STEEL), (broken_shaft(True), CARBON)]),
+    build("ArrowBack", [
+        (broken_shaft(False), CARBON), (lathe(NOCK), BLUE), (prong(1), BLUE), (prong(-1), BLUE),
+        (vane(0.0), WHITE), (vane(third), BLUE), (vane(-third), BLUE),
+    ]),
+]
+for half, file in zip(halves, ("arrow_front.glb", "arrow_back.glb")):
+    bpy.ops.object.select_all(action="DESELECT")
+    half.select_set(True)
+    bpy.ops.export_scene.gltf(filepath=str(HERE.parent / file), export_format="GLB", use_selection=True,
+                              export_yup=True, export_animations=False, export_texcoords=False)
+    # Out of the way of the preview.
+    half.hide_render = True
+
 # --- Preview ---------------------------------------------------------------------------------
 if "--" in sys.argv:
     world = bpy.data.worlds.new("World")
@@ -198,8 +247,14 @@ if "--" in sys.argv:
     scene.cycles.samples = 24
     scene.render.resolution_x, scene.render.resolution_y = 900, 600
     views = [((0.8, 0.45, 1.15), (0, 0, 0.35)), ((0.10, 0.06, -0.06), (0, 0, 0.03)),
-             ((0.12, 0.14, 0.86), (0, 0, 0.64))]
+             ((0.12, 0.14, 0.86), (0, 0, 0.64)), ((0.18, 0.1, 0.36), (0, 0, 0.33))]
     for index, (position, target) in enumerate(views):
+        # The last one shows the halves, a little apart.
+        is_broken = index == len(views) - 1
+        arrow.hide_render = is_broken
+        for half, side in zip(halves, (-1, 1)):
+            half.hide_render = not is_broken
+            half.location = TO_BLENDER @ Vector((0, 0, side * 0.03))
         camera.location = TO_BLENDER @ Vector(position)
         aim = TO_BLENDER @ Vector(target) - camera.location
         camera.rotation_euler = aim.to_track_quat("-Z", "Y").to_euler()

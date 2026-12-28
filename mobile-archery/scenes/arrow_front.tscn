@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/arrow/arrow_piece.gd" id="1_piece"]
+[ext_resource type="PackedScene" path="res://models/arrow_front.glb" id="2_model"]
+
+[sub_resource type="PhysicsMaterial" id="Physics"]
+friction = 0.7
+bounce = 0.3
+
+[sub_resource type="CapsuleShape3D" id="Shape"]
+radius = 0.03
+height = 0.33
+
+[node name="ArrowFront" type="RigidBody3D"]
+collision_layer = 0
+physics_material_override = SubResource("Physics")
+mass = 0.02
+continuous_cd = true
+angular_damp = 1.5
+script = ExtResource("1_piece")
+
+[node name="Model" parent="." instance=ExtResource("2_model")]
+
+[node name="Collider" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0.165)
+shape = SubResource("Shape")

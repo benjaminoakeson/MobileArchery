@@ -8,7 +8,12 @@ signal shot_fired(shot: ShotData)
 @export var bow: BowStats
 ## Predicts shots for the preview. Leave empty for no preview.
 @export var arrow_system: ArrowSystem
-## Distance in front of the camera where arrows cross the center of the screen, ignoring drop and curve.
+## Shows where the shot would go while drawing. A testing aid that the menu turns on and off.
+@export var is_preview_shown: bool = false
+## The camera is next to the bow, so arrows cross the center of the screen at only one distance, ignoring
+## drop and curve. That is as far away as this, so that they go where the player points. Usually the target.
+@export var aim_target: Node3D
+## Distance in front of the camera where they cross without an aim target.
 @export_range(1.0, 100.0, 0.1, "or_greater", "suffix:m") var aim_distance: float = 11.4
 
 @export_group("Parts")
@@ -17,6 +22,8 @@ signal shot_fired(shot: ShotData)
 @export var camera: Camera3D
 @export var arrow_spawn: Node3D
 @export var draw_overlay: DrawOverlay
+## Leave empty for no crosshair.
+@export var crosshair: Crosshair
 @export var shot_preview: ShotPreview
 @export var draw_zoom: DrawZoom
 @export var bow_model: BowModel
@@ -50,8 +57,7 @@ func _ready() -> void:
 	draw_input.released.connect(_on_draw_released)
 	draw_input.cancelled.connect(_on_draw_cancelled)
 	bow_model.clock = clock
-	# Hold the bow along the shot. The camera turns with it, so this stays right while aiming.
-	arrow_spawn.look_at(_get_aim_point())
+	point_bow()
 	if clock != null:
 		clock.paused_changed.connect(_on_clock_paused_changed)
 	_update_draw_enabled()
@@ -64,7 +70,7 @@ func _process(_delta: float) -> void:
 		return
 	_set_up_shot(_preview_shot, _strength, _curve)
 	arrow_system.predict(_preview_shot, _preview_path)
-	shot_preview.show_shot(_preview_path, camera, aim_distance)
+	shot_preview.show_shot(_preview_path, camera, _get_aim_distance())
 
 
 ## Blocks drawing the bow, for example while the camera is following a shot.
@@ -75,9 +81,15 @@ func set_busy(is_busy: bool) -> void:
 	_update_draw_enabled()
 
 
-## Turns the aim back to straight ahead.
-func reset_aim() -> void:
-	aim.recenter()
+## Holds the bow along the shot. The camera turns with it, so this stays right until the aim target or the
+## player is moved.
+func point_bow() -> void:
+	arrow_spawn.look_at(_get_aim_point())
+
+
+## Turns the aim back to straight ahead, at once if nobody sees it.
+func reset_aim(is_instant: bool = false) -> void:
+	aim.recenter(is_instant)
 
 
 ## Shows the bow as it was drawn for the last shot, for replays. Turning it off puts it at rest.
@@ -95,10 +107,12 @@ func _on_draw_engaged(anchor: Vector2) -> void:
 	aim.engaged = true
 	_strength = 0.0
 	_curve = 0.0
-	set_process(arrow_system != null and shot_preview != null)
+	set_process(is_preview_shown and arrow_system != null and shot_preview != null)
 	bow_model.set_draw(0.0)
 	bow_model.set_arrow_nocked(true)
 	draw_overlay.begin_draw(anchor, draw_input.get_deadzone_pixels())
+	if crosshair != null:
+		crosshair.begin_draw()
 	bow_sounds.begin_draw()
 
 
@@ -106,6 +120,8 @@ func _on_draw_changed(handle: Vector2, strength: float, curve: float) -> void:
 	_strength = strength
 	_curve = curve
 	draw_overlay.update_draw(handle, strength, curve)
+	if crosshair != null:
+		crosshair.update_draw(strength, curve)
 	draw_zoom.strength = strength
 	bow_model.set_draw(strength)
 	bow_sounds.update_draw(strength)
@@ -140,7 +156,17 @@ func _set_up_shot(shot: ShotData, strength: float, curve: float) -> void:
 
 
 func _get_aim_point() -> Vector3:
-	return camera.global_position - camera.global_basis.z.normalized() * aim_distance
+	return camera.global_position - camera.global_basis.z.normalized() * _get_aim_distance()
+
+
+## The camera's distance to the aim target while that is in the center of the screen. Worked out from the
+## point the aim turns around, so it stays the same wherever the player looks.
+func _get_aim_distance() -> float:
+	if not is_instance_valid(aim_target):
+		return aim_distance
+	var offset := camera.position
+	var reach := aim.global_position.distance_squared_to(aim_target.global_position)
+	return offset.z + sqrt(maxf(reach - offset.x * offset.x - offset.y * offset.y, 1.0))
 
 
 func _end_draw() -> void:
@@ -149,6 +175,8 @@ func _end_draw() -> void:
 	if shot_preview != null:
 		shot_preview.hide()
 	draw_overlay.end_draw()
+	if crosshair != null:
+		crosshair.end_draw()
 	draw_zoom.strength = 0.0
 	bow_sounds.end_draw()
 

@@ -1,0 +1,112 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/menu/settings_screen.gd" id="1_screen"]
+[ext_resource type="Script" path="res://scripts/menu/safe_area.gd" id="2_safe"]
+[ext_resource type="Theme" path="res://resources/menu_theme.tres" id="3_theme"]
+
+[node name="SettingsScreen" type="Control" node_paths=PackedStringArray("music_slider", "sfx_slider", "shot_preview_toggle", "developer_settings", "button", "content")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("3_theme")
+script = ExtResource("1_screen")
+music_slider = NodePath("SafeArea/Window/Rows/Music")
+sfx_slider = NodePath("SafeArea/Window/Rows/Sfx")
+shot_preview_toggle = NodePath("SafeArea/Window/Rows/Developer/ShotPreview")
+developer_settings = NodePath("SafeArea/Window/Rows/Developer")
+button = NodePath("SafeArea/Window/Rows/Close")
+content = NodePath("SafeArea")
+transition_time = 0.3
+
+[node name="Shade" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03, 0.05, 0.08, 0.6)
+
+[node name="SafeArea" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_safe")
+padding = 96
+
+[node name="Window" type="PanelContainer" parent="SafeArea"]
+custom_minimum_size = Vector2(880, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_type_variation = &"SettingsWindow"
+
+[node name="Rows" type="VBoxContainer" parent="SafeArea/Window"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="SafeArea/Window/Rows"]
+layout_mode = 2
+theme_override_constants/outline_size = 28
+theme_override_font_sizes/font_size = 110
+text = "Settings"
+horizontal_alignment = 1
+
+[node name="MusicLabel" type="Label" parent="SafeArea/Window/Rows"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 60
+text = "Music"
+
+[node name="Music" type="HSlider" parent="SafeArea/Window/Rows"]
+custom_minimum_size = Vector2(0, 110)
+layout_mode = 2
+focus_mode = 0
+max_value = 1.0
+step = 0.01
+value = 1.0
+scrollable = false
+
+[node name="SfxLabel" type="Label" parent="SafeArea/Window/Rows"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 60
+text = "Sound effects"
+
+[node name="Sfx" type="HSlider" parent="SafeArea/Window/Rows"]
+custom_minimum_size = Vector2(0, 110)
+layout_mode = 2
+focus_mode = 0
+max_value = 1.0
+step = 0.01
+value = 1.0
+scrollable = false
+
+[node name="Developer" type="VBoxContainer" parent="SafeArea/Window/Rows"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="ShotPreview" type="CheckButton" parent="SafeArea/Window/Rows/Developer"]
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+focus_mode = 0
+text = "Aim debugger"
+
+[node name="Space" type="Control" parent="SafeArea/Window/Rows"]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Close" type="Button" parent="SafeArea/Window/Rows"]
+custom_minimum_size = Vector2(440, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 0
+text = "Close"

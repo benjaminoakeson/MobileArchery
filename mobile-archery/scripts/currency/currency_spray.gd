@@ -1,18 +1,17 @@
 class_name CurrencySpray
 extends Node3D
-## Pays out points as currency that sprays out of the back of an arrow and piles up on the ground.
+## Pays out points as currency that bursts out of the back of an arrow. It falls to the ground and stays
+## there, unless something collects it in the air.
 ## Visual only, and slows and pauses with the game. Pieces are pooled.
 
-## A piece has come to rest. It stays there unless it is taken out.
-signal landed(item: CurrencyItem)
+## A piece has flown freely for long enough. It goes on flying unless it is taken out.
+signal collectable(item: CurrencyItem)
 
 @export var clock: SimulationClock
 ## What it pays with. An amount is paid with the most valuable pieces that fit in it, so this needs
 ## one with a value of 1.
 @export var currencies: Array[CurrencyData] = []
-## Pieces of each currency made ahead of time. More are added if they run out.
-@export_range(0, 64) var pool_size: int = 12
-## Compared to the size of the models.
+## Compared to the size of the models. Each currency has its own size on top of this.
 @export_range(0.05, 3.0, 0.01) var item_size: float = 0.6
 
 @export_group("Launch")
@@ -29,14 +28,6 @@ signal landed(item: CurrencyItem)
 @export_range(0.0, 0.5, 0.01, "suffix:s") var stagger_time: float = 0.08
 ## Compared to normal gravity. Less keeps pieces in the air for longer.
 @export_range(0.05, 2.0, 0.05) var fall_scale: float = 0.65
-
-@export_group("Landing")
-## A piece slower than this counts as lying still.
-@export_range(0.01, 2.0, 0.01, "suffix:m/s") var still_speed: float = 0.15
-## Time a piece has to lie still to count as landed.
-@export_range(0.05, 3.0, 0.05, "suffix:s") var rest_time: float = 0.25
-## Counts as landed after this long, even if it still rolls.
-@export_range(0.5, 20.0, 0.5, "suffix:s") var longest_fall_time: float = 4.0
 
 @export_group("Clearing")
 ## Time to shrink away when the pieces are cleared.
@@ -63,7 +54,7 @@ func _ready() -> void:
 		push_error("%s needs a currency with a value of 1 to pay every amount." % get_path())
 	for kind in currencies.size():
 		_pools.append([])
-		for i in pool_size:
+		for i in currencies[kind].pool_size:
 			var item := _create_item(kind)
 			if item == null:
 				break
@@ -78,17 +69,17 @@ func _process(delta: float) -> void:
 			clear(true)
 			return
 		for item in _used:
-			item.set_model_size(item_size * _shrink_left / shrink_time)
+			item.set_model_size(get_item_size(item) * _shrink_left / shrink_time)
 		return
 	var is_busy := false
-	# Backward, because a piece that lands can be taken out.
+	# Backward, because a piece can be taken out on its signal.
 	for i in range(_used.size() - 1, -1, -1):
 		var item := _used[i]
 		if item.wait(time, _get_speed()):
 			is_busy = true
-		elif item.check_landed(time, still_speed, rest_time, longest_fall_time):
-			landed.emit(item)
-		elif not item.has_landed():
+		elif item.count_free_time(time):
+			collectable.emit(item)
+		elif item.is_flying_freely():
 			is_busy = true
 	if not is_busy:
 		set_process(false)
@@ -125,8 +116,11 @@ func pay(amount: int, arrow: Arrow) -> void:
 		# Tumbles in the direction it flies.
 		var spin := back.cross(sideways) * spin_speed * TAU * (1.0 + _vary())
 		var item := _used[first + i]
-		item.set_size(item_size)
-		item.throw(from, velocity, spin, _random.randf() * TAU, fall_scale, i * stagger_time)
+		item.set_size(get_item_size(item))
+		item.throw(
+			from, velocity, spin, _random.randf() * TAU, fall_scale, i * stagger_time,
+			currencies[item.kind].free_time
+		)
 	if count > 0:
 		set_process(true)
 
@@ -144,6 +138,10 @@ func put_back(item: CurrencyItem) -> void:
 
 func get_value(item: CurrencyItem) -> int:
 	return currencies[item.kind].value
+
+
+func get_item_size(item: CurrencyItem) -> float:
+	return item_size * currencies[item.kind].size
 
 
 ## Takes all pieces away, shrinking first unless it should happen at once.
@@ -182,7 +180,7 @@ func _create_item(kind: int) -> CurrencyItem:
 
 
 func _get_speed() -> float:
-	return 0.0 if clock.paused else clock.speed
+	return 0.0 if clock.paused else clock.get_speed()
 
 
 func _on_clock_changed(_value: Variant) -> void:

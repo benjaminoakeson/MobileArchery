@@ -59,6 +59,8 @@ class Tree:
         self.crown = Vector((0, 0, 5))
         self.crown_size = Vector((3, 3, 3))
         self.shade, self.light = (0.2, 0.3, 0.1), (0.5, 0.6, 0.2)
+        # The part of the texture that covers the plain shape inside a clump.
+        self.filling = FILLED
 
     def pick(self, *by_lod):
         return by_lod[min(self.lod, len(by_lod) - 1)]
@@ -117,7 +119,8 @@ class Tree:
             normal, brightness = self.shading(position, center, size)
             u = 0.5 + 0.5 * v.co.x * 0.98
             w = 0.5 + 0.5 * (v.co.z * 0.75 + v.co.y * 0.25)
-            uv = (FILLED[0] + (FILLED[2] - FILLED[0]) * u, FILLED[1] + (FILLED[3] - FILLED[1]) * w)
+            cover = self.filling
+            uv = (cover[0] + (cover[2] - cover[0]) * u, cover[1] + (cover[3] - cover[1]) * w)
             indices[v] = self.point(position, normal, uv, mix(self.shade, self.light, brightness * 0.6 + 0.03), 0.25)
         for f in bm.faces:
             self.faces.append(tuple(indices[v] for v in f.verts))
@@ -483,10 +486,10 @@ def dead(tree):
 SPECIES = {f.__name__: f for f in (oak, maple, cherry, birch, willow, pine, pine_snowy, cypress, palm, acacia, dead)}
 
 
-def build(species, variant, lod):
+def build(species, variant, lod, table):
     # The same seed for every detail level keeps the shape in place when they swap.
     tree = Tree(lod, f"{species}{variant}")
-    SPECIES[species](tree)
+    table[species](tree)
     mesh = bpy.data.meshes.new(f"LOD{lod}")
     mesh.from_pydata(tree.verts, [], tree.faces)
     corners = [loop.vertex_index for loop in mesh.loops]
@@ -508,26 +511,31 @@ def build(species, variant, lod):
     return obj, sum(len(f) - 2 for f in tree.faces)
 
 
-arguments = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-bpy.ops.wm.read_factory_settings(use_empty=True)
-bpy.context.preferences.filepaths.save_version = 0
-OUTPUT.mkdir(exist_ok=True)
-for row, species in enumerate(arguments or SPECIES):
-    for variant in range(1, VARIANTS + 1):
-        name = f"{species}_{variant}"
-        bpy.ops.object.select_all(action="DESELECT")
-        counts = []
-        for lod in range(LODS):
-            obj, triangles = build(species, variant, lod)
-            bpy.context.scene.collection.objects.link(obj)
-            obj.select_set(True)
-            counts.append(triangles)
-        bpy.ops.export_scene.gltf(filepath=str(OUTPUT / f"{name}.glb"), export_format="GLB", export_yup=True, use_selection=True,
-                                  export_animations=False, export_materials="NONE", export_vertex_color="ACTIVE", export_all_vertex_colors=False)
-        broken = sum(1 for o in bpy.context.selected_objects for v, n in zip(o.data.vertices, o.data.attributes["custom_normal"].data) if (v.normal - n.vector).length > 0.02)
-        print("TREE", name, "TRIANGLES", counts, "WRONG NORMALS", broken)
-        # Side by side in the .blend, to look at.
-        for lod, obj in enumerate(o for o in bpy.context.selected_objects):
-            obj.location = (row * 8, variant * 8 + lod * 20, 0)
-if not arguments:
-    bpy.ops.wm.save_as_mainfile(filepath=str(HERE / "trees.blend"), compress=True)
+def export_all(table, variants, output, blend, names=()):
+    """Builds and exports everything in a table of names and functions, or only the given names."""
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    bpy.context.preferences.filepaths.save_version = 0
+    output.mkdir(exist_ok=True)
+    for row, species in enumerate(names or table):
+        for variant in range(1, variants + 1):
+            name = f"{species}_{variant}"
+            bpy.ops.object.select_all(action="DESELECT")
+            counts = []
+            for lod in range(LODS):
+                obj, triangles = build(species, variant, lod, table)
+                bpy.context.scene.collection.objects.link(obj)
+                obj.select_set(True)
+                counts.append(triangles)
+            bpy.ops.export_scene.gltf(filepath=str(output / f"{name}.glb"), export_format="GLB", export_yup=True, use_selection=True,
+                                      export_animations=False, export_materials="NONE", export_vertex_color="ACTIVE", export_all_vertex_colors=False)
+            broken = sum(1 for o in bpy.context.selected_objects for v, n in zip(o.data.vertices, o.data.attributes["custom_normal"].data) if (v.normal - n.vector).length > 0.02)
+            print("TREE", name, "TRIANGLES", counts, "WRONG NORMALS", broken)
+            # Side by side in the .blend, to look at.
+            for lod, obj in enumerate(o for o in bpy.context.selected_objects):
+                obj.location = (row * 8, variant * 8 + lod * 20, 0)
+    if not names:
+        bpy.ops.wm.save_as_mainfile(filepath=str(blend), compress=True)
+
+
+if __name__ == "__main__":
+    export_all(SPECIES, VARIANTS, OUTPUT, HERE / "trees.blend", sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])

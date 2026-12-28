@@ -31,7 +31,7 @@ window/handheld/orientation=1
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/godot_ai/plugin.cfg", "res://addons/proton_scatter/plugin.cfg")
+enabled=PackedStringArray("res://addons/godot_ai/plugin.cfg", "res://addons/proton_scatter/plugin.cfg", "res://addons/terrain_3d/plugin.cfg")
 
 [filesystem]
 
@@ -43,6 +43,7 @@ common/auto_focus_strategy=1
 
 [input_devices]
 
+sensors/enable_gravity=true
 sensors/enable_gyroscope=true
 joypads/ignore_joypad_on_unfocused_application=true
 pointing/emulate_touch_from_mouse=true

@@ -1,10 +1,21 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://scripts/menu/menu_screen.gd" id="1_screen"]
+[ext_resource type="Script" path="res://scripts/menu/preview_screen.gd" id="1_screen"]
 [ext_resource type="Script" path="res://scripts/menu/safe_area.gd" id="2_safe"]
 [ext_resource type="Theme" path="res://resources/menu_theme.tres" id="3_theme"]
+[ext_resource type="Texture2D" path="res://textures/menu/arrow_left.svg" id="4_left"]
+[ext_resource type="Texture2D" path="res://textures/menu/arrow_right.svg" id="5_right"]
+[ext_resource type="Texture2D" path="res://textures/menu/lock.svg" id="6_lock"]
+[ext_resource type="PackedScene" path="res://scenes/ui/profile_button.tscn" id="7_profile"]
+[ext_resource type="Texture2D" path="res://textures/menu/currency.svg" id="8_currency"]
+[ext_resource type="Script" path="res://scripts/menu/menu_tabs.gd" id="9_tabs"]
+[ext_resource type="PackedScene" path="res://scenes/ui/shop_page.tscn" id="10_shop"]
+[ext_resource type="PackedScene" path="res://scenes/ui/equipment_page.tscn" id="11_equipment"]
+[ext_resource type="Texture2D" path="res://textures/menu/tab_shop.svg" id="12_shop_icon"]
+[ext_resource type="Texture2D" path="res://textures/menu/tab_levels.svg" id="13_levels_icon"]
+[ext_resource type="Texture2D" path="res://textures/menu/tab_equipment.svg" id="14_equipment_icon"]
 
-[node name="PreviewScreen" type="Control" node_paths=PackedStringArray("button", "content")]
+[node name="PreviewScreen" type="Control" node_paths=PackedStringArray("previous_button", "next_button", "title_label", "hint_label", "profile_button", "balance_label", "tabs", "equipment_page", "button", "content")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -14,10 +25,151 @@ grow_vertical = 2
 mouse_filter = 2
 theme = ExtResource("3_theme")
 script = ExtResource("1_screen")
-button = NodePath("SafeArea/Play")
-content = NodePath("SafeArea")
+previous_button = NodePath("Content/Column/Tabs/Levels/Sides/Previous")
+next_button = NodePath("Content/Column/Tabs/Levels/Sides/Next")
+title_label = NodePath("Content/Column/Tabs/Levels/Middle/Title")
+hint_label = NodePath("Content/Column/Tabs/Levels/Middle/Bottom/Hint")
+profile_button = NodePath("Content/Column/Top/Bar/Profile")
+balance_label = NodePath("Content/Column/Top/Bar/Currency/Row/Balance")
+tabs = NodePath("Content/Column/Tabs")
+equipment_page = NodePath("Content/Column/Tabs/Equipment")
+locked_icon = ExtResource("6_lock")
+button = NodePath("Content/Column/Tabs/Levels/Middle/Bottom/Play")
+content = NodePath("Content")
 
-[node name="SafeArea" type="MarginContainer" parent="."]
+[node name="Shade" type="ColorRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.03, 0.05, 0.08, 0.68)
+
+[node name="Content" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Column" type="VBoxContainer" parent="Content"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="Top" type="MarginContainer" parent="Content/Column"]
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("2_safe")
+padding = 36
+edges = 7
+
+[node name="Bar" type="HBoxContainer" parent="Content/Column/Top"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Profile" parent="Content/Column/Top/Bar" instance=ExtResource("7_profile")]
+layout_mode = 2
+
+[node name="Space" type="Control" parent="Content/Column/Top/Bar"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Currency" type="PanelContainer" parent="Content/Column/Top/Bar"]
+layout_mode = 2
+size_flags_vertical = 0
+mouse_filter = 2
+theme_type_variation = &"Card"
+
+[node name="Row" type="HBoxContainer" parent="Content/Column/Top/Bar/Currency"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 20
+
+[node name="Icon" type="TextureRect" parent="Content/Column/Top/Bar/Currency/Row"]
+custom_minimum_size = Vector2(108, 84)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("8_currency")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Balance" type="Label" parent="Content/Column/Top/Bar/Currency/Row"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "0"
+
+[node name="Tabs" type="Control" parent="Content/Column" node_paths=PackedStringArray("buttons", "shade")]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+script = ExtResource("9_tabs")
+buttons = [NodePath("../TabBar/SafeArea/Row/Shop"), NodePath("../TabBar/SafeArea/Row/Levels"), NodePath("../TabBar/SafeArea/Row/Equipment")]
+shade = NodePath("../../../Shade")
+
+[node name="Shop" parent="Content/Column/Tabs" instance=ExtResource("10_shop")]
+layout_mode = 1
+
+[node name="Levels" type="Control" parent="Content/Column/Tabs"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Middle" type="MarginContainer" parent="Content/Column/Tabs/Levels"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_bottom = 64
+
+[node name="Title" type="Label" parent="Content/Column/Tabs/Levels/Middle"]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_constants/outline_size = 32
+theme_override_font_sizes/font_size = 150
+text = "Set"
+horizontal_alignment = 1
+
+[node name="Bottom" type="VBoxContainer" parent="Content/Column/Tabs/Levels/Middle"]
+layout_mode = 2
+size_flags_vertical = 8
+mouse_filter = 2
+theme_override_constants/separation = 36
+
+[node name="Hint" type="Label" parent="Content/Column/Tabs/Levels/Middle/Bottom"]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 60
+text = "Complete Set to unlock"
+horizontal_alignment = 1
+
+[node name="Play" type="Button" parent="Content/Column/Tabs/Levels/Middle/Bottom"]
+custom_minimum_size = Vector2(440, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 0
+text = "Play"
+
+[node name="Sides" type="MarginContainer" parent="Content/Column/Tabs/Levels"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -26,12 +178,79 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("2_safe")
-padding = 96
+padding = 36
+edges = 5
 
-[node name="Play" type="Button" parent="SafeArea"]
-custom_minimum_size = Vector2(440, 0)
+[node name="Previous" type="Button" parent="Content/Column/Tabs/Levels/Sides"]
 layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 8
+size_flags_horizontal = 0
+size_flags_vertical = 4
 focus_mode = 0
-text = "Play"
+theme_type_variation = &"SideButton"
+icon = ExtResource("4_left")
+
+[node name="Next" type="Button" parent="Content/Column/Tabs/Levels/Sides"]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+focus_mode = 0
+theme_type_variation = &"SideButton"
+icon = ExtResource("5_right")
+
+[node name="Equipment" parent="Content/Column/Tabs" instance=ExtResource("11_equipment")]
+layout_mode = 1
+
+[node name="TabBar" type="PanelContainer" parent="Content/Column"]
+layout_mode = 2
+theme_type_variation = &"BottomBar"
+
+[node name="SafeArea" type="MarginContainer" parent="Content/Column/TabBar"]
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("2_safe")
+padding = 20
+edges = 13
+
+[node name="Row" type="HBoxContainer" parent="Content/Column/TabBar/SafeArea"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+
+[node name="Shop" type="Button" parent="Content/Column/TabBar/SafeArea/Row"]
+custom_minimum_size = Vector2(0, 190)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+theme_type_variation = &"TabButton"
+toggle_mode = true
+text = "Shop"
+icon = ExtResource("12_shop_icon")
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="Levels" type="Button" parent="Content/Column/TabBar/SafeArea/Row"]
+custom_minimum_size = Vector2(0, 190)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+theme_type_variation = &"TabButton"
+toggle_mode = true
+text = "Levels"
+icon = ExtResource("13_levels_icon")
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="Equipment" type="Button" parent="Content/Column/TabBar/SafeArea/Row"]
+custom_minimum_size = Vector2(0, 190)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+theme_type_variation = &"TabButton"
+toggle_mode = true
+text = "Equipment"
+icon = ExtResource("14_equipment_icon")
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true

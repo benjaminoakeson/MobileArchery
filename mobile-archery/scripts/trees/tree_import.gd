@@ -33,6 +33,15 @@ func _post_import(scene: Node) -> Object:
 	return tree
 
 
+func _get_material_path() -> String:
+	return MATERIAL_PATH
+
+
+## What has to be smaller on screen than LOD_SCREEN_HEIGHTS for the next level.
+func _get_size(mesh: Mesh) -> float:
+	return mesh.get_aabb().end.y
+
+
 ## All levels share one vertex buffer; each has its own list of triangles.
 func _merge(levels: Array[Mesh]) -> ArrayMesh:
 	var vertices := PackedVector3Array()
@@ -42,7 +51,7 @@ func _merge(levels: Array[Mesh]) -> ArrayMesh:
 	var colors := PackedColorArray()
 	var indices := PackedInt32Array()
 	var lods := {}
-	var height := levels[0].get_aabb().end.y
+	var height := _get_size(levels[0])
 	for level in levels.size():
 		var arrays := levels[level].surface_get_arrays(0)
 		var first := vertices.size()
@@ -69,7 +78,7 @@ func _merge(levels: Array[Mesh]) -> ArrayMesh:
 	merged[Mesh.ARRAY_INDEX] = indices
 	var mesh := ArrayMesh.new()
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, merged, [], lods)
-	mesh.surface_set_material(0, load(MATERIAL_PATH) as Material)
+	mesh.surface_set_material(0, load(_get_material_path()) as Material)
 	# The shader unfolds the leaf cards, so the mesh itself is smaller than what is drawn.
 	var reach := 0.0
 	for offset in offsets:

@@ -1,25 +1,40 @@
 class_name ArrowSystem
 extends Node3D
 ## Launches arrows, simulates their flight on the simulation clock and resolves hits.
+## How a flight ends depends on what is hit, see SurfaceData.
 ## Arrows are pooled; the oldest one is reused when all are taken.
 
 signal arrow_fired(arrow: Arrow)
 signal arrow_landed(arrow: Arrow)
 signal arrow_missed(arrow: Arrow)
+## An arrow fell into water. It is a miss as well, so arrow_missed follows right after.
+signal arrow_sank(arrow: Arrow)
+## An arrow broke on something hard, or dropped down because it was too slow to bounce off it. It is a
+## miss as well, so arrow_missed follows right after.
+signal arrow_broke(arrow: Arrow)
+## An arrow bounced off something hard, made of this. It flies on.
+signal arrow_glanced(arrow: Arrow, data: SurfaceData)
+## All arrows were taken out of the level.
+signal cleared
 
 @export var clock: SimulationClock
 @export var arrow_scene: PackedScene
 @export_range(1, 64) var pool_size: int = 12
 @export var gravity: Vector3 = Vector3(0.0, -9.8, 0.0)
-## An arrow that hits nothing for this long is a miss.
-@export_range(0.5, 20.0, 0.1, "suffix:s") var max_flight_time: float = 3.0
+## Arrows that leave this box are gone, which counts as a miss. Make it as large as the level. Without
+## a size, arrows are only gone after max_flight_time.
+@export var bounds: AABB = AABB()
+## An arrow that is still flying after this long is a miss, wherever it is.
+@export_range(0.5, 60.0, 0.1, "suffix:s") var max_flight_time: float = 20.0
+## Predictions stop after this much flight time. They run every frame while aiming, so keep it short.
+@export_range(0.1, 20.0, 0.1, "suffix:s") var max_predicted_time: float = 2.0
 
 var _pool: Array[Arrow] = []
 var _next: int = 0
 ## Flying and landing arrows, oldest first.
 var _moving: Array[Arrow] = []
-## How far along the step the last hit found by _find_hit() is, from 0 to 1.
-var _hit_fraction: float = 0.0
+## Reused for every step.
+var _hit := ArrowHit.new()
 
 
 func _ready() -> void:
@@ -59,10 +74,12 @@ func clear() -> void:
 			arrow.reparent(self)
 		arrow.reset()
 		arrow.clear_trail()
+	cleared.emit()
 
 
 ## Works out where a shot would go without firing it, using the same steps and hit tests as a real
-## arrow. Surfaces are taken as they are now, so a moving one can still move out of the way.
+## arrow, glances included. Surfaces are taken as they are now, so a moving one can still move out of
+## the way.
 func predict(shot: ShotData, path: ShotPath) -> void:
 	path.clear()
 	if clock == null or shot.velocity.is_zero_approx():
@@ -73,16 +90,21 @@ func predict(shot: ShotData, path: ShotPath) -> void:
 	var point := shot.origin
 	var steps := 0
 	path.points.append(point)
-	while steps * step_delta < max_flight_time:
+	while steps * step_delta < max_predicted_time:
 		var next := Arrow.get_next_point(point, velocity, acceleration, step_delta)
 		velocity += acceleration * step_delta
 		steps += 1
-		var hit := _find_hit(point, next)
-		if hit != null:
-			path.points.append(point.lerp(next, _hit_fraction))
-			path.hit_surface = hit
-			return
+		if _hit.find(point, next, velocity, acceleration, step_delta):
+			if _hit.outcome != SurfaceData.Outcome.GLANCE:
+				path.points.append(_hit.point)
+				path.hit_surface = _hit.surface
+				return
+			next = _hit.turning_point
+			velocity = _hit.get_glance_velocity()
+			acceleration = gravity
 		path.points.append(next)
+		if _is_outside(next):
+			return
 		point = next
 
 
@@ -95,10 +117,12 @@ func _on_clock_stepped(step_delta: float) -> void:
 		if arrow.state == Arrow.State.LANDING:
 			_finish_landing(arrow)
 		else:
+			var acceleration := gravity + arrow.curve_acceleration
 			arrow.advance(step_delta, gravity)
-			if not _resolve_hit(arrow) and arrow.steps_flown * step_delta >= max_flight_time:
+			_resolve_hit(arrow, acceleration, step_delta)
+			if arrow.state == Arrow.State.FLYING and _is_gone(arrow, step_delta):
 				_miss(arrow)
-		if arrow.state == Arrow.State.FLYING or arrow.state == Arrow.State.LANDING:
+		if arrow.is_moving():
 			index += 1
 		else:
 			_moving.remove_at(index)
@@ -106,30 +130,42 @@ func _on_clock_stepped(step_delta: float) -> void:
 		set_process(false)
 
 
-func _resolve_hit(arrow: Arrow) -> bool:
-	var hit := _find_hit(arrow.previous_point, arrow.current_point)
-	if hit == null:
-		return false
-	arrow.land(hit, hit.get_local_point(arrow.previous_point, arrow.current_point, _hit_fraction))
-	return true
+func _resolve_hit(arrow: Arrow, acceleration: Vector3, step_delta: float) -> void:
+	if not _hit.find(
+		arrow.previous_point, arrow.current_point, arrow.velocity, acceleration, step_delta
+	):
+		return
+	if _hit.outcome == SurfaceData.Outcome.GLANCE:
+		arrow.glance(_hit)
+		arrow_glanced.emit(arrow, _hit.data)
+	else:
+		arrow.land(_hit)
 
 
-## Finds the earliest hit along one step's path, and stores how far along it is in _hit_fraction.
-func _find_hit(from: Vector3, to: Vector3) -> ArrowSurface:
-	_hit_fraction = ArrowSurface.NO_HIT
-	var hit: ArrowSurface = null
-	for surface in ArrowSurface.active:
-		var fraction := surface.cast(from, to)
-		if fraction < _hit_fraction:
-			_hit_fraction = fraction
-			hit = surface
-	return hit
+func _is_gone(arrow: Arrow, step_delta: float) -> bool:
+	return arrow.steps_flown * step_delta >= max_flight_time or _is_outside(arrow.current_point)
+
+
+func _is_outside(point: Vector3) -> bool:
+	return bounds.has_volume() and not bounds.has_point(point)
 
 
 func _finish_landing(arrow: Arrow) -> void:
 	if not is_instance_valid(arrow.hit_surface) or not arrow.hit_surface.is_inside_tree():
 		_miss(arrow)
 		return
+	match arrow.hit_outcome:
+		SurfaceData.Outcome.SINK:
+			arrow.update_visual(1.0)
+			arrow.hit_surface.struck.emit(arrow.hit_local_point)
+			arrow_sank.emit(arrow)
+			_miss(arrow)
+			return
+		SurfaceData.Outcome.BREAK, SurfaceData.Outcome.DROP:
+			arrow.update_visual(1.0)
+			arrow_broke.emit(arrow)
+			_miss(arrow)
+			return
 	arrow.lodge()
 	arrow.hit_surface.struck.emit(arrow.hit_local_point)
 	arrow_landed.emit(arrow)

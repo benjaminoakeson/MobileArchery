@@ -1,7 +1,7 @@
 class_name ShotReplay
 extends Camera3D
 ## Replays a shot from beside the target: looks back at the player for the release, follows the
-## arrow in and slows down as it gets close. Tapping skips it.
+## arrow in and slows down as it gets close. Runs on game time.
 ## Only poses the arrow that was shot, so it can't change the simulation or the score.
 
 signal playing_changed(is_playing: bool)
@@ -9,7 +9,9 @@ signal playing_changed(is_playing: bool)
 signal arrow_released
 ## The replayed arrow reaches the hit.
 signal arrow_landed(arrow: Arrow)
-signal finished(was_skipped: bool)
+## The replayed arrow bounces off something hard, made of this.
+signal arrow_glanced(arrow: Arrow, data: SurfaceData)
+signal finished(was_stopped: bool)
 
 @export var clock: SimulationClock
 
@@ -45,13 +47,15 @@ var _target_fov: float
 ## How far along the recorded flight the replay is.
 var _distance: float = 0.0
 var _pause_left: float = 0.0
+## The next glance it gets to, counted from 0.
+var _next_glance: int = 0
 
 
 func _ready() -> void:
 	# Move after the arrows have been drawn for this frame.
 	process_priority = 100
 	_target_fov = fov
-	_set_active(false)
+	set_process(false)
 	if clock == null:
 		push_error("%s needs a clock." % get_path())
 
@@ -72,15 +76,15 @@ func _process(delta: float) -> void:
 		return
 	_distance = minf(_distance + _get_shown_speed(length) * time, length)
 	_show_moment()
+	while (
+		_next_glance < _arrow.recording.get_glance_count()
+		and _arrow.recording.get_glance_distance(_next_glance) <= _distance
+	):
+		arrow_glanced.emit(_arrow, _arrow.recording.get_glance_data(_next_glance))
+		_next_glance += 1
 	if _distance >= length:
 		_pause_left = maxf(hold_time, 0.001)
 		arrow_landed.emit(_arrow)
-
-
-func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventScreenTouch and event.pressed:
-		get_viewport().set_input_as_handled()
-		_end(true)
 
 
 ## Starts replaying an arrow lodged in a target. Returns false if there is nothing to replay.
@@ -91,13 +95,20 @@ func play(arrow: Arrow) -> bool:
 		return false
 	_lodged_transform = arrow.transform
 	_distance = 0.0
+	_next_glance = 0
 	_pause_left = maxf(release_pause, 0.001)
 	_place_camera()
 	_show_moment()
 	make_current()
-	_set_active(true)
+	set_process(true)
 	playing_changed.emit(true)
 	return true
+
+
+## Breaks off the replay.
+func stop() -> void:
+	if is_processing():
+		_end(true)
 
 
 ## How slowed down the replay is: 1 at the release, lower as the arrow nears the hit.
@@ -153,18 +164,13 @@ func _show_moment() -> void:
 	fov = lerpf(_target_fov, player_fov, player_weight)
 
 
-func _end(was_skipped: bool) -> void:
+func _end(was_stopped: bool) -> void:
 	if _is_arrow_valid():
 		_arrow.recording.apply(_arrow, _arrow.recording.get_length())
 		_arrow.transform = _lodged_transform
-		if was_skipped:
+		if was_stopped:
 			_arrow.clear_trail()
 	_arrow = null
-	_set_active(false)
+	set_process(false)
 	playing_changed.emit(false)
-	finished.emit(was_skipped)
-
-
-func _set_active(is_active: bool) -> void:
-	set_process(is_active)
-	set_process_unhandled_input(is_active)
+	finished.emit(was_stopped)

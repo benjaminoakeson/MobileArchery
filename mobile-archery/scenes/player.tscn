@@ -12,12 +12,15 @@
 [ext_resource type="Script" uid="uid://cpkob53rorpm1" path="res://scripts/audio/bow_sounds.gd" id="10_qfm1y"]
 [ext_resource type="AudioStream" uid="uid://by12wf3epuoqo" path="res://sounds/bow_engage.wav" id="11_fulsm"]
 [ext_resource type="Script" uid="uid://bngdnsy1rmxb5" path="res://scripts/audio/draw_creak.gd" id="12_4r5pv"]
+[ext_resource type="PackedScene" path="res://scenes/ui/crosshair.tscn" id="12_i4ail"]
 [ext_resource type="AudioStream" uid="uid://dwdmmo6t8y6ob" path="res://sounds/begin_draw.wav" id="13_60mlk"]
 [ext_resource type="AudioStream" uid="uid://dak3frb1ea0lu" path="res://sounds/halfway_draw.wav" id="14_i4ail"]
 [ext_resource type="AudioStream" uid="uid://d36ll3pv62oer" path="res://sounds/full_draw.wav" id="15_a38lo"]
 [ext_resource type="AudioStream" uid="uid://d4c0mcfpnwnqf" path="res://sounds/max_draw.wav" id="16_4ni07"]
 [ext_resource type="AudioStream" uid="uid://r8cu1fuk7jq" path="res://sounds/arrow_launch.wav" id="17_l71n6"]
-[ext_resource type="Script" path="res://scripts/ui/shot_preview.gd" id="18_preview"]
+[ext_resource type="Script" uid="uid://d01dfkbtojkdu" path="res://scripts/ui/shot_preview.gd" id="18_preview"]
+[ext_resource type="Material" path="res://materials/prototype/prototype_player_blue.tres" id="19_blue"]
+[ext_resource type="Material" path="res://materials/prototype/prototype_player_white.tres" id="20_white"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_7uodg"]
 
@@ -29,7 +32,7 @@ height = 0.5
 offsets = PackedFloat32Array(0, 0.5, 1)
 colors = PackedColorArray(1, 1, 1, 1, 1, 0.85, 0.1, 1, 0.95, 0.12, 0.08, 1)
 
-[node name="Player" type="Node3D" unique_id=13235907 node_paths=PackedStringArray("draw_input", "aim", "camera", "arrow_spawn", "draw_overlay", "shot_preview", "draw_zoom", "bow_model", "bow_sounds")]
+[node name="Player" type="Node3D" unique_id=13235907 node_paths=PackedStringArray("draw_input", "aim", "camera", "arrow_spawn", "draw_overlay", "crosshair", "shot_preview", "draw_zoom", "bow_model", "bow_sounds")]
 script = ExtResource("1_player")
 bow = ExtResource("7_bow")
 draw_input = NodePath("DrawInput")
@@ -37,22 +40,28 @@ aim = NodePath("AimPivot")
 camera = NodePath("AimPivot/ShoulderCamera")
 arrow_spawn = NodePath("AimPivot/ArrowSpawn")
 draw_overlay = NodePath("HUD/DrawOverlay")
+crosshair = NodePath("HUD/Crosshair")
 shot_preview = NodePath("HUD/ShotPreview")
 draw_zoom = NodePath("DrawZoom")
 bow_model = NodePath("AimPivot/ArrowSpawn/Bow")
 bow_sounds = NodePath("BowSounds")
 
-[node name="Body" type="MeshInstance3D" parent="." unique_id=1954617827]
+[node name="BodyPivot" type="Node3D" parent="." unique_id=565728785]
+
+[node name="Body" type="MeshInstance3D" parent="BodyPivot" unique_id=1954617827]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0, 0)
+material_override = ExtResource("19_blue")
 mesh = SubResource("CapsuleMesh_7uodg")
 
-[node name="Eye" type="MeshInstance3D" parent="." unique_id=1523789808]
+[node name="Eye" type="MeshInstance3D" parent="BodyPivot" unique_id=1523789808]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0.5, -0.5)
+material_override = ExtResource("20_white")
 mesh = SubResource("SphereMesh_3tacb")
 
-[node name="AimPivot" type="Node3D" parent="." unique_id=1657416430 node_paths=PackedStringArray("sources")]
+[node name="AimPivot" type="Node3D" parent="." unique_id=1657416430 node_paths=PackedStringArray("sources", "body")]
 script = ExtResource("2_aim")
 sources = [NodePath("GyroAimSource"), NodePath("KeyAimSource")]
+body = NodePath("../BodyPivot")
 
 [node name="GyroAimSource" type="Node" parent="AimPivot" unique_id=100881347]
 script = ExtResource("3_gyro")
@@ -79,7 +88,7 @@ camera = NodePath("../AimPivot/ShoulderCamera")
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1564303211]
 
-[node name="ShotPreview" type="Control" parent="HUD"]
+[node name="ShotPreview" type="Control" parent="HUD" unique_id=1312926499]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -88,6 +97,8 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("18_preview")
+
+[node name="Crosshair" parent="HUD" unique_id=1693576046 instance=ExtResource("12_i4ail")]
 
 [node name="DrawOverlay" type="Control" parent="HUD" unique_id=1537589305]
 layout_mode = 3
@@ -109,13 +120,17 @@ launch = NodePath("Launch")
 
 [node name="Engage" type="AudioStreamPlayer" parent="BowSounds" unique_id=436500858]
 stream = ExtResource("11_fulsm")
+bus = &"SFX"
 
 [node name="Creak" type="AudioStreamPlayer" parent="BowSounds" unique_id=1874727462]
+bus = &"SFX"
 script = ExtResource("12_4r5pv")
 clips = Array[AudioStreamWAV]([ExtResource("13_60mlk"), ExtResource("14_i4ail"), ExtResource("15_a38lo")])
 
 [node name="MaxDraw" type="AudioStreamPlayer" parent="BowSounds" unique_id=2019641141]
 stream = ExtResource("16_4ni07")
+bus = &"SFX"
 
 [node name="Launch" type="AudioStreamPlayer" parent="BowSounds" unique_id=159927076]
 stream = ExtResource("17_l71n6")
+bus = &"SFX"

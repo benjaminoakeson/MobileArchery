@@ -1,0 +1,85 @@
+[gd_resource type="Terrain3DAssets" format=3]
+
+[ext_resource type="Texture2D" path="res://textures/grass/GrassTexture.png" id="1_116g8"]
+[ext_resource type="Texture2D" path="res://textures/grass/GrassNormal.png" id="2_dfbkq"]
+[ext_resource type="Texture2D" path="res://textures/sand/Sand.png" id="3_umfs7"]
+[ext_resource type="Texture2D" path="res://textures/sand/SandNormal.png" id="4_yrdrd"]
+[ext_resource type="Texture2D" path="res://textures/sand/Sandstone.png" id="5_eip3k"]
+[ext_resource type="Texture2D" path="res://textures/sand/SandstoneNormal.png" id="6_hrjei"]
+[ext_resource type="Texture2D" path="res://textures/ice/IceTexture.png" id="7_4wbwd"]
+[ext_resource type="Texture2D" path="res://textures/ice/IceNormal.png" id="8_7drg0"]
+[ext_resource type="Texture2D" uid="uid://gvb4s8uf8p1u" path="res://textures/dirt/DirtTexture.png" id="Dirt_a"]
+[ext_resource type="Texture2D" uid="uid://cxn1yi26kuem1" path="res://textures/dirt/DirtNormal.png" id="Dirt_n"]
+[ext_resource type="Texture2D" uid="uid://teubfgxoarfg" path="res://textures/rock/RockTexture.png" id="Rock_a"]
+[ext_resource type="Texture2D" uid="uid://cf51aji2wwixe" path="res://textures/rock/RockNormal.png" id="Rock_n"]
+[ext_resource type="Texture2D" uid="uid://dkd8qr2xd500w" path="res://textures/stone/StoneTexture.png" id="Stone_a"]
+[ext_resource type="Texture2D" uid="uid://c8iwfrfy7fgxf" path="res://textures/stone/StoneNormal.png" id="Stone_n"]
+[ext_resource type="Texture2D" uid="uid://b4n4g0rw865bl" path="res://textures/wood/WoodTexture.png" id="Wood_a"]
+[ext_resource type="Texture2D" uid="uid://cc0gnl2bpj1sx" path="res://textures/wood/WoodNormal.png" id="Wood_n"]
+[ext_resource type="Texture2D" uid="uid://7s78os46br75" path="res://textures/pebbles/PebblesTexture.png" id="Pebbles_a"]
+[ext_resource type="Texture2D" uid="uid://bhd3pabvm01jh" path="res://textures/pebbles/PebblesNormal.png" id="Pebbles_n"]
+
+[sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_j7whj"]
+name = "Grass"
+albedo_texture = ExtResource("1_116g8")
+normal_texture = ExtResource("2_dfbkq")
+uv_scale = 0.5
+
+[sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_54j5p"]
+name = "Sand"
+id = 1
+albedo_texture = ExtResource("3_umfs7")
+normal_texture = ExtResource("4_yrdrd")
+uv_scale = 0.5
+
+[sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_cbrje"]
+name = "Sandstone"
+id = 2
+albedo_texture = ExtResource("5_eip3k")
+normal_texture = ExtResource("6_hrjei")
+uv_scale = 0.5
+
+[sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_gvito"]
+name = "Ice"
+id = 3
+albedo_texture = ExtResource("7_4wbwd")
+normal_texture = ExtResource("8_7drg0")
+uv_scale = 0.5
+
+[sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_dirt"]
+name = "Dirt"
+id = 4
+albedo_texture = ExtResource("Dirt_a")
+normal_texture = ExtResource("Dirt_n")
+uv_scale = 0.5
+
+[sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_rock"]
+name = "Rock"
+id = 5
+albedo_texture = ExtResource("Rock_a")
+normal_texture = ExtResource("Rock_n")
+uv_scale = 0.5
+
+[sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_stone"]
+name = "Stone"
+id = 6
+albedo_texture = ExtResource("Stone_a")
+normal_texture = ExtResource("Stone_n")
+uv_scale = 0.5
+
+[sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_wood"]
+name = "Wood"
+id = 7
+albedo_texture = ExtResource("Wood_a")
+normal_texture = ExtResource("Wood_n")
+uv_scale = 0.5
+
+[sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_pebbles"]
+name = "Pebbles"
+id = 8
+albedo_texture = ExtResource("Pebbles_a")
+normal_texture = ExtResource("Pebbles_n")
+uv_scale = 0.5
+
+[resource]
+texture_list = Array[Terrain3DTextureAsset]([SubResource("Terrain3DTextureAsset_j7whj"), SubResource("Terrain3DTextureAsset_54j5p"), SubResource("Terrain3DTextureAsset_cbrje"), SubResource("Terrain3DTextureAsset_gvito"), SubResource("Terrain3DTextureAsset_dirt"), SubResource("Terrain3DTextureAsset_rock"), SubResource("Terrain3DTextureAsset_stone"), SubResource("Terrain3DTextureAsset_wood"), SubResource("Terrain3DTextureAsset_pebbles")])

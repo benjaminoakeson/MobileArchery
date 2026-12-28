@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="TrickRules" format=3]
+
+[ext_resource type="Script" path="res://scripts/scoring/trick_rules.gd" id="1_rules"]
+[ext_resource type="Resource" path="res://resources/tricks/ricochet.tres" id="2_ricochet"]
+[ext_resource type="Resource" path="res://resources/tricks/spin.tres" id="3_spin"]
+
+[resource]
+script = ExtResource("1_rules")
+ricochet = ExtResource("2_ricochet")
+spin = ExtResource("3_spin")
+spin_bend = 1.0

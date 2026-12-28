@@ -5,9 +5,12 @@
 [ext_resource type="Texture2D" path="res://textures/quiver/quiver_back.svg" id="3_back"]
 [ext_resource type="Texture2D" path="res://textures/quiver/quiver_front.svg" id="4_front"]
 
-[node name="Quiver" type="Control" node_paths=PackedStringArray("count_label")]
+[sub_resource type="StyleBoxEmpty" id="Style_button"]
+
+[node name="Quiver" type="Control" node_paths=PackedStringArray("count_label", "button")]
 custom_minimum_size = Vector2(390, 624)
 offset_transform_enabled = true
+offset_transform_visual_only = false
 offset_transform_position = Vector2(-40, 160)
 offset_transform_rotation = 0.4363323
 offset_transform_pivot = Vector2(195, 257)
@@ -20,6 +23,7 @@ mouse_filter = 2
 script = ExtResource("1_quiver")
 arrow_texture = ExtResource("2_arrow")
 count_label = NodePath("Count")
+button = NodePath("Button")
 
 [node name="Back" type="TextureRect" parent="."]
 show_behind_parent = true
@@ -58,3 +62,15 @@ theme_override_font_sizes/font_size = 92
 text = "3"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_mode = 0
+theme_override_styles/hover = SubResource("Style_button")
+theme_override_styles/normal = SubResource("Style_button")
+theme_override_styles/pressed = SubResource("Style_button")

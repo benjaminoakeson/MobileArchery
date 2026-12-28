@@ -1,0 +1,51 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/menu/equipment_card.gd" id="1_card"]
+
+[node name="EquipmentCard" type="Button" node_paths=PackedStringArray("picture", "title_label", "equipped_label")]
+custom_minimum_size = Vector2(0, 320)
+size_flags_horizontal = 3
+focus_mode = 0
+mouse_filter = 1
+theme_type_variation = &"ItemCard"
+script = ExtResource("1_card")
+picture = NodePath("Rows/Picture")
+title_label = NodePath("Rows/Title")
+equipped_label = NodePath("Rows/Equipped")
+
+[node name="Rows" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 12.0
+offset_top = 16.0
+offset_right = -12.0
+offset_bottom = -20.0
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="Picture" type="TextureRect" parent="Rows"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="Rows"]
+layout_mode = 2
+theme_override_constants/outline_size = 14
+theme_override_font_sizes/font_size = 42
+text = "Item"
+horizontal_alignment = 1
+text_overrun_behavior = 3
+
+[node name="Equipped" type="Label" parent="Rows"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8, 0.22, 1)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 34
+text = "Equipped"
+horizontal_alignment = 1

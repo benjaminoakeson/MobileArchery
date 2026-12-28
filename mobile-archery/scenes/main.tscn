@@ -7,30 +7,69 @@
 [ext_resource type="Script" path="res://scripts/audio/music_player.gd" id="5_music"]
 [ext_resource type="AudioStream" uid="uid://mokvg04vivl8" path="res://sounds/ConesWorldTheme.mp3" id="6_theme"]
 [ext_resource type="Script" path="res://scripts/currency/wallet.gd" id="7_wallet"]
+[ext_resource type="PackedScene" path="res://scenes/ui/cloud_cover.tscn" id="8_clouds"]
+[ext_resource type="Script" path="res://scripts/level/set_progress.gd" id="9_progress"]
+[ext_resource type="PackedScene" path="res://scenes/ui/settings_screen.tscn" id="10_settings_screen"]
+[ext_resource type="Script" path="res://scripts/settings/game_settings.gd" id="11_settings"]
+[ext_resource type="Script" path="res://scripts/profile/player_profile.gd" id="12_profile"]
+[ext_resource type="PackedScene" path="res://scenes/ui/quick_menu.tscn" id="13_quick_menu"]
+[ext_resource type="Script" path="res://scripts/equipment/equipment.gd" id="14_equipment"]
+[ext_resource type="Script" path="res://scripts/equipment/equipment_item.gd" id="15_item"]
+[ext_resource type="Resource" path="res://resources/equipment/basic_bow.tres" id="16_bow"]
+[ext_resource type="Resource" path="res://resources/equipment/basic_arrows.tres" id="17_arrows"]
+[ext_resource type="Resource" path="res://resources/equipment/basic_quiver.tres" id="18_quiver"]
 
-[node name="Main" type="Node" node_paths=PackedStringArray("level_parent", "preview_screen", "results_screen", "music", "wallet")]
+[node name="Main" type="Node" node_paths=PackedStringArray("level_parent", "preview_screen", "results_screen", "settings_screen", "quick_menu", "clouds", "music", "wallet", "progress", "profile", "settings", "equipment")]
 physics_interpolation_mode = 2
 script = ExtResource("1_main")
 level_scene = ExtResource("2_level")
 level_parent = NodePath("LevelParent")
 preview_screen = NodePath("Menu/PreviewScreen")
 results_screen = NodePath("Menu/ResultsScreen")
+settings_screen = NodePath("Menu/SettingsScreen")
+quick_menu = NodePath("Menu/QuickMenu")
+clouds = NodePath("Menu/CloudCover")
 music = NodePath("Music")
 wallet = NodePath("Wallet")
+progress = NodePath("Progress")
+profile = NodePath("Profile")
+settings = NodePath("Settings")
+equipment = NodePath("Equipment")
 
 [node name="LevelParent" type="Node" parent="."]
 
 [node name="Menu" type="CanvasLayer" parent="."]
 layer = 10
 
+[node name="CloudCover" parent="Menu" instance=ExtResource("8_clouds")]
+
 [node name="PreviewScreen" parent="Menu" instance=ExtResource("3_preview")]
 
 [node name="ResultsScreen" parent="Menu" instance=ExtResource("4_results")]
+
+[node name="SettingsScreen" parent="Menu" node_paths=PackedStringArray("settings") instance=ExtResource("10_settings_screen")]
+settings = NodePath("../../Settings")
+
+[node name="QuickMenu" parent="Menu" instance=ExtResource("13_quick_menu")]
 
 [node name="Music" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("6_theme")
 volume_db = -4.0
 script = ExtResource("5_music")
+bus = &"Music"
 
 [node name="Wallet" type="Node" parent="."]
 script = ExtResource("7_wallet")
+
+[node name="Progress" type="Node" parent="."]
+script = ExtResource("9_progress")
+
+[node name="Profile" type="Node" parent="."]
+script = ExtResource("12_profile")
+
+[node name="Settings" type="Node" parent="."]
+script = ExtResource("11_settings")
+
+[node name="Equipment" type="Node" parent="."]
+script = ExtResource("14_equipment")
+items = Array[ExtResource("15_item")]([ExtResource("16_bow"), ExtResource("17_arrows"), ExtResource("18_quiver")])

@@ -1,0 +1,59 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/water/splash.gd" id="1_splash"]
+[ext_resource type="Shader" path="res://shaders/ripples.gdshader" id="2_ripples"]
+[ext_resource type="AudioStream" path="res://sounds/splash.wav" id="3_sound"]
+
+[sub_resource type="ShaderMaterial" id="Ripples"]
+render_priority = 1
+shader = ExtResource("2_ripples")
+
+[sub_resource type="PlaneMesh" id="RippleMesh"]
+material = SubResource("Ripples")
+size = Vector2(2.6, 2.6)
+
+[sub_resource type="StandardMaterial3D" id="DropMaterial"]
+shading_mode = 0
+albedo_color = Color(0.88, 0.97, 1, 1)
+
+[sub_resource type="SphereMesh" id="DropMesh"]
+material = SubResource("DropMaterial")
+radius = 0.032
+height = 0.09
+radial_segments = 6
+rings = 3
+
+[sub_resource type="Curve" id="DropScale"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.6, 0.8), -0.6, -0.6, 0, 0, Vector2(1, 0), -2.4, 0.0, 0, 0]
+point_count = 3
+
+[node name="Splash" type="Node3D" node_paths=PackedStringArray("drops", "ripples", "sound")]
+script = ExtResource("1_splash")
+drops = NodePath("Drops")
+ripples = NodePath("Ripples")
+sound = NodePath("Sound")
+
+[node name="Ripples" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = SubResource("RippleMesh")
+
+[node name="Drops" type="CPUParticles3D" parent="."]
+emitting = false
+amount = 26
+lifetime = 0.75
+one_shot = true
+explosiveness = 0.92
+mesh = SubResource("DropMesh")
+direction = Vector3(0, 1, 0)
+spread = 32.0
+gravity = Vector3(0, -9.8, 0)
+initial_velocity_min = 1.6
+initial_velocity_max = 4.6
+scale_amount_min = 0.5
+scale_amount_max = 1.2
+scale_amount_curve = SubResource("DropScale")
+
+[node name="Sound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_sound")
+volume_db = -4.0
+bus = &"SFX"

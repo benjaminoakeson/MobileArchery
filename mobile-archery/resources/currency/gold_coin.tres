@@ -7,3 +7,4 @@
 script = ExtResource("1_data")
 value = 1
 scene = ExtResource("2_scene")
+pool_size = 27

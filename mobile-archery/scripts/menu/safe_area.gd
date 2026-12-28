@@ -4,6 +4,8 @@ extends MarginContainer
 
 ## Space kept to the edges of the safe area.
 @export_range(0, 200, 1, "suffix:px") var padding: int = 48
+## The edges of the screen it can touch. Turn off those with something else in between.
+@export_flags("Left", "Top", "Right", "Bottom") var edges: int = 0b1111
 
 
 func _ready() -> void:
@@ -28,7 +30,11 @@ func _update_margins() -> void:
 			var ui_scale := get_viewport_rect().size / window
 			before = (safe.position * ui_scale).maxf(0.0)
 			after = ((window - safe.end) * ui_scale).maxf(0.0)
-	add_theme_constant_override(&"margin_left", padding + ceili(before.x))
-	add_theme_constant_override(&"margin_top", padding + ceili(before.y))
-	add_theme_constant_override(&"margin_right", padding + ceili(after.x))
-	add_theme_constant_override(&"margin_bottom", padding + ceili(after.y))
+	_set_margin(&"margin_left", 0b0001, before.x)
+	_set_margin(&"margin_top", 0b0010, before.y)
+	_set_margin(&"margin_right", 0b0100, after.x)
+	_set_margin(&"margin_bottom", 0b1000, after.y)
+
+
+func _set_margin(margin: StringName, edge: int, inset: float) -> void:
+	add_theme_constant_override(margin, padding + (ceili(inset) if edges & edge else 0))

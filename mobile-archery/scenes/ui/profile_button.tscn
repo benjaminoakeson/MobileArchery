@@ -1,0 +1,89 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/menu/profile_button.gd" id="1_profile"]
+[ext_resource type="Theme" path="res://resources/menu_theme.tres" id="2_theme"]
+[ext_resource type="Texture2D" path="res://textures/menu/profile.svg" id="3_picture"]
+[ext_resource type="Script" path="res://scripts/menu/xp_bar.gd" id="4_bar"]
+
+[node name="ProfileButton" type="MarginContainer" node_paths=PackedStringArray("button", "level_label", "rank_label", "xp_bar")]
+offset_right = 400.0
+offset_bottom = 222.0
+mouse_filter = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_profile")
+button = NodePath("Button")
+level_label = NodePath("Content/Column/Row/Names/Level")
+rank_label = NodePath("Content/Column/Row/Names/Rank")
+xp_bar = NodePath("Content/Column/Xp")
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"CardButton"
+
+[node name="Content" type="MarginContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 22
+
+[node name="Column" type="VBoxContainer" parent="Content"]
+custom_minimum_size = Vector2(370, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Row" type="HBoxContainer" parent="Content/Column"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 24
+
+[node name="Picture" type="TextureRect" parent="Content/Column/Row"]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("3_picture")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Names" type="VBoxContainer" parent="Content/Column/Row"]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/separation = -8
+
+[node name="Level" type="Label" parent="Content/Column/Row/Names"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 56
+text = "Level 1"
+
+[node name="Rank" type="Label" parent="Content/Column/Row/Names"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8, 0.22, 1)
+theme_override_font_sizes/font_size = 48
+text = "Rookie"
+
+[node name="Xp" type="ProgressBar" parent="Content/Column" node_paths=PackedStringArray("label")]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+mouse_filter = 2
+step = 0.0
+show_percentage = false
+script = ExtResource("4_bar")
+label = NodePath("Label")
+
+[node name="Label" type="Label" parent="Content/Column/Xp"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 30
+text = "0 / 100 XP"
+horizontal_alignment = 1
+vertical_alignment = 1

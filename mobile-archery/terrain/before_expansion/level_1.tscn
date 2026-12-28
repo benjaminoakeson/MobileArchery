@@ -1,0 +1,911 @@
+[gd_scene format=3 uid="uid://dwh0qt4s2cfgb"]
+
+[ext_resource type="Script" uid="uid://b0300yvxoc46a" path="res://scripts/simulation/simulation_clock.gd" id="1_rus1i"]
+[ext_resource type="Script" uid="uid://bxe7nskmvrfi" path="res://scripts/arrow/arrow_system.gd" id="2_0rgch"]
+[ext_resource type="PackedScene" path="res://scenes/arrow.tscn" id="3_qs3ai"]
+[ext_resource type="Script" uid="uid://cbu6mpwgqfngd" path="res://scripts/camera/shot_camera.gd" id="4_jwb8k"]
+[ext_resource type="Script" uid="uid://dmdvhfveru6c0" path="res://scripts/camera/shot_replay.gd" id="5_gw7qx"]
+[ext_resource type="PackedScene" uid="uid://dkr17lib7a8ri" path="res://scenes/player.tscn" id="6_or1w8"]
+[ext_resource type="PackedScene" uid="uid://bco0k77qjvwxi" path="res://scenes/main_target.tscn" id="7_50ih7"]
+[ext_resource type="Material" uid="uid://bforestsky001" path="res://shaders/forest_sky/forest_sky.tres" id="8_1dnv2"]
+[ext_resource type="Script" uid="uid://ch02rq7c8m23m" path="res://scripts/ui/shot_result_label.gd" id="9_y83wn"]
+[ext_resource type="Script" uid="uid://b3ixxgu83grgm" path="res://scripts/audio/hit_sound_player.gd" id="10_0bcqx"]
+[ext_resource type="Script" uid="uid://d2t6uo57m705s" path="res://scripts/audio/slow_motion_audio.gd" id="11_80whr"]
+[ext_resource type="Script" uid="uid://b4r6ax486gr4w" path="res://scripts/level/level.gd" id="15_level"]
+[ext_resource type="Script" uid="uid://rvwqq3dxe2cb" path="res://scripts/level/shot_round.gd" id="16_round"]
+[ext_resource type="Script" uid="uid://cx0ep6djojxip" path="res://scripts/camera/preview_camera.gd" id="17_preview"]
+[ext_resource type="Script" uid="uid://5xmivlug3rt1" path="res://scripts/menu/safe_area.gd" id="18_safe"]
+[ext_resource type="PackedScene" path="res://scenes/ui/quiver.tscn" id="19_quiver"]
+[ext_resource type="Script" uid="uid://bxroxya32tbc4" path="res://scripts/camera/results_camera.gd" id="20_results"]
+[ext_resource type="Script" uid="uid://buf87ns23p01t" path="res://scripts/currency/currency_spray.gd" id="21_mivmh"]
+[ext_resource type="Script" uid="uid://2lif4qj0j8ly" path="res://scripts/currency/currency_data.gd" id="22_vsmon"]
+[ext_resource type="PackedScene" path="res://scenes/ground.tscn" id="23_vsmon"]
+[ext_resource type="ArrayMesh" path="res://models/terrain/level_1.res" id="24_pncpu"]
+[ext_resource type="Resource" path="res://resources/currency/gold_coin.tres" id="29_p1v0d"]
+[ext_resource type="Resource" path="res://resources/currency/gold_bar.tres" id="30_tulfa"]
+[ext_resource type="Script" uid="uid://bfgyexcp3jceo" path="res://scripts/currency/currency_collector.gd" id="40_collector"]
+[ext_resource type="ArrayMesh" path="res://models/terrain/level_1_river.res" id="n1"]
+[ext_resource type="PackedScene" path="res://scenes/water/water.tscn" id="n2"]
+[ext_resource type="ArrayMesh" path="res://models/terrain/level_1_upper_river.res" id="n3"]
+[ext_resource type="PackedScene" path="res://scenes/water/waterfall.tscn" id="n4"]
+[ext_resource type="PackedScene" path="res://scenes/water/splash.tscn" id="n5"]
+[ext_resource type="Script" uid="uid://c2pmqf54eojsx" path="res://scripts/level/shooting_spots.gd" id="n6"]
+[ext_resource type="PackedScene" path="res://scenes/shooting_spot.tscn" id="n7"]
+[ext_resource type="PackedScene" uid="uid://5xob7rjukt77" path="res://models/rocks/cliff_1.glb" id="n8"]
+[ext_resource type="PackedScene" uid="uid://c75sg8w24jsx0" path="res://models/rocks/cliff_2.glb" id="n9"]
+[ext_resource type="PackedScene" uid="uid://cne6r6ytqautb" path="res://models/rocks/cliff_3.glb" id="n10"]
+[ext_resource type="PackedScene" uid="uid://bq85mjtjk632i" path="res://models/rocks/boulder_3.glb" id="n11"]
+[ext_resource type="PackedScene" uid="uid://bcvg6qwwl7vxt" path="res://models/rocks/boulder_1.glb" id="n12"]
+[ext_resource type="PackedScene" uid="uid://cwq1yjrj6qvny" path="res://models/rocks/boulder_4.glb" id="n13"]
+[ext_resource type="PackedScene" uid="uid://by80jmo7iwqbe" path="res://models/rocks/boulder_2.glb" id="n14"]
+[ext_resource type="Script" uid="uid://dgu0ecvgyg5l1" path="res://scripts/trees/tree_patch.gd" id="n15"]
+[ext_resource type="Texture2D" uid="uid://7s78os46br75" path="res://textures/pebbles/PebblesTexture.png" id="n16"]
+[ext_resource type="Texture2D" uid="uid://dy5p0n88yo210" path="res://textures/grass/GrassTexture.png" id="n17"]
+[ext_resource type="Texture2D" uid="uid://teubfgxoarfg" path="res://textures/rock/RockTexture.png" id="n18"]
+[ext_resource type="PackedScene" uid="uid://c1nl58vqmbk1j" path="res://models/rocks/stones_1.glb" id="n19"]
+[ext_resource type="PackedScene" uid="uid://gaphvx3jweqd" path="res://models/rocks/stones_2.glb" id="n20"]
+[ext_resource type="Script" uid="uid://133auelnf7eo" path="res://scripts/surfaces/hull_surface.gd" id="n21"]
+[ext_resource type="Resource" path="res://resources/rock_surface.tres" id="n22"]
+[ext_resource type="PackedScene" uid="uid://ct5j3jv1h7hvk" path="res://models/plants/footbridge.glb" id="n23"]
+[ext_resource type="PackedScene" uid="uid://etdov84smgy3" path="res://models/plants/log_1.glb" id="n24"]
+[ext_resource type="PackedScene" uid="uid://c7x54njxugua1" path="res://models/plants/stump_1.glb" id="n25"]
+[ext_resource type="PackedScene" uid="uid://b8b138pnrwk01" path="res://models/plants/log_2.glb" id="n26"]
+[ext_resource type="Resource" path="res://resources/wood_surface.tres" id="n27"]
+[ext_resource type="PackedScene" uid="uid://byio6d5vmx02" path="res://models/trees/oak_1.glb" id="n28"]
+[ext_resource type="PackedScene" uid="uid://c70hn4qnby5tb" path="res://models/trees/oak_2.glb" id="n29"]
+[ext_resource type="Script" uid="uid://d4nvtbotwrdim" path="res://scripts/surfaces/trunk_surface.gd" id="n30"]
+[ext_resource type="PackedScene" uid="uid://bun57rwwfcnq" path="res://models/trees/birch_1.glb" id="n31"]
+[ext_resource type="PackedScene" uid="uid://dctircbygnfy7" path="res://models/trees/birch_2.glb" id="n32"]
+[ext_resource type="PackedScene" uid="uid://d4g5herok7ple" path="res://models/trees/pine_1.glb" id="n33"]
+[ext_resource type="PackedScene" uid="uid://c7g6llwnqccyg" path="res://models/trees/pine_2.glb" id="n34"]
+[ext_resource type="PackedScene" uid="uid://c5lniaphuh1ey" path="res://models/trees/willow_2.glb" id="n35"]
+[ext_resource type="PackedScene" uid="uid://cbac08v61rhnl" path="res://models/trees/willow_1.glb" id="n36"]
+[ext_resource type="PackedScene" uid="uid://ckfigeae247je" path="res://models/plants/grass_1.glb" id="n37"]
+[ext_resource type="PackedScene" uid="uid://cxdfx47vrvl1e" path="res://models/plants/tall_grass_1.glb" id="n38"]
+[ext_resource type="PackedScene" uid="uid://cmfcswpf0ayie" path="res://models/plants/bush_1.glb" id="n39"]
+[ext_resource type="PackedScene" uid="uid://bkxnna0w2fm4u" path="res://models/plants/bush_2.glb" id="n40"]
+[ext_resource type="PackedScene" uid="uid://4t3isbq2747l" path="res://models/plants/flower_bush_1.glb" id="n41"]
+[ext_resource type="PackedScene" uid="uid://bfvw7qahhyaxw" path="res://models/plants/fern_1.glb" id="n42"]
+[ext_resource type="PackedScene" uid="uid://bd8a1tldoh3gj" path="res://models/plants/fern_2.glb" id="n43"]
+[ext_resource type="PackedScene" uid="uid://cs57l04rvdn77" path="res://models/plants/ground_leaves_1.glb" id="n44"]
+[ext_resource type="PackedScene" uid="uid://dfgs7inx4353c" path="res://models/plants/daisies_1.glb" id="n45"]
+[ext_resource type="PackedScene" uid="uid://b88s5g2ptk6li" path="res://models/plants/bluebells_1.glb" id="n46"]
+[ext_resource type="PackedScene" uid="uid://dhl5vwsggn6gh" path="res://models/plants/poppies_1.glb" id="n47"]
+[ext_resource type="PackedScene" uid="uid://suj7vskuc35c" path="res://models/plants/mushrooms_1.glb" id="n48"]
+[ext_resource type="PackedScene" uid="uid://bb0xgye4tfmsj" path="res://models/plants/sticks_1.glb" id="n49"]
+[ext_resource type="PackedScene" uid="uid://c2syny0jfei07" path="res://models/plants/sticks_2.glb" id="n50"]
+[ext_resource type="Texture2D" uid="uid://gvb4s8uf8p1u" path="res://textures/dirt/DirtTexture.png" id="n51"]
+[ext_resource type="PackedScene" uid="uid://c4oppjxvkkwy6" path="res://models/plants/reeds_1.glb" id="n52"]
+
+[sub_resource type="Sky" id="Sky_gt1ig"]
+sky_material = ExtResource("8_1dnv2")
+
+[sub_resource type="Environment" id="Environment_2p0f5"]
+background_mode = 2
+sky = SubResource("Sky_gt1ig")
+ambient_light_source = 3
+
+[node name="Level1" type="Node3D" unique_id=1165374548 node_paths=PackedStringArray("player", "arrow_system", "preview_camera", "shot_round", "results_camera", "currency_spray", "currency_collector")]
+physics_interpolation_mode = 2
+script = ExtResource("15_level")
+player = NodePath("Player")
+arrow_system = NodePath("ArrowSystem")
+preview_camera = NodePath("Player/PreviewCamera")
+shot_round = NodePath("ShotRound")
+results_camera = NodePath("ResultsCamera")
+currency_spray = NodePath("CurrencySpray")
+currency_collector = NodePath("CurrencyCollector")
+
+[node name="SimulationClock" type="Node" parent="." unique_id=106800713]
+script = ExtResource("1_rus1i")
+
+[node name="ArrowSystem" type="Node3D" parent="." unique_id=412022701 node_paths=PackedStringArray("clock")]
+script = ExtResource("2_0rgch")
+clock = NodePath("../SimulationClock")
+arrow_scene = ExtResource("3_qs3ai")
+max_flight_time = 2.0
+
+[node name="ShotCamera" type="Camera3D" parent="." unique_id=524739111 node_paths=PackedStringArray("clock", "arrow_system", "replay")]
+keep_aspect = 0
+script = ExtResource("4_jwb8k")
+clock = NodePath("../SimulationClock")
+arrow_system = NodePath("../ArrowSystem")
+replay = NodePath("../ReplayCamera")
+
+[node name="ReplayCamera" type="Camera3D" parent="." unique_id=662502675 node_paths=PackedStringArray("clock")]
+keep_aspect = 0
+fov = 60.0
+script = ExtResource("5_gw7qx")
+clock = NodePath("../SimulationClock")
+
+[node name="ResultsCamera" type="Camera3D" parent="." unique_id=357559605 node_paths=PackedStringArray("target")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.85, -7.3)
+keep_aspect = 0
+fov = 55.0
+script = ExtResource("20_results")
+target = NodePath("../MainTarget")
+
+[node name="ShotRound" type="Node" parent="." unique_id=636196909 node_paths=PackedStringArray("arrow_system", "shot_camera")]
+script = ExtResource("16_round")
+arrow_system = NodePath("../ArrowSystem")
+shot_camera = NodePath("../ShotCamera")
+
+[node name="Player" parent="." unique_id=13235907 node_paths=PackedStringArray("clock", "arrow_system") instance=ExtResource("6_or1w8")]
+transform = Transform3D(0.99896854, 0, -0.045407683, 0, 1, 0, 0.045407683, 0, 0.99896854, 5.5, 1.2357019, -57)
+clock = NodePath("../SimulationClock")
+arrow_system = NodePath("../ArrowSystem")
+
+[node name="PreviewCamera" type="Camera3D" parent="Player" unique_id=595749831]
+transform = Transform3D(1, 0, 0, 0, 0.9848078, 0.17364818, 0, -0.17364818, 0.9848078, 0, 2.1, 5.5)
+keep_aspect = 0
+fov = 60.0
+script = ExtResource("17_preview")
+
+[node name="MainTarget" parent="." unique_id=585100635 instance=ExtResource("7_50ih7")]
+transform = Transform3D(0.99896854, 0, -0.045407683, 0, 1, 0, 0.045407683, 0, 0.99896854, 5.9999843, 1.649, -67.99965)
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=802270971]
+transform = Transform3D(0.8660254, -0.3213938, 0.38302222, 0, 0.76604444, 0.6427876, -0.5, -0.55667037, 0.66341394, 0, 0, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1448628351]
+environment = SubResource("Environment_2p0f5")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1374225561]
+
+[node name="ShotResult" type="Label" parent="HUD" unique_id=1361569565]
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 260.0
+offset_bottom = 420.0
+grow_horizontal = 2
+theme_override_colors/font_outline_color = Color(0.1, 0.1, 0.12, 1)
+theme_override_constants/outline_size = 20
+theme_override_font_sizes/font_size = 110
+horizontal_alignment = 1
+script = ExtResource("9_y83wn")
+
+[node name="ReplayHint" type="Label" parent="HUD" unique_id=2094957187]
+visible = false
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -300.0
+offset_bottom = -180.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_outline_color = Color(0.1, 0.1, 0.12, 1)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 48
+text = "Replay
+Tap to skip"
+horizontal_alignment = 1
+
+[node name="SafeArea" type="MarginContainer" parent="HUD" unique_id=1654472756]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("18_safe")
+padding = 0
+
+[node name="Quiver" parent="HUD/SafeArea" unique_id=738220724 instance=ExtResource("19_quiver")]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+
+[node name="HitSound" type="AudioStreamPlayer" parent="." unique_id=547144674 node_paths=PackedStringArray("close_player")]
+script = ExtResource("10_0bcqx")
+close_player = NodePath("Close")
+
+[node name="Close" type="AudioStreamPlayer" parent="HitSound" unique_id=1162326664]
+
+[node name="SlowMotionAudio" type="Node" parent="." unique_id=1069758132 node_paths=PackedStringArray("clock", "replay")]
+script = ExtResource("11_80whr")
+clock = NodePath("../SimulationClock")
+replay = NodePath("../ReplayCamera")
+
+[node name="CurrencySpray" type="Node3D" parent="." unique_id=1169246290 node_paths=PackedStringArray("clock")]
+physics_interpolation_mode = 1
+script = ExtResource("21_mivmh")
+clock = NodePath("../SimulationClock")
+currencies = Array[ExtResource("22_vsmon")]([ExtResource("29_p1v0d"), ExtResource("30_tulfa")])
+
+[node name="CurrencyCollector" type="Node" parent="." unique_id=1371656909 node_paths=PackedStringArray("clock", "spray")]
+script = ExtResource("40_collector")
+clock = NodePath("../SimulationClock")
+spray = NodePath("../CurrencySpray")
+
+[node name="Ground" parent="." unique_id=1948626903 instance=ExtResource("23_vsmon")]
+mesh = ExtResource("24_pncpu")
+
+[node name="River" parent="." unique_id=962361794 instance=ExtResource("n2")]
+mesh = ExtResource("n1")
+
+[node name="UpperRiver" parent="." unique_id=934078679 instance=ExtResource("n2")]
+mesh = ExtResource("n3")
+
+[node name="Waterfall" parent="." unique_id=1273504244 instance=ExtResource("n4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 17.3, -104)
+
+[node name="Splash" parent="." unique_id=1514846782 node_paths=PackedStringArray("clock") instance=ExtResource("n5")]
+clock = NodePath("../SimulationClock")
+
+[node name="Spots" type="Node3D" parent="." unique_id=2003200354 node_paths=PackedStringArray("player", "target", "ground")]
+script = ExtResource("n6")
+spot = "Riverside"
+player = NodePath("../Player")
+target = NodePath("../MainTarget")
+ground = NodePath("../Ground")
+
+[node name="Riverside" parent="Spots" unique_id=1820137840 instance=ExtResource("n7")]
+transform = Transform3D(0.998969, 0, -0.0454077, 0, 1, 0, 0.0454077, 0, 0.998969, 5.5, 0.357, -57)
+
+[node name="Target" parent="Spots/Riverside" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.292, -11.011)
+
+[node name="WaterfallPool" parent="Spots" unique_id=1739302300 instance=ExtResource("n7")]
+transform = Transform3D(0.931243, 0, -0.364399, 0, 1, 0, 0.364399, 0, 0.931243, 1.5, 0.937, -80)
+
+[node name="Target" parent="Spots/WaterfallPool" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.013, -12.349)
+
+[node name="Bridge" parent="Spots" unique_id=987932575 instance=ExtResource("n7")]
+transform = Transform3D(6.12323e-17, 0, -1, 0, 1, 0, 1, 0, 6.12323e-17, -31.8, 0.054, -42.5)
+
+[node name="Target" parent="Spots/Bridge" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.459, -14.4)
+
+[node name="ForestTrail" parent="Spots" unique_id=1964663400 instance=ExtResource("n7")]
+transform = Transform3D(0.894427, 0, -0.447214, 0, 1, 0, 0.447214, 0, 0.894427, 38, 0.944, -30)
+
+[node name="Target" parent="Spots/ForestTrail" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.428, -13.416)
+
+[node name="Lookout" parent="Spots" unique_id=1932087943 instance=ExtResource("n7")]
+transform = Transform3D(-0.2356, 0, 0.97185, 0, 1, 0, -0.97185, 0, -0.2356, 46.5, 9.38, 2.5)
+
+[node name="Target" parent="Spots/Lookout" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.38, -16.978)
+
+[node name="Glade" parent="Spots" unique_id=2025773638 instance=ExtResource("n7")]
+transform = Transform3D(0.588172, 0, 0.808736, 0, 1, 0, -0.808736, 0, 0.588172, -44, 1.999, 3)
+
+[node name="Target" parent="Spots/Glade" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.402, -13.601)
+
+[node name="RiverBend" parent="Spots" unique_id=2070469244 instance=ExtResource("n7")]
+transform = Transform3D(0.815733, 0, -0.578429, 0, 1, 0, 0.578429, 0, 0.815733, 12.5, -0.698, 14.5)
+
+[node name="Target" parent="Spots/RiverBend" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.248, -13.485)
+
+[node name="Rocks" type="Node3D" parent="." unique_id=723346152]
+
+[node name="Cliffs" type="Node3D" parent="Rocks" unique_id=511928464]
+
+[node name="Cliff1" parent="Rocks/Cliffs" unique_id=467644204 instance=ExtResource("n8")]
+transform = Transform3D(0.830952, 0, 0.556344, 0, 1.08102, 0, -0.556344, 0, 0.830952, -3.291, -1.199, -100.036)
+
+[node name="Cliff2" parent="Rocks/Cliffs" unique_id=196673951 instance=ExtResource("n9")]
+transform = Transform3D(0.812959, 0, 0.582321, 0, 0.921271, 0, -0.582321, 0, 0.812959, -11.561, 1.424, -93.169)
+
+[node name="Cliff3" parent="Rocks/Cliffs" unique_id=898648538 instance=ExtResource("n8")]
+transform = Transform3D(0.955279, 0, 0.295705, 0, 0.919189, 0, -0.295705, 0, 0.955279, -20.251, 1.521, -89.984)
+
+[node name="Cliff4" parent="Rocks/Cliffs" unique_id=624153462 instance=ExtResource("n9")]
+transform = Transform3D(0.998387, 0, -0.0567751, 0, 0.926358, 0, 0.0567751, 0, 0.998387, -30.599, 1.665, -88.739)
+
+[node name="Cliff5" parent="Rocks/Cliffs" unique_id=297776357 instance=ExtResource("n8")]
+transform = Transform3D(0.890971, 0, 0.45406, 0, 0.880011, 0, -0.45406, 0, 0.890971, -39.766, 2.226, -86.934)
+
+[node name="Cliff6" parent="Rocks/Cliffs" unique_id=1262004253 instance=ExtResource("n9")]
+transform = Transform3D(0.896203, 0, 0.443644, 0, 0.860082, 0, -0.443644, 0, 0.896203, -48.114, 2.211, -80.383)
+
+[node name="Cliff7" parent="Rocks/Cliffs" unique_id=758873833 instance=ExtResource("n10")]
+transform = Transform3D(0.976853, 0, 0.213913, 0, 1.25, 0, -0.213913, 0, 0.976853, -58.273, 2.87, -76.363)
+
+[node name="Cliff8" parent="Rocks/Cliffs" unique_id=1002904390 instance=ExtResource("n9")]
+transform = Transform3D(0.982401, 0, -0.186782, 0, 1.13663, 0, 0.186782, 0, 0.982401, 16.207, -1.509, -100.644)
+
+[node name="Cliff9" parent="Rocks/Cliffs" unique_id=691356668 instance=ExtResource("n8")]
+transform = Transform3D(0.871215, 0, -0.490901, 0, 1.0012, 0, 0.490901, 0, 0.871215, 25.342, 0.855, -97.021)
+
+[node name="Cliff10" parent="Rocks/Cliffs" unique_id=1247195338 instance=ExtResource("n9")]
+transform = Transform3D(0.842438, 0, -0.538794, 0, 0.991807, 0, 0.538794, 0, 0.842438, 34.136, 1.068, -91.482)
+
+[node name="Cliff11" parent="Rocks/Cliffs" unique_id=202395562 instance=ExtResource("n8")]
+transform = Transform3D(0.926285, 0, -0.376823, 0, 0.938792, 0, 0.376823, 0, 0.926285, 42.654, 1.221, -86.038)
+
+[node name="Cliff12" parent="Rocks/Cliffs" unique_id=181039342 instance=ExtResource("n9")]
+transform = Transform3D(0.973864, 0, -0.227133, 0, 0.907749, 0, 0.227133, 0, 0.973864, 52.402, 1.332, -82.864)
+
+[node name="Cliff13" parent="Rocks/Cliffs" unique_id=382116178 instance=ExtResource("n8")]
+transform = Transform3D(0.98621, 0, -0.165497, 0, 0.828182, 0, 0.165497, 0, 0.98621, 62.137, 1.738, -77.904)
+
+[node name="Cliff14" parent="Rocks/Cliffs" unique_id=2060965747 instance=ExtResource("n10")]
+transform = Transform3D(0.996799, 0, 0.0799523, 0, 1.1326, 0, -0.0799523, 0, 0.996799, 72.881, 2.835, -76.25)
+
+[node name="Boulders" type="Node3D" parent="Rocks" unique_id=1843204984]
+
+[node name="PoolRock" parent="Rocks/Boulders" unique_id=1541301137 instance=ExtResource("n11")]
+transform = Transform3D(1.55049, 0, 0.564333, 0, 1.65, 0, -0.564333, 0, 1.55049, 6, -2.439, -91.5)
+
+[node name="PoolRockSmall" parent="Rocks/Boulders" unique_id=398549785 instance=ExtResource("n12")]
+transform = Transform3D(-0.295202, 0, 1.67417, 0, 1.7, 0, -1.67417, 0, -0.295202, 8.2, -2.449, -92.4)
+
+[node name="BendRock" parent="Rocks/Boulders" unique_id=2078037846 instance=ExtResource("n12")]
+transform = Transform3D(1.49379, 0, 1.25344, 0, 1.95, 0, -1.25344, 0, 1.49379, 20.3, -2.193, 3.5)
+
+[node name="BendRockSmall" parent="Rocks/Boulders" unique_id=1235737225 instance=ExtResource("n13")]
+transform = Transform3D(-0.939693, 0, -0.34202, 0, 1, 0, 0.34202, 0, -0.939693, 22.6, -2.114, 5)
+
+[node name="FallLeft" parent="Rocks/Boulders" unique_id=931228895 instance=ExtResource("n13")]
+transform = Transform3D(1.90526, 0, 1.1, 0, 2.2, 0, -1.1, 0, 1.90526, 0.3, -1.848, -98.6)
+
+[node name="FallRight" parent="Rocks/Boulders" unique_id=1645931065 instance=ExtResource("n13")]
+transform = Transform3D(-0.820848, 0, -2.25526, 0, 2.4, 0, 2.25526, 0, -0.820848, 12.2, -2.37, -98.2)
+
+[node name="FallRight2" parent="Rocks/Boulders" unique_id=2095501104 instance=ExtResource("n12")]
+transform = Transform3D(1.87113, 0, 0.329932, 0, 1.9, 0, -0.329932, 0, 1.87113, 15.6, -1.341, -95.5)
+
+[node name="FallLeft2" parent="Rocks/Boulders" unique_id=930716647 instance=ExtResource("n14")]
+transform = Transform3D(0.41411, 0, 1.54548, 0, 1.6, 0, -1.54548, 0, 0.41411, -3.4, 0.121, -95.2)
+
+[node name="Shore1" parent="Rocks/Boulders" unique_id=1249085676 instance=ExtResource("n14")]
+transform = Transform3D(1.06252, 0, 0.284701, 0, 1.1, 0, -0.284701, 0, 1.06252, -1.8, 0.655, -87.2)
+
+[node name="Shore2" parent="Rocks/Boulders" unique_id=1399826181 instance=ExtResource("n12")]
+transform = Transform3D(0.675, 0, 1.16913, 0, 1.35, 0, -1.16913, 0, 0.675, 10.8, -0.611, -62.4)
+
+[node name="Shore3" parent="Rocks/Boulders" unique_id=1893647987 instance=ExtResource("n13")]
+transform = Transform3D(-0.919253, 0, 0.771345, 0, 1.2, 0, -0.771345, 0, -0.919253, -14.5, 0.389, -64.8)
+
+[node name="Shore4" parent="Rocks/Boulders" unique_id=818196064 instance=ExtResource("n12")]
+transform = Transform3D(0.6, 0, -1.03923, 0, 1.2, 0, 1.03923, 0, 0.6, -29.5, -0.472, -36.5)
+
+[node name="Shore5" parent="Rocks/Boulders" unique_id=190610998 instance=ExtResource("n11")]
+transform = Transform3D(0.173648, 0, 0.984808, 0, 1, 0, -0.984808, 0, 0.173648, -18.6, -1.396, -27.6)
+
+[node name="Shore6" parent="Rocks/Boulders" unique_id=2075154529 instance=ExtResource("n14")]
+transform = Transform3D(-1.12763, 0, 0.410424, 0, 1.2, 0, -0.410424, 0, -1.12763, 8.2, -2.09, -9.6)
+
+[node name="Shore7" parent="Rocks/Boulders" unique_id=1530453612 instance=ExtResource("n13")]
+transform = Transform3D(1.2216, 0, 0.444626, 0, 1.3, 0, -0.444626, 0, 1.2216, 25.8, -1.104, 18)
+
+[node name="LookoutTarget" parent="Rocks/Boulders" unique_id=1027537494 instance=ExtResource("n11")]
+transform = Transform3D(0.461727, 0, 1.26859, 0, 1.35, 0, -1.26859, 0, 0.461727, 30, 0.082, 6.5)
+
+[node name="LookoutTargetSmall" parent="Rocks/Boulders" unique_id=1348333058 instance=ExtResource("n12")]
+transform = Transform3D(-0.845723, 0, -0.307818, 0, 0.9, 0, 0.307818, 0, -0.845723, 31.8, 0.191, 7.6)
+
+[node name="Knoll1" parent="Rocks/Boulders" unique_id=609709782 instance=ExtResource("n13")]
+transform = Transform3D(2.4432, 0, 0.889252, 0, 2.6, 0, -0.889252, 0, 2.4432, 39.5, 2.443, -3.5)
+
+[node name="Knoll2" parent="Rocks/Boulders" unique_id=2003939465 instance=ExtResource("n12")]
+transform = Transform3D(0.416756, 0, 2.36354, 0, 2.4, 0, -2.36354, 0, 0.416756, 38, 1.471, 3)
+
+[node name="Knoll3" parent="Rocks/Boulders" unique_id=79760161 instance=ExtResource("n13")]
+transform = Transform3D(-1.73553, 0, 2.06832, 0, 2.7, 0, -2.06832, 0, -1.73553, 40.5, 3.73, 9)
+
+[node name="Knoll4" parent="Rocks/Boulders" unique_id=904343833 instance=ExtResource("n12")]
+transform = Transform3D(-2.34923, 0, -0.85505, 0, 2.5, 0, 0.85505, 0, -2.34923, 44.5, 5.109, -9)
+
+[node name="Knoll5" parent="Rocks/Boulders" unique_id=1015342644 instance=ExtResource("n13")]
+transform = Transform3D(-0.399391, 0, -2.26506, 0, 2.3, 0, 2.26506, 0, -0.399391, 46, 6.627, 14)
+
+[node name="Knoll6" parent="Rocks/Boulders" unique_id=1667776005 instance=ExtResource("n13")]
+transform = Transform3D(1.54269, 0, -1.83851, 0, 2.4, 0, 1.83851, 0, 1.54269, 52, 5.93, -11)
+
+[node name="LookoutRock" parent="Rocks/Boulders" unique_id=1735519527 instance=ExtResource("n12")]
+transform = Transform3D(-0.75, 0, 1.29904, 0, 1.5, 0, -1.29904, 0, -0.75, 53.5, 9.574, 6.5)
+
+[node name="GladeRock" parent="Rocks/Boulders" unique_id=1711515598 instance=ExtResource("n13")]
+transform = Transform3D(1.12583, 0, -0.65, 0, 1.3, 0, 0.65, 0, 1.12583, -61, 2.043, -10)
+
+[node name="TrailRock" parent="Rocks/Boulders" unique_id=1966741230 instance=ExtResource("n12")]
+transform = Transform3D(-1.40954, 0, -0.51303, 0, 1.5, 0, 0.51303, 0, -1.40954, 48.5, 2.456, -37.5)
+
+[node name="RiverRocks" type="Node3D" parent="Rocks" unique_id=1241255513 node_paths=PackedStringArray("ground", "spots")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -20)
+script = ExtResource("n15")
+trees = Array[PackedScene]([ExtResource("n12"), ExtResource("n13")])
+count = 60
+layout_seed = 3
+size = Vector2(150, 170)
+spacing = 5.0
+ground = NodePath("../../Ground")
+sink = 0.12
+grows_on = Array[Texture2D]([ExtResource("n16")])
+spots = NodePath("../../Spots")
+lane_space = 2.2
+room_behind = 4.0
+min_scale = 0.35
+max_scale = 0.95
+tile_size = 85.0
+
+[node name="ForestRocks" type="Node3D" parent="Rocks" unique_id=1409073958 node_paths=PackedStringArray("ground", "spots")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -22)
+script = ExtResource("n15")
+trees = Array[PackedScene]([ExtResource("n12"), ExtResource("n13")])
+count = 42
+layout_seed = 8
+size = Vector2(180, 170)
+spacing = 9.0
+ground = NodePath("../../Ground")
+sink = 0.15
+grows_on = Array[Texture2D]([ExtResource("n17"), ExtResource("n18")])
+spots = NodePath("../../Spots")
+lane_space = 3.5
+min_scale = 0.5
+max_scale = 1.3
+tile_size = 95.0
+
+[node name="Stones" type="Node3D" parent="Rocks" unique_id=364566471 node_paths=PackedStringArray("ground", "spots")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -20)
+script = ExtResource("n15")
+trees = Array[PackedScene]([ExtResource("n19"), ExtResource("n20")])
+count = 130
+layout_seed = 5
+size = Vector2(150, 170)
+spacing = 2.4
+ground = NodePath("../../Ground")
+sink = 0.03
+grows_on = Array[Texture2D]([ExtResource("n16")])
+spots = NodePath("../../Spots")
+lane_space = 1.2
+room_behind = 4.0
+min_scale = 0.6
+tile_size = 45.0
+view_distance = 60.0
+
+[node name="Surface" type="Node3D" parent="Rocks" unique_id=1011776970 node_paths=PackedStringArray("solids")]
+script = ExtResource("n21")
+solids = NodePath("..")
+data = ExtResource("n22")
+
+[node name="Wood" type="Node3D" parent="." unique_id=1800582944]
+
+[node name="Footbridge" parent="Wood" unique_id=1234756439 instance=ExtResource("n23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.9, 0.17, -42.5)
+
+[node name="GladeLog" parent="Wood" unique_id=1744527875 instance=ExtResource("n24")]
+transform = Transform3D(0.5, 0, 0.866025, 0, 1, 0, -0.866025, 0, 0.5, -58.5, 1.892, -0.5)
+
+[node name="GladeStump" parent="Wood" unique_id=680459934 instance=ExtResource("n25")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -50.8, 1.902, -11)
+
+[node name="TrailLog" parent="Wood" unique_id=1731561250 instance=ExtResource("n24")]
+transform = Transform3D(1.03366, 0, 0.376222, 0, 1.1, 0, -0.376222, 0, 1.03366, 35.5, 1.313, -40)
+
+[node name="RiverLog" parent="Wood" unique_id=247157521 instance=ExtResource("n24")]
+transform = Transform3D(-0.208378, 0, 1.18177, 0, 1.2, 0, -1.18177, 0, -0.208378, -5.2, 0.109, -56.2)
+
+[node name="PoolLog" parent="Wood" unique_id=215573513 instance=ExtResource("n26")]
+transform = Transform3D(0.819152, 0, 0.573576, 0, 1, 0, -0.573576, 0, 0.819152, -8, 0.971, -83)
+
+[node name="BendLog" parent="Wood" unique_id=437683068 instance=ExtResource("n26")]
+transform = Transform3D(-0.5, 0, 0.866025, 0, 1, 0, -0.866025, 0, -0.5, 7, 0.162, 9)
+
+[node name="Stumps" type="Node3D" parent="Wood" unique_id=449319838 node_paths=PackedStringArray("ground", "spots")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -25)
+script = ExtResource("n15")
+trees = Array[PackedScene]([ExtResource("n25")])
+count = 16
+layout_seed = 12
+size = Vector2(150, 140)
+spacing = 16.0
+ground = NodePath("../../Ground")
+grows_on = Array[Texture2D]([ExtResource("n17")])
+spots = NodePath("../../Spots")
+lane_space = 3.0
+max_scale = 1.25
+tile_size = 75.0
+
+[node name="Logs" type="Node3D" parent="Wood" unique_id=1780591644 node_paths=PackedStringArray("ground", "spots")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -25)
+script = ExtResource("n15")
+trees = Array[PackedScene]([ExtResource("n24"), ExtResource("n26")])
+count = 16
+layout_seed = 13
+size = Vector2(150, 140)
+spacing = 16.0
+ground = NodePath("../../Ground")
+follow_slope = true
+grows_on = Array[Texture2D]([ExtResource("n17")])
+max_slope = 18.0
+spots = NodePath("../../Spots")
+tile_size = 75.0
+
+[node name="Surface" type="Node3D" parent="Wood" unique_id=122346042 node_paths=PackedStringArray("solids")]
+script = ExtResource("n21")
+solids = NodePath("..")
+data = ExtResource("n27")
+
+[node name="Trees" type="Node3D" parent="." unique_id=876897160]
+
+[node name="Oaks" type="Node3D" parent="Trees" unique_id=67385362 node_paths=PackedStringArray("ground", "spots")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -20)
+script = ExtResource("n15")
+trees = Array[PackedScene]([ExtResource("n28"), ExtResource("n29")])
+count = 190
+size = Vector2(230, 170)
+spacing = 5.5
+ground = NodePath("../../Ground")
+sink = 0.1
+grows_on = Array[Texture2D]([ExtResource("n17")])
+max_slope = 32.0
+patchiness = 0.36
+patch_size = 22.0
+spots = NodePath("../../Spots")
+lane_space = 4.5
+room_behind = 8.0
+min_scale = 0.75
+max_scale = 1.4
+tile_size = 58.0
+
+[node name="Trunks" type="Node3D" parent="Trees/Oaks" unique_id=177596038 node_paths=PackedStringArray("trees")]
+script = ExtResource("n30")
+trees = NodePath("..")
+data = ExtResource("n27")
+
+[node name="Birches" type="Node3D" parent="Trees" unique_id=1222441773 node_paths=PackedStringArray("ground", "spots")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -20)
+script = ExtResource("n15")
+trees = Array[PackedScene]([ExtResource("n31"), ExtResource("n32")])
+count = 90
+layout_seed = 6
+size = Vector2(190, 160)
+spacing = 3.2
+ground = NodePath("../../Ground")
+sink = 0.1
+grows_on = Array[Texture2D]([ExtResource("n17")])
+max_slope = 32.0
+patchiness = 0.52
+patch_size = 16.0
+spots = NodePath("../../Spots")
+lane_space = 3.5
+room_behind = 8.0
+min_scale = 0.75
+max_scale = 1.15
+tile_size = 60.0
+
+[node name="Trunks" type="Node3D" parent="Trees/Birches" unique_id=547679493 node_paths=PackedStringArray("trees")]
+script = ExtResource("n30")
+trees = NodePath("..")
+trunk_radius = 0.13
+trunk_height = 5.0
+data = ExtResource("n27")
+
+[node name="Pines" type="Node3D" parent="Trees" unique_id=1883287907 node_paths=PackedStringArray("ground", "spots")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -48)
+script = ExtResource("n15")
+trees = Array[PackedScene]([ExtResource("n33"), ExtResource("n34")])
+count = 230
+layout_seed = 2
+size = Vector2(250, 250)
+spacing = 4.6
+ground = NodePath("../../Ground")
+sink = 0.2
+grows_on = Array[Texture2D]([ExtResource("n17")])
+max_slope = 38.0
+patchiness = 0.46
+patch_size = 30.0
+spots = NodePath("../../Spots")
+lane_space = 4.5
+room_behind = 8.0
+min_scale = 0.85
+max_scale = 1.6
+tile_size = 62.0
+
+[node name="Trunks" type="Node3D" parent="Trees/Pines" unique_id=361881426 node_paths=PackedStringArray("trees")]
+script = ExtResource("n30")
+trees = NodePath("..")
+trunk_radius = 0.18
+trunk_height = 5.0
+data = ExtResource("n27")
+
+[node name="PlateauPines" type="Node3D" parent="Trees" unique_id=2073461027 node_paths=PackedStringArray("ground", "spots")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -138)
+script = ExtResource("n15")
+trees = Array[PackedScene]([ExtResource("n33"), ExtResource("n34")])
+count = 110
+layout_seed = 9
+size = Vector2(240, 66)
+spacing = 4.6
+ground = NodePath("../../Ground")
+sink = 0.2
+grows_on = Array[Texture2D]([ExtResource("n17")])
+spots = NodePath("../../Spots")
+max_scale = 1.5
+tile_size = 60.0
+
+[node name="Trunks" type="Node3D" parent="Trees/PlateauPines" unique_id=1227324800 node_paths=PackedStringArray("trees")]
+script = ExtResource("n30")
+trees = NodePath("..")
+trunk_radius = 0.18
+trunk_height = 5.0
+data = ExtResource("n27")
+
+[node name="Willows" type="Node3D" parent="Trees" unique_id=2042587989]
+
+[node name="Willow1" parent="Trees/Willows" unique_id=1651128723 instance=ExtResource("n35")]
+transform = Transform3D(1.03405, 0, 0.182331, 0, 1.05, 0, -0.182331, 0, 1.03405, 14.5, 0.655, -55.5)
+
+[node name="Willow2" parent="Trees/Willows" unique_id=196999618 instance=ExtResource("n36")]
+transform = Transform3D(-1.08065, 0, -0.393323, 0, 1.15, 0, 0.393323, 0, -1.08065, -17.5, -0.271, -35.5)
+
+[node name="Willow3" parent="Trees/Willows" unique_id=1884576550 instance=ExtResource("n35")]
+transform = Transform3D(0.173648, 0, 0.984808, 0, 1, 0, -0.984808, 0, 0.173648, -3.5, -0.734, -19.5)
+
+[node name="Willow4" parent="Trees/Willows" unique_id=8632738 instance=ExtResource("n36")]
+transform = Transform3D(0.55, 0, -0.952628, 0, 1.1, 0, 0.952628, 0, 0.55, 24, -0.971, 24.5)
+
+[node name="Willow5" parent="Trees/Willows" unique_id=843037928 instance=ExtResource("n35")]
+transform = Transform3D(0.848528, 0, 0.848528, 0, 1.2, 0, -0.848528, 0, 0.848528, -14, -0.349, 28.5)
+
+[node name="Willow6" parent="Trees/Willows" unique_id=493221596 instance=ExtResource("n36")]
+transform = Transform3D(-0.610648, 0, 0.727742, 0, 0.95, 0, -0.727742, 0, -0.610648, -5.5, 0.559, -69)
+
+[node name="Trunks" type="Node3D" parent="Trees/Willows" unique_id=1225543018 node_paths=PackedStringArray("trees")]
+script = ExtResource("n30")
+trees = NodePath("..")
+trunk_radius = 0.28
+trunk_height = 2.2
+data = ExtResource("n27")
+
+[node name="Undergrowth" type="Node3D" parent="." unique_id=1729224586]
+
+[node name="Grass" type="Node3D" parent="Undergrowth" unique_id=168844154 node_paths=PackedStringArray("ground", "spots")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -24)
+script = ExtResource("n15")
+trees = Array[PackedScene]([ExtResource("n37")])
+count = 1900
+layout_seed = 21
+size = Vector2(150, 150)
+spacing = 1.1
+ground = NodePath("../../Ground")
+follow_slope = true
+grows_on = Array[Texture2D]([ExtResource("n17")])
+max_slope = 40.0
+patchiness = 0.42
+patch_size = 9.0
+spots = NodePath("../../Spots")
+lane_space = 0.0
+max_scale = 1.35
+tile_size = 36.0
+view_distance = 48.0
+
+[node name="TallGrass" type="Node3D" parent="Undergrowth" unique_id=1652292395 node_paths=PackedStringArray("ground", "spots")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -24)
+script = ExtResource("n15")
+trees = Array[PackedScene]([ExtResource("n38")])
+count = 420
+layout_seed = 22
+size = Vector2(150, 150)
+spacing = 1.1
+ground = NodePath("../../Ground")
+follow_slope = true
+grows_on = Array[Texture2D]([ExtResource("n17")])
+max_slope = 35.0
+patchiness = 0.62
+patch_size = 11.0
+spots = NodePath("../../Spots")
+lane_space = 1.6
+room_behind = 5.0
+min_scale = 0.7
+max_scale = 1.15
+tile_size = 36.0
+view_distance = 55.0
+
+[node name="Bushes" type="Node3D" parent="Undergrowth" unique_id=837093673 node_paths=PackedStringArray("ground", "spots")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -24)
+script = ExtResource("n15")
+trees = Array[PackedScene]([ExtResource("n39"), ExtResource("n40")])
+count = 170
+layout_seed = 23
+size = Vector2(150, 150)
+spacing = 3.0
+ground = NodePath("../../Ground")
+sink = 0.08
+grows_on = Array[Texture2D]([ExtResource("n17")])
+max_slope = 35.0
+patchiness = 0.5
+spots = NodePath("../../Spots")
+lane_space = 2.6
+min_scale = 0.7
+max_scale = 1.35
+tile_size = 48.0
+view_distance = 90.0
+
+[node name="FlowerBushes" type="Node3D" parent="Undergrowth" unique_id=250270472 node_paths=PackedStringArray("ground", "spots")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -24)
+script = ExtResource("n15")
+trees = Array[PackedScene]([ExtResource("n41")])
+count = 45
+layout_seed = 24
+size = Vector2(150, 150)
+spacing = 6.0
+ground = NodePath("../../Ground")
+sink = 0.08
+grows_on = Array[Texture2D]([ExtResource("n17")])
+max_slope = 25.0
+spots = NodePath("../../Spots")
+lane_space = 2.4
+max_scale = 1.25
+tile_size = 48.0
+view_distance = 80.0
+
+[node name="Ferns" type="Node3D" parent="Undergrowth" unique_id=1861150868 node_paths=PackedStringArray("ground", "spots")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -24)
+script = ExtResource("n15")
+trees = Array[PackedScene]([ExtResource("n42"), ExtResource("n43")])
+count = 260
+layout_seed = 25
+size = Vector2(150, 150)
+spacing = 1.4
+ground = NodePath("../../Ground")
+sink = 0.02
+grows_on = Array[Texture2D]([ExtResource("n17")])
+max_slope = 40.0
+patchiness = 0.56
+patch_size = 12.0
+spots = NodePath("../../Spots")
+lane_space = 1.5
+room_behind = 4.0
+min_scale = 0.7
+tile_size = 42.0
+view_distance = 55.0
+
+[node name="GroundLeaves" type="Node3D" parent="Undergrowth" unique_id=303734897 node_paths=PackedStringArray("ground", "spots")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -24)
+script = ExtResource("n15")
+trees = Array[PackedScene]([ExtResource("n44")])
+count = 260
+layout_seed = 26
+size = Vector2(150, 150)
+spacing = 1.2
+ground = NodePath("../../Ground")
+grows_on = Array[Texture2D]([ExtResource("n17")])
+patchiness = 0.56
+patch_size = 8.0
+spots = NodePath("../../Spots")
+lane_space = 0.8
+max_scale = 1.3
+tile_size = 36.0
+view_distance = 40.0
+
+[node name="Daisies" type="Node3D" parent="Undergrowth" unique_id=1458618515 node_paths=PackedStringArray("ground", "spots")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -24)
+script = ExtResource("n15")
+trees = Array[PackedScene]([ExtResource("n45")])
+count = 170
+layout_seed = 27
+size = Vector2(150, 150)
+spacing = 1.1
+ground = NodePath("../../Ground")
+grows_on = Array[Texture2D]([ExtResource("n17")])
+max_slope = 25.0
+patchiness = 0.64
+patch_size = 10.0
+spots = NodePath("../../Spots")
+lane_space = 0.0
+tile_size = 45.0
+view_distance = 42.0
+
+[node name="Bluebells" type="Node3D" parent="Undergrowth" unique_id=1928550209 node_paths=PackedStringArray("ground", "spots")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -24)
+script = ExtResource("n15")
+trees = Array[PackedScene]([ExtResource("n46")])
+count = 170
+layout_seed = 28
+size = Vector2(150, 150)
+spacing = 1.0
+ground = NodePath("../../Ground")
+grows_on = Array[Texture2D]([ExtResource("n17")])
+max_slope = 30.0
+patchiness = 0.66
+patch_size = 9.0
+spots = NodePath("../../Spots")
+lane_space = 0.0
+tile_size = 45.0
+view_distance = 42.0
+
+[node name="Poppies" type="Node3D" parent="Undergrowth" unique_id=30336370 node_paths=PackedStringArray("ground", "spots")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -24)
+script = ExtResource("n15")
+trees = Array[PackedScene]([ExtResource("n47")])
+count = 90
+layout_seed = 29
+size = Vector2(150, 150)
+spacing = 1.2
+ground = NodePath("../../Ground")
+grows_on = Array[Texture2D]([ExtResource("n17")])
+max_slope = 25.0
+patchiness = 0.68
+patch_size = 9.0
+spots = NodePath("../../Spots")
+lane_space = 0.0
+tile_size = 45.0
+view_distance = 42.0
+
+[node name="Mushrooms" type="Node3D" parent="Undergrowth" unique_id=1832850713 node_paths=PackedStringArray("ground", "spots")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -24)
+script = ExtResource("n15")
+trees = Array[PackedScene]([ExtResource("n48")])
+count = 60
+layout_seed = 30
+size = Vector2(150, 150)
+spacing = 4.0
+ground = NodePath("../../Ground")
+grows_on = Array[Texture2D]([ExtResource("n17")])
+max_slope = 25.0
+spots = NodePath("../../Spots")
+lane_space = 0.0
+tile_size = 48.0
+view_distance = 28.0
+
+[node name="Sticks" type="Node3D" parent="Undergrowth" unique_id=1501481656 node_paths=PackedStringArray("ground", "spots")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -24)
+script = ExtResource("n15")
+trees = Array[PackedScene]([ExtResource("n49"), ExtResource("n50")])
+count = 130
+layout_seed = 31
+size = Vector2(150, 150)
+spacing = 3.0
+ground = NodePath("../../Ground")
+follow_slope = true
+grows_on = Array[Texture2D]([ExtResource("n17"), ExtResource("n51")])
+max_slope = 25.0
+spots = NodePath("../../Spots")
+lane_space = 0.0
+tile_size = 48.0
+view_distance = 38.0
+
+[node name="Reeds" type="Node3D" parent="Undergrowth" unique_id=550185476 node_paths=PackedStringArray("ground", "water", "spots")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -24)
+script = ExtResource("n15")
+trees = Array[PackedScene]([ExtResource("n52")])
+count = 130
+layout_seed = 32
+size = Vector2(150, 150)
+spacing = 0.9
+ground = NodePath("../../Ground")
+water = NodePath("../../River")
+min_depth = 0.04
+max_depth = 0.7
+patchiness = 0.46
+patch_size = 9.0
+spots = NodePath("../../Spots")
+lane_space = 2.0
+room_behind = 5.0
+min_scale = 0.7
+max_scale = 1.1
+tile_size = 48.0
+view_distance = 90.0
+
+[connection signal="arrow_landed" from="ArrowSystem" to="HUD/ShotResult" method="show_landing"]
+[connection signal="arrow_landed" from="ArrowSystem" to="HitSound" method="play_hit"]
+[connection signal="arrow_missed" from="ArrowSystem" to="HUD/ShotResult" method="show_miss"]
+[connection signal="arrow_sank" from="ArrowSystem" to="Splash" method="play"]
+[connection signal="view_changed" from="ShotCamera" to="Player" method="set_busy"]
+[connection signal="arrow_landed" from="ReplayCamera" to="HitSound" method="play_hit"]
+[connection signal="arrow_released" from="ReplayCamera" to="Player" method="release_string"]
+[connection signal="playing_changed" from="ReplayCamera" to="Player" method="show_last_draw"]
+[connection signal="playing_changed" from="ReplayCamera" to="HUD/ReplayHint" method="set_visible"]
+[connection signal="arrow_used" from="ShotRound" to="HUD/SafeArea/Quiver" method="take_arrow"]
+[connection signal="began" from="ShotRound" to="HUD/SafeArea/Quiver" method="fill"]
+[connection signal="ended" from="ShotRound" to="HUD/ShotResult" method="hide"]
+[connection signal="ended" from="ShotRound" to="HUD/SafeArea/Quiver" method="put_away"]
+[connection signal="shot_fired" from="Player" to="ArrowSystem" method="fire"]
+[connection signal="scored" from="MainTarget" to="HUD/ShotResult" method="show_score"]
+
+[editable path="Spots/Riverside"]
+[editable path="Spots/WaterfallPool"]
+[editable path="Spots/Bridge"]
+[editable path="Spots/ForestTrail"]
+[editable path="Spots/Lookout"]
+[editable path="Spots/Glade"]
+[editable path="Spots/RiverBend"]

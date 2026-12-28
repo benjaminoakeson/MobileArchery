@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/surfaces/heightfield_surface.gd" id="1_surface"]
+[ext_resource type="Resource" uid="uid://cpb7e3jvnqfbp" path="res://resources/grass_surface.tres" id="2_grass"]
+[ext_resource type="Script" uid="uid://doam2ytdeytj" path="res://scripts/surfaces/surface_body.gd" id="3_body"]
+
+[ext_resource type="Script" path="res://scripts/terrain/heightfield_tiles.gd" id="4_tiles"]
+[ext_resource type="Texture2D" uid="uid://teubfgxoarfg" path="res://textures/rock/RockTexture.png" id="5_rock"]
+[ext_resource type="Texture2D" uid="uid://7s78os46br75" path="res://textures/pebbles/PebblesTexture.png" id="6_pebbles"]
+[ext_resource type="Resource" path="res://resources/rock_surface.tres" id="7_hard"]
+[ext_resource type="Script" uid="uid://btl4l88vhdsqc" path="res://scripts/surfaces/surface_data.gd" id="8_data"]
+
+[node name="Ground" type="MeshInstance3D"]
+
+[node name="Tiles" type="Node3D" parent="." node_paths=PackedStringArray("ground")]
+script = ExtResource("4_tiles")
+ground = NodePath("..")
+
+[node name="Surface" type="Node3D" parent="." node_paths=PackedStringArray("ground")]
+script = ExtResource("1_surface")
+ground = NodePath("..")
+texture_data = Dictionary[Texture2D, ExtResource("8_data")]({
+ExtResource("5_rock"): ExtResource("7_hard"),
+ExtResource("6_pebbles"): ExtResource("7_hard")
+})
+data = ExtResource("2_grass")
+
+[node name="Body" type="StaticBody3D" parent="Surface" node_paths=PackedStringArray("surface")]
+script = ExtResource("3_body")
+surface = NodePath("..")

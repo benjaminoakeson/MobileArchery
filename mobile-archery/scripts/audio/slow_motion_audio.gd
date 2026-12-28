@@ -42,7 +42,7 @@ func _on_replay_playing_changed(is_playing: bool) -> void:
 
 
 func _update_playback() -> void:
-	var rate := clock.speed
+	var rate := clock.get_speed()
 	if replay != null:
 		rate *= replay.get_time_scale()
 	AudioServer.playback_speed_scale = clampf(rate, slowest_playback, 1.0)

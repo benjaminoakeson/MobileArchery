@@ -30,10 +30,17 @@ var enabled: bool = true:
 		if not enabled:
 			cancel()
 
-var _finger: int = NO_FINGER
+var _finger: int = NO_FINGER:
+	set(value):
+		_finger = value
+		set_process_input(is_engaged())
 var _anchor: Vector2
 var _strength: float = 0.0
 var _curve: float = 0.0
+
+
+func _ready() -> void:
+	set_process_input(false)
 
 
 func _notification(what: int) -> void:
@@ -42,11 +49,21 @@ func _notification(what: int) -> void:
 		cancel()
 
 
-func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventScreenTouch:
-		_handle_touch(event)
-	elif event is InputEventScreenDrag and event.index == _finger:
+## Only while drawing: follows the finger before anything on the screen gets to see it. Otherwise buttons
+## that it moves over, such as the quiver, would hold it back and the draw would stick.
+func _input(event: InputEvent) -> void:
+	if event is InputEventScreenDrag and event.index == _finger:
+		get_viewport().set_input_as_handled()
 		_update_draw(event.position)
+	elif event is InputEventScreenTouch and event.index == _finger and not event.pressed:
+		get_viewport().set_input_as_handled()
+		_let_go(event)
+
+
+## A new touch is for buttons first.
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventScreenTouch and event.pressed and enabled and not is_engaged():
+		_engage(event)
 
 
 func is_engaged() -> bool:
@@ -67,24 +84,24 @@ func get_deadzone_pixels() -> float:
 	return get_full_draw_pixels() * minimum_strength
 
 
-func _handle_touch(event: InputEventScreenTouch) -> void:
-	if event.pressed:
-		if enabled and not is_engaged():
-			_finger = event.index
-			_anchor = event.position
-			_strength = 0.0
-			_curve = 0.0
-			engaged.emit(_anchor)
-	elif event.index == _finger:
-		if event.canceled:
-			cancel()
-			return
-		_update_draw(event.position)
-		if _strength < minimum_strength:
-			cancel()
-			return
-		_finger = NO_FINGER
-		released.emit(_strength, _curve)
+func _engage(event: InputEventScreenTouch) -> void:
+	_finger = event.index
+	_anchor = event.position
+	_strength = 0.0
+	_curve = 0.0
+	engaged.emit(_anchor)
+
+
+func _let_go(event: InputEventScreenTouch) -> void:
+	if event.canceled:
+		cancel()
+		return
+	_update_draw(event.position)
+	if _strength < minimum_strength:
+		cancel()
+		return
+	_finger = NO_FINGER
+	released.emit(_strength, _curve)
 
 
 func _update_draw(finger: Vector2) -> void:

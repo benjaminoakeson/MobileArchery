@@ -1,0 +1,54 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/menu/equipment_page.gd" id="1_page"]
+[ext_resource type="Script" path="res://scripts/menu/safe_area.gd" id="2_safe"]
+[ext_resource type="PackedScene" path="res://scenes/ui/equipment_section.tscn" id="3_section"]
+
+[node name="EquipmentPage" type="Control" node_paths=PackedStringArray("sections")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_page")
+sections = [NodePath("Scroll/SafeArea/Sections/Bows"), NodePath("Scroll/SafeArea/Sections/Arrows"), NodePath("Scroll/SafeArea/Sections/Quivers")]
+
+[node name="Scroll" type="ScrollContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 3
+
+[node name="SafeArea" type="MarginContainer" parent="Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+script = ExtResource("2_safe")
+padding = 36
+edges = 5
+
+[node name="Sections" type="VBoxContainer" parent="Scroll/SafeArea"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 24
+
+[node name="Bows" parent="Scroll/SafeArea/Sections" instance=ExtResource("3_section")]
+layout_mode = 2
+slot = 0
+title = "Bows"
+
+[node name="Arrows" parent="Scroll/SafeArea/Sections" instance=ExtResource("3_section")]
+layout_mode = 2
+slot = 1
+title = "Arrows"
+
+[node name="Quivers" parent="Scroll/SafeArea/Sections" instance=ExtResource("3_section")]
+layout_mode = 2
+slot = 2
+title = "Quivers"

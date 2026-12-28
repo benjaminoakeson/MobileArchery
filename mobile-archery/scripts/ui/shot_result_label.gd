@@ -16,6 +16,14 @@ func show_score(points: int, _ring: int) -> void:
 	_show_text("+%d" % points)
 
 
+## The points with all tricks counted, and the tricks below that.
+func show_shot(score: ShotScore) -> void:
+	var lines: PackedStringArray = ["+%d" % score.get_total()]
+	for i in score.tricks.size():
+		lines.append(score.get_trick_text(i))
+	_show_text("\n".join(lines))
+
+
 func show_miss(_arrow: Arrow) -> void:
 	_show_text(miss_text)
 

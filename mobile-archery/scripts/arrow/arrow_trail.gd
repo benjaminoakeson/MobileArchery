@@ -1,16 +1,32 @@
 class_name ArrowTrail
-extends MeshInstance3D
+extends Node3D
 ## The air an arrow leaves behind: a clean streak on a straight shot, wisps that wind up and
 ## drift apart when the arrow spins. When a hit stops the arrow, the air keeps going and rolls along
 ## the shaft to the surface. Visual only.
 ## Everything is worked out from the arrow's ShotRecording and a moment in its flight, so the trail
 ## slows down and pauses with the game and looks the same again in a replay.
+## The shader draws smooth paths only, so every glance starts a new leg with a mesh of its own.
 
 ## Points of the path sent to the shader. Must match PATH_POINTS there.
 const PATH_POINTS := 32
 ## The shader moves the vertices, so the mesh's own bounds mean nothing.
 const BOUNDS := AABB(Vector3.ONE * -500.0, Vector3.ONE * 1000.0)
 
+
+## The trail from one glance to the next.
+class Leg:
+	var view: MeshInstance3D
+	var material: ShaderMaterial
+	## Flight time at both ends. The last leg goes on for as long as the arrow flies.
+	var from_time: float = 0.0
+	var to_time: float = INF
+
+
+## Drawn once for every leg.
+@export var mesh: Mesh
+@export var material: ShaderMaterial
+## After more glances than this makes room for, the trail cuts corners.
+@export_range(1, 32) var max_legs: int = 8
 ## How long the air keeps moving after the arrow has passed.
 @export_range(0.05, 3.0, 0.05, "suffix:s") var lifetime: float = 1.1
 ## Distance from the arrow's tip to where the trail starts.
@@ -30,7 +46,9 @@ const BOUNDS := AABB(Vector3.ONE * -500.0, Vector3.ONE * 1000.0)
 ## Game time for the fade after the flight. Real time is used without it.
 var clock: SimulationClock
 
-var _material: ShaderMaterial
+## Made when they are first needed, then reused. Only the first _leg_count are part of this trail.
+var _legs: Array[Leg] = []
+var _leg_count: int = 0
 var _recording: ShotRecording
 var _step_delta: float = 1.0 / 120.0
 ## Flight time at the front of the trail, and flight time now. They part once the arrow has stopped.
@@ -45,16 +63,11 @@ func _ready() -> void:
 	hide()
 	# The shader works in world space, and the arrow gets reparented when it lodges.
 	top_level = true
-	custom_aabb = BOUNDS
-	cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_path.resize(PATH_POINTS)
-	var shared := material_override as ShaderMaterial
-	if shared == null:
-		push_error("%s needs a ShaderMaterial as its material override." % get_path())
+	if mesh == null or material == null:
+		push_error("%s needs a mesh and a material." % get_path())
 		return
-	# Every trail has its own path, so it can't share its material.
-	_material = shared.duplicate()
-	material_override = _material
+	_legs.append(_create_leg())
 
 
 func _process(delta: float) -> void:
@@ -65,37 +78,39 @@ func _process(delta: float) -> void:
 ## Starts a new trail for a shot. The recording may still be growing.
 func begin(recording: ShotRecording, spin: float, speed: float) -> void:
 	clear()
-	if _material == null:
+	_leg_count = 0
+	if _legs.is_empty():
 		return
 	_recording = recording
 	if clock != null:
 		_step_delta = clock.get_step_delta()
-	var swirl := clampf(absf(spin) / (full_swirl_spin * TAU), 0.0, 1.0)
-	# From the shot itself, so every shot looks different but its replay looks the same.
-	var shot_hash := hash(recording.get_point(0.0) + recording.get_direction(0.0) * speed)
-	_material.set_shader_parameter(&"seed", (shot_hash % 1000) / 1000.0)
-	# A straight shot has no direction to follow, so either way will do.
-	var direction := signf(spin) if not is_zero_approx(spin) else (1.0 if shot_hash % 2 == 0 else -1.0)
-	_material.set_shader_parameter(&"spin_direction", direction)
-	_material.set_shader_parameter(&"swirl", swirl)
-	_material.set_shader_parameter(&"air_spin", -spin * air_spin)
-	_material.set_shader_parameter(&"arrow_speed", speed)
-	_material.set_shader_parameter(&"lifetime", lifetime)
-	_material.set_shader_parameter(&"woosh", 0.0)
+	_add_leg(0.0, spin, speed)
+
+
+## Tells the trail that the arrow glanced off something at a step, and how it flies on: at this speed,
+## without spin.
+func add_corner(step: int, speed: float) -> void:
+	if _leg_count == 0 or _leg_count >= max_legs or speed <= 0.0:
+		return
+	# The trail starts at the tail, which gets to the corner a little later than the tip.
+	var corner_time := step * _step_delta + tail_offset / speed
+	_legs[_leg_count - 1].to_time = corner_time
+	_add_leg(corner_time, 0.0, speed)
 
 
 ## Tells the trail what stopped the arrow: the hit point, and the way the surface faces there.
 func set_impact(point: Vector3, normal: Vector3, velocity: Vector3) -> void:
-	if _material == null or _recording == null:
+	if _leg_count == 0:
 		return
+	var leg_material := _legs[_leg_count - 1].material
 	var last := _recording.get_last_step()
 	var direction := _recording.get_direction(last)
 	var front := _recording.get_point(last) - direction * tail_offset
 	# The root keeps the woosh of slow hits visible.
 	var woosh := sqrt(clampf(velocity.length() / full_woosh_speed, 0.0, 1.0))
-	_material.set_shader_parameter(&"woosh", woosh)
-	_material.set_shader_parameter(&"impact_distance", maxf((point - front).dot(direction), 0.0))
-	_material.set_shader_parameter(&"impact_normal", normal if normal.dot(direction) < 0.0 else -normal)
+	leg_material.set_shader_parameter(&"woosh", woosh)
+	leg_material.set_shader_parameter(&"impact_distance", maxf((point - front).dot(direction), 0.0))
+	leg_material.set_shader_parameter(&"impact_normal", normal if normal.dot(direction) < 0.0 else -normal)
 
 
 ## Shows the trail as it was at a moment in the flight, counted in simulation steps.
@@ -117,20 +132,66 @@ func clear() -> void:
 	hide()
 
 
+func _create_leg() -> Leg:
+	var leg := Leg.new()
+	# Every leg has its own path, so it can't share its material.
+	leg.material = material.duplicate()
+	leg.view = MeshInstance3D.new()
+	leg.view.mesh = mesh
+	leg.view.material_override = leg.material
+	leg.view.custom_aabb = BOUNDS
+	leg.view.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(leg.view)
+	return leg
+
+
+func _add_leg(from_time: float, spin: float, speed: float) -> void:
+	if _leg_count == _legs.size():
+		_legs.append(_create_leg())
+	var leg := _legs[_leg_count]
+	_leg_count += 1
+	leg.from_time = from_time
+	leg.to_time = INF
+	leg.view.hide()
+	var swirl := clampf(absf(spin) / (full_swirl_spin * TAU), 0.0, 1.0)
+	# From the shot itself, so every shot looks different but its replay looks the same.
+	var shot_hash := hash(_recording.get_point(0.0) + _recording.get_direction(0.0) * speed)
+	leg.material.set_shader_parameter(&"seed", (shot_hash % 1000) / 1000.0)
+	# A straight shot has no direction to follow, so either way will do.
+	var direction := signf(spin) if not is_zero_approx(spin) else (1.0 if shot_hash % 2 == 0 else -1.0)
+	leg.material.set_shader_parameter(&"spin_direction", direction)
+	leg.material.set_shader_parameter(&"swirl", swirl)
+	leg.material.set_shader_parameter(&"air_spin", -spin * air_spin)
+	leg.material.set_shader_parameter(&"arrow_speed", speed)
+	leg.material.set_shader_parameter(&"lifetime", lifetime)
+	leg.material.set_shader_parameter(&"woosh", 0.0)
+
+
 func _update_shape() -> void:
-	if _recording == null:
-		return
-	var tail_time := maxf(_time - lifetime, 0.0)
-	var span := _head_time - tail_time
-	if span <= 0.0:
+	var is_seen := false
+	for i in _leg_count:
+		if _update_leg(_legs[i]):
+			is_seen = true
+	if is_seen:
+		show()
+	else:
 		clear()
-		return
+
+
+## Returns whether any of the leg can be seen right now.
+func _update_leg(leg: Leg) -> bool:
+	var head_time := minf(_head_time, leg.to_time)
+	var tail_time := maxf(_time - lifetime, leg.from_time)
+	var span := head_time - tail_time
+	leg.view.visible = span > 0.0
+	if span <= 0.0:
+		return false
 	for i in PATH_POINTS:
-		var step := (_head_time - span * i / (PATH_POINTS - 1)) / _step_delta
+		var step := (head_time - span * i / (PATH_POINTS - 1)) / _step_delta
 		var point := _recording.get_point(step) - _recording.get_direction(step) * tail_offset
 		_path[i] = Vector4(point.x, point.y, point.z, _recording.get_roll(step))
-	_material.set_shader_parameter(&"path", _path)
-	_material.set_shader_parameter(&"head_time", _head_time)
-	_material.set_shader_parameter(&"span", span)
-	_material.set_shader_parameter(&"now", _time)
-	show()
+	leg.material.set_shader_parameter(&"path", _path)
+	leg.material.set_shader_parameter(&"head_time", head_time)
+	leg.material.set_shader_parameter(&"span", span)
+	leg.material.set_shader_parameter(&"now", _time)
+	return true

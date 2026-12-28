@@ -18,6 +18,7 @@ collision_mask = 3
 physics_material_override = SubResource("Physics")
 mass = 0.2
 angular_damp = 0.8
+continuous_cd = true
 script = ExtResource("1_item")
 model = NodePath("Model")
 mesh = NodePath("Model/GoldCoin")

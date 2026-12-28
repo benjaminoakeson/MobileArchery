@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" uid="uid://fr50sdd8rjbe" path="res://textures/prototype/prototype_512x512_white.png" id="1_albedo"]
+
+[resource]
+albedo_texture = ExtResource("1_albedo")
+roughness = 0.9
+uv1_scale = Vector3(2, 1, 1)

@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/level/shooting_spot.gd" id="1_spot"]
+
+[node name="ShootingSpot" type="Marker3D" node_paths=PackedStringArray("target_point")]
+script = ExtResource("1_spot")
+target_point = NodePath("Target")
+
+[node name="Target" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -12)

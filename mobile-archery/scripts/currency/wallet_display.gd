@@ -6,9 +6,16 @@ extends Control
 ## Where pieces drop in.
 @export var opening: Control
 
+@export_group("Sounds")
+@export var coin_sounds: RisingSoundPlayer
+@export var gem_sound: AudioStreamPlayer
+## A piece worth at least this much counts as a gem.
+@export_range(1, 1000, 1, "or_greater") var gem_value: int = 10
+
 @export_group("Look")
 ## How big the bag gets for a moment when something drops in.
 @export_range(1.0, 2.0, 0.01) var punch_scale: float = 1.12
+@export_range(1.0, 2.0, 0.01) var gem_punch_scale: float = 1.3
 @export_range(0.05, 2.0, 0.05, "suffix:s") var punch_time: float = 0.3
 
 var _shown: int = 0
@@ -20,8 +27,8 @@ var _tween: Tween
 
 
 func _ready() -> void:
-	if count_label == null or opening == null:
-		push_error("%s needs a count label and an opening." % get_path())
+	if count_label == null or opening == null or coin_sounds == null or gem_sound == null:
+		push_error("%s is missing parts." % get_path())
 		return
 	offset_transform_enabled = true
 	# Swells up from the ground it stands on.
@@ -41,9 +48,14 @@ func add(value: int) -> void:
 	if _shown >= _final:
 		return
 	_set_shown(mini(_shown + value, _final))
+	var is_gem := value >= gem_value
+	if is_gem:
+		gem_sound.play()
+	else:
+		coin_sounds.play_next()
 	if _tween != null:
 		_tween.kill()
-	offset_transform_scale = Vector2.ONE * punch_scale
+	offset_transform_scale = Vector2.ONE * (gem_punch_scale if is_gem else punch_scale)
 	_tween = create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	_tween.tween_property(self, ^"offset_transform_scale", Vector2.ONE, punch_time)
 

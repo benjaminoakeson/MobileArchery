@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/menu/equipment_section.gd" id="1_section"]
+[ext_resource type="PackedScene" path="res://scenes/ui/equipment_card.tscn" id="2_card"]
+[ext_resource type="PackedScene" path="res://scenes/ui/empty_card.tscn" id="3_empty"]
+
+[node name="EquipmentSection" type="VBoxContainer" node_paths=PackedStringArray("title_label", "grid")]
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 8
+script = ExtResource("1_section")
+title_label = NodePath("Title")
+grid = NodePath("Grid")
+card_scene = ExtResource("2_card")
+empty_scene = ExtResource("3_empty")
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "Slot"
+
+[node name="Grid" type="GridContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/h_separation = 24
+theme_override_constants/v_separation = 24
+columns = 3

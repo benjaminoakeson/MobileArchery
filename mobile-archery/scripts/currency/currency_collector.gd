@@ -1,7 +1,7 @@
 class_name CurrencyCollector
 extends Node
-## Flies currency from where it landed into a place on the screen, such as a bag.
-## Visual only, and slows and pauses with the game. Without it, currency stays on the ground.
+## Catches currency in the air and flies it into a place on the screen, such as a bag.
+## Visual only, and slows and pauses with the game. Without it, currency falls to the ground.
 
 ## A piece worth this much has arrived.
 signal collected(value: int)
@@ -11,27 +11,27 @@ signal collected(value: int)
 
 @export_group("Flight")
 @export_range(0.05, 3.0, 0.05, "suffix:s") var fly_time: float = 0.6
-## Shortest time between one piece leaving the ground and the next.
+## Shortest time between one piece being caught and the next.
 @export_range(0.0, 0.5, 0.01, "suffix:s") var stagger_time: float = 0.07
 ## How far above the goal the path aims before dropping in, as a fraction of the screen's height.
 @export_range(0.0, 1.0, 0.01) var arc_height: float = 0.22
 ## Distance to the camera on arrival. Closer looks bigger.
 @export_range(0.1, 10.0, 0.05, "suffix:m") var arrive_distance: float = 1.5
-## Size on arrival, compared to the size on the ground.
+## Size on arrival, compared to the size before.
 @export_range(0.05, 2.0, 0.05) var arrive_size: float = 0.6
 @export_range(0.0, 5.0, 0.05, "suffix:turns/s") var turn_speed: float = 1.0
 
-## Where the pieces fly to. They stay on the ground while this is empty.
+## Where the pieces fly to. They aren't caught while this is empty.
 var goal: Control
 
 var _flights: Array[Flight] = []
-## Time until another piece may leave the ground.
+## Time until another piece may set off.
 var _next_start: float = 0.0
 
 
 class Flight:
 	var item: CurrencyItem
-	## Where it lay.
+	## Where it was caught.
 	var start: Transform3D
 	## Counts up from below 0 while it waits for its turn.
 	var time: float
@@ -42,7 +42,7 @@ func _ready() -> void:
 	if clock == null or spray == null:
 		push_error("%s needs a clock and a currency spray." % get_path())
 		return
-	spray.landed.connect(_on_landed)
+	spray.collectable.connect(_on_collectable)
 
 
 func _process(delta: float) -> void:
@@ -72,25 +72,25 @@ func _move(flight: Flight, camera: Camera3D) -> bool:
 	var to := goal.get_global_transform_with_canvas() * (goal.size * 0.5)
 	var above := Vector2(to.x, minf(from.y, to.y) - arc_height * get_viewport().get_visible_rect().size.y)
 	var progress := flight.time / fly_time
-	# Leaves the ground slowly.
+	# Slow at first, as if it hangs in the air.
 	var weight := progress * progress * (2.0 - progress)
 	var point := from.lerp(above, weight).lerp(above.lerp(to, weight), weight)
 	var start_distance := -(camera.global_transform.affine_inverse() * flight.start.origin).z
 	var distance := lerpf(start_distance, arrive_distance, weight)
 	var turned := flight.start.basis.rotated(Vector3.UP, flight.time * turn_speed * TAU)
 	flight.item.global_transform = Transform3D(turned, camera.project_position(point, distance))
-	flight.item.set_model_size(spray.item_size * lerpf(1.0, arrive_size, weight))
+	flight.item.set_model_size(spray.get_item_size(flight.item) * lerpf(1.0, arrive_size, weight))
 	return true
 
 
-func _on_landed(item: CurrencyItem) -> void:
+func _on_collectable(item: CurrencyItem) -> void:
 	if not is_instance_valid(goal):
 		return
 	spray.take_out(item)
-	item.pick_up()
 	var flight := Flight.new()
 	flight.item = item
-	flight.start = item.global_transform
+	flight.start = item.get_global_transform_interpolated()
+	item.pick_up()
 	flight.time = -_next_start
 	_flights.append(flight)
 	_next_start += stagger_time

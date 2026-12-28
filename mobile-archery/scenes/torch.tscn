@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://models/plants/torch.glb" id="1_model"]
+[ext_resource type="Shader" path="res://shaders/flame.gdshader" id="2_flame"]
+
+[sub_resource type="ShaderMaterial" id="FlameMaterial"]
+shader = ExtResource("2_flame")
+
+[sub_resource type="QuadMesh" id="FlameMesh"]
+material = SubResource("FlameMaterial")
+size = Vector2(0.42, 0.72)
+center_offset = Vector3(0, 0.36, 0)
+
+[node name="Torch" type="Node3D"]
+
+[node name="Stand" parent="." instance=ExtResource("1_model")]
+
+[node name="Flame" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, 0)
+cast_shadow = 0
+mesh = SubResource("FlameMesh")

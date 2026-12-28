@@ -1,0 +1,73 @@
+[gd_scene format=3]
+
+[ext_resource type="Terrain3DAssets" path="res://terrain/textures.tres" id="1_hqlg2"]
+[ext_resource type="Script" path="res://terrain/terrain_baker.gd" id="2_1h6u4"]
+[ext_resource type="PackedScene" path="res://scenes/levels/world_1/level_1.tscn" id="3_l4n7j"]
+
+[ext_resource type="Script" path="res://terrain/water_baker.gd" id="4_water"]
+[ext_resource type="ArrayMesh" path="res://models/terrain/level_1.res" id="5_ground"]
+[ext_resource type="Material" path="res://materials/water/river.tres" id="6_river"]
+
+[sub_resource type="Curve3D" id="Curve3D_river"]
+_data = {
+"points": PackedVector3Array(0, 0, -0, -3.37, -0.01362, 8.167, 5.5, 0, -109, -3.669, -0.005835, -3.026, 2.751, 0.004375, 2.269, 8, 0, -94, -2.673, 0.007655, -2.901, 2.525, -0.007231, 2.74, 17, 0, -87, 0.2424, 0.02578, -3.565, -0.2625, -0.02792, 3.86, 21, -0.05, -77, 3.177, 0.03386, -2.432, -3.491, -0.03721, 2.672, 15, -0.15, -67, 4.274, 0.03086, -0.6968, -4.415, -0.03188, 0.7198, 3, -0.25, -62.5, 4.128, 0.03739, -1.524, -4.871, -0.04412, 1.798, -10, -0.35, -60, 2.715, 0.05249, -4.641, -2.644, -0.0511, 4.518, -22, -0.5, -50, -1.178, 0.04865, -4.942, 1.355, -0.05599, 5.687, -24.5, -0.65, -35, -4.86, 0.04014, -3.419, 4.968, -0.04103, 3.495, -14, -0.8, -21, -5.463, 0.0323, -2.551, 5.254, -0.03106, 2.453, 2, -0.9, -13, -3.591, 0.03268, -4.541, 3.3, -0.03003, 4.173, 16, -1, -3, 0.278, 0.04296, -5.357, -0.291, -0.04498, 5.608, 21, -1.1, 12, 3.945, 0.04256, -3.909, -4.585, -0.04946, 4.542, 14, -1.25, 27, 6.236, 0.02795, -2.041, -6.93, -0.03107, 2.269, -3, -1.35, 36, 7.071, 0.03124, 0.0743, -7.307, -0.03228, -0.07678, -24, -1.45, 40, 7.309, 0.04233, -0.161, -7.545, -0.0437, 0.1662, -46, -1.55, 38, 6.991, 0.04454, -3.275, -7.683, -0.04895, 3.599, -68, -1.7, 44, 7.206, 0.02289, -3.936, -14.48, -0.04599, 7.909, -90, -1.8, 56, 20.66, 0.1293, 7.682, -0, -0, -0, -140, -2, 62),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 20
+
+[sub_resource type="Curve3D" id="Curve3D_upper"]
+_data = {
+"points": PackedVector3Array(0, 0, -0, -14.79, -0.02044, 12.05, 14, 17.7, -200, -0.6898, 0.04365, -14.21, 0.4811, -0.03044, 9.91, -4, 17.6, -160, -2.806, 0.03535, -9.952, 1.691, -0.0213, 5.998, 2, 17.5, -130, -0.5844, 0.05698, -6.071, 0.2599, -0.02534, 2.7, 6, 17.4, -112, 0.2943, 0.04235, -2.773, -0, -0, 0, 6, 17.3, -103.8),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0)
+}
+point_count = 5
+
+[sub_resource type="Terrain3DMaterial" id="Terrain3DMaterial_e112r"]
+world_background = 0
+
+[node name="Level1Sculpt" type="Node3D" unique_id=953468645]
+
+[node name="Terrain3D" type="Terrain3D" parent="." unique_id=2090865282]
+data_directory = "res://terrain/level_1"
+material = SubResource("Terrain3DMaterial_e112r")
+assets = ExtResource("1_hqlg2")
+collision_mode = 0
+displacement_sharpness = 0.5
+top_level = true
+metadata/_edit_lock_ = true
+
+[node name="TerrainBaker" type="Node" parent="." unique_id=1929488238 node_paths=PackedStringArray("terrain")]
+script = ExtResource("2_1h6u4")
+terrain = NodePath("../Terrain3D")
+output_path = "res://models/terrain/level_1.res"
+area = Rect2(-128, -176, 256, 256)
+spacing = 1.5
+
+[node name="RiverBaker" type="Node" parent="." node_paths=PackedStringArray("course", "churn")]
+script = ExtResource("4_water")
+course = NodePath("Course")
+ground = ExtResource("5_ground")
+output_path = "res://models/terrain/level_1_river.res"
+material = ExtResource("6_river")
+max_reach = 20.0
+churn = NodePath("Churn")
+churn_radius = 8.0
+
+[node name="Course" type="Path3D" parent="RiverBaker"]
+curve = SubResource("Curve3D_river")
+
+[node name="Churn" type="Marker3D" parent="RiverBaker"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -101)
+
+[node name="UpperRiverBaker" type="Node" parent="." node_paths=PackedStringArray("course")]
+script = ExtResource("4_water")
+course = NodePath("Course")
+ground = ExtResource("5_ground")
+output_path = "res://models/terrain/level_1_upper_river.res"
+material = ExtResource("6_river")
+max_reach = 8.0
+
+[node name="Course" type="Path3D" parent="UpperRiverBaker"]
+curve = SubResource("Curve3D_upper")
+
+[node name="Level1" parent="." unique_id=1165374548 instance=ExtResource("3_l4n7j")]

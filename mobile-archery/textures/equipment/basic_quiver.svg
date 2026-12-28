@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="480" height="480" viewBox="0 0 160 160">
+  <defs>
+    <g id="arrow" stroke="#1a1a1f" stroke-width="4.500" stroke-linejoin="round">
+      <rect x="-3.500" y="-62" width="7" height="80" fill="#4a4d55" stroke-width="4"/>
+      <path d="M-2.500 -28 V-56 Q-13 -55 -14 -46 Q-13 -36 -2.500 -28Z" fill="#eef0f2"/>
+      <path d="M2.500 -28 V-56 Q13 -55 14 -46 Q13 -36 2.500 -28Z" fill="#3b66cf"/>
+      <path d="M-4.500 -56 V-68 L0 -65 L4.500 -68 V-56Z" fill="#3b66cf" stroke-width="4"/>
+    </g>
+  </defs>
+  <g transform="translate(77 86) rotate(16)" stroke="#1a1a1f" stroke-linejoin="round">
+    <ellipse cx="0" cy="-14" rx="31" ry="8" fill="#2b1a10" stroke-width="5"/>
+    <use xlink:href="#arrow" transform="translate(-13 2) rotate(-17)"/>
+    <use xlink:href="#arrow" transform="translate(13 2) rotate(17)"/>
+    <use xlink:href="#arrow" transform="translate(0 -3)"/>
+    <path d="M-31 -14 Q0 2 31 -14 L25 55 Q24 65 0 66 Q-24 65 -25 55Z" fill="#96592c" stroke-width="5"/>
+    <path d="M16 -5 L28 -9 L22.500 54 Q21 60 10 62Z" fill="#7a4420" stroke="none"/>
+    <path d="M-31 -14 Q0 2 31 -14 L29.500 -1 Q0 15 -29.500 -1Z" fill="#ffcc38" stroke-width="4.500"/>
+    <path d="M-26 44 Q0 54 26 44 L25 54 Q0 65 -25 54Z" fill="#ffcc38" stroke-width="4.500"/>
+  </g>
+</svg>

@@ -27,6 +27,10 @@ func get_front() -> Vector3:
 	return surface.get_front() if surface != null else global_basis.z.normalized()
 
 
+func get_width() -> float:
+	return surface.get_width() if surface != null else 0.0
+
+
 ## The ring at a point in the surface's local space, or NO_RING behind the front face.
 func get_ring(local_point: Vector3) -> int:
 	# Only the front face scores.

@@ -8,6 +8,9 @@ const NO_HIT := INF
 ## Emitted when an arrow has landed, with the hit point in this surface's local space.
 @warning_ignore("unused_signal")
 signal struck(local_point: Vector3)
+## The physics shapes have to be added again, such as after something was planted.
+@warning_ignore("unused_signal")
+signal physics_shapes_changed
 
 ## Every surface currently in the tree, in the order they entered it.
 static var active: Array[ArrowSurface] = []
@@ -64,9 +67,29 @@ func get_normal(_local_point: Vector3) -> Vector3:
 	return get_front()
 
 
-## A physics shape that matches this surface, for SurfaceBody. Arrows never use it.
+## What the surface is made of at a local point.
+func get_data(_local_point: Vector3) -> SurfaceData:
+	return data
+
+
+## Gives a body physics shapes that match this surface. A surface made of more than one shape overrides
+## this. Arrows never use them.
+func add_physics_shapes(body: SurfaceBody) -> void:
+	var shape := create_physics_shape()
+	if shape == null:
+		push_error("%s has no physics shape for its body." % get_path())
+		return
+	body.add_shape(shape, get_physics_transform())
+
+
+## A physics shape that matches this surface, or null if it isn't a single one.
 func create_physics_shape() -> Shape3D:
 	return null
+
+
+## Where the shape from create_physics_shape() belongs, in this surface's local space.
+func get_physics_transform() -> Transform3D:
+	return Transform3D.IDENTITY
 
 
 func _cast_local(_from: Vector3, _to: Vector3) -> float:

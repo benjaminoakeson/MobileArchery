@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://shaders/cloud_cover.gdshader" id="1_shader"]
+[ext_resource type="Script" path="res://scripts/ui/cloud_cover.gd" id="2_cover"]
+
+[sub_resource type="ShaderMaterial" id="Material_clouds"]
+shader = ExtResource("1_shader")
+shader_parameter/amount = 0.0
+shader_parameter/size = Vector2(1080, 1920)
+shader_parameter/cloud_size = 300.0
+shader_parameter/light = Color(1, 0.99, 0.96, 1)
+shader_parameter/shade = Color(0.6, 0.72, 0.9, 1)
+shader_parameter/ragged = 1.0
+shader_parameter/detail = 0.6
+shader_parameter/crispness = 7.0
+
+[node name="CloudCover" type="ColorRect"]
+visible = false
+material = SubResource("Material_clouds")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_cover")

@@ -1,10 +1,9 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://bforestsky001"]
 
 [ext_resource type="Shader" uid="uid://dxcjopl8h830m" path="res://shaders/forest_sky/forest_sky.gdshader" id="1_sky"]
-[ext_resource type="Texture3D" uid="uid://bcloudnoise01" path="res://shaders/forest_sky/cloud_noise.tres" id="2_cloud"]
+[ext_resource type="NoiseTexture3D" uid="uid://bcloudnoise01" path="res://shaders/forest_sky/cloud_noise.tres" id="2_cloud"]
 
 [resource]
-render_priority = 0
 shader = ExtResource("1_sky")
 shader_parameter/zenith = Color(0.3, 0.56, 0.92, 1)
 shader_parameter/horizon = Color(0.8, 0.9, 0.98, 1)

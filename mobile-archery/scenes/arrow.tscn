@@ -16,7 +16,7 @@ trail = NodePath("Trail")
 
 [node name="Model" parent="." instance=ExtResource("5_model")]
 
-[node name="Trail" type="MeshInstance3D" parent="."]
-material_override = ExtResource("4_air")
-mesh = SubResource("TrailMesh_air")
+[node name="Trail" type="Node3D" parent="."]
 script = ExtResource("2_trail")
+mesh = SubResource("TrailMesh_air")
+material = ExtResource("4_air")

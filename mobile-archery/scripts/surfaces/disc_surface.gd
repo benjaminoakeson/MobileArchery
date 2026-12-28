@@ -15,6 +15,10 @@ func _ready() -> void:
 		push_error("%s has no shape, arrows will pass through it." % get_path())
 
 
+func get_width() -> float:
+	return shape.radius * 2.0 if shape != null else 0.0
+
+
 ## Without the rounded rim, which makes no visible difference to things bumping into it.
 func create_physics_shape() -> Shape3D:
 	if shape == null:

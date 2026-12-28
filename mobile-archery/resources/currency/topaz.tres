@@ -9,3 +9,5 @@ script = ExtResource("1_data")
 value = 100
 scene = ExtResource("2_scene")
 material = ExtResource("3_material")
+size = 2.5
+free_time = 0.5

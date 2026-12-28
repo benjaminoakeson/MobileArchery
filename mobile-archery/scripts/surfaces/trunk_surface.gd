@@ -50,6 +50,7 @@ func rebuild() -> void:
 			continue
 		for i in group.multimesh.instance_count:
 			_add_trunk(to_surface * group.global_transform * group.multimesh.get_instance_transform(i))
+	physics_shapes_changed.emit()
 
 
 func get_trunk_count() -> int:
@@ -59,6 +60,16 @@ func get_trunk_count() -> int:
 ## The way the trunk faces at the last hit, in world space.
 func get_normal(_local_point: Vector3) -> Vector3:
 	return (global_basis * _hit_normal).normalized()
+
+
+## The trunks all share one shape, scaled with each tree.
+func add_physics_shapes(body: SurfaceBody) -> void:
+	var shape := CylinderShape3D.new()
+	shape.radius = trunk_radius
+	shape.height = trunk_height
+	for i in _feet.size():
+		var place := Basis.from_scale(Vector3.ONE * _scales[i])
+		body.add_shape(shape, Transform3D(place, _feet[i] + Vector3.UP * trunk_height * _scales[i] * 0.5))
 
 
 func _add_trunk(tree: Transform3D) -> void:
