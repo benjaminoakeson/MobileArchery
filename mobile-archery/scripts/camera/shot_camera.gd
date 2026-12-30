@@ -1,9 +1,10 @@
 class_name ShotCamera
 extends Camera3D
 ## Takes over the view when an arrow is fired: chases it for as long as it flies, zooms in where it ends,
-## shows the replay if there is one, then glides back to the camera that was active before. Every tap hurries
-## one part along: the flight, the view of where it ended, or the replay. Nothing is cut out, the game only
-## runs faster until that part is over. Runs on game time, so it slows and pauses with it.
+## shows the replay if there is one, then glides back to the camera that was active before. A tap hurries the
+## flight or the view of where it ended along: the game only runs faster until that part is over. A tap during
+## the replay leaves out the rest of it and cuts straight to what comes next.
+## Runs on game time, so it slows and pauses with it.
 
 signal view_changed(is_active: bool)
 ## A flight is taking long enough to tell the player that a tap hurries it along.
@@ -23,7 +24,7 @@ enum Phase { IDLE, CHASE, CLOSE_UP, LINGER, REPLAY, RETURN }
 @export_range(10.0, 120.0, 0.5, "suffix:°") var chase_fov: float = 65.0
 
 @export_group("Skipping")
-## How many times faster a part runs after a tap.
+## How many times faster the flight or the view of where it ended runs after a tap.
 @export_range(1.0, 20.0, 0.5, "suffix:x") var skip_speed: float = 6.0
 ## Time to speed up after a tap, and to slow down again once the part is over. In real time.
 @export_range(0.0, 1.0, 0.01, "suffix:s") var skip_ease_time: float = 0.15
@@ -115,11 +116,15 @@ func _process(delta: float) -> void:
 			_glide_back()
 
 
-## Only listens while there is something to hurry along.
+## Only listens while there is something to skip.
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventScreenTouch and event.pressed and not clock.paused:
 		get_viewport().set_input_as_handled()
-		_is_skipping = true
+		if _phase == Phase.REPLAY:
+			# The shot is over and scored by now, so nothing depends on the rest of it.
+			stop()
+		else:
+			_is_skipping = true
 
 
 ## Whether it is showing a shot, from its release until the view is given back.
