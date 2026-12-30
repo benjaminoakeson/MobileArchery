@@ -29,6 +29,14 @@ signal cleared
 ## Predictions stop after this much flight time. They run every frame while aiming, so keep it short.
 @export_range(0.1, 20.0, 0.1, "suffix:s") var max_predicted_time: float = 2.0
 
+## What all arrows are made of. Leave empty for the look of the arrow scene.
+var arrow_look: ArrowLook:
+	set(value):
+		arrow_look = value
+		for arrow in _pool:
+			if is_instance_valid(arrow):
+				arrow.look = arrow_look
+
 var _pool: Array[Arrow] = []
 var _next: int = 0
 ## Flying and landing arrows, oldest first.
@@ -100,7 +108,7 @@ func predict(shot: ShotData, path: ShotPath) -> void:
 				path.hit_surface = _hit.surface
 				return
 			next = _hit.turning_point
-			velocity = _hit.get_glance_velocity()
+			velocity = _hit.get_glance_velocity(shot.glance_loss)
 			acceleration = gravity
 		path.points.append(next)
 		if _is_outside(next):
@@ -193,6 +201,7 @@ func _create_arrow() -> Arrow:
 	var arrow: Arrow = arrow_scene.instantiate()
 	if arrow.trail != null:
 		arrow.trail.clock = clock
+	arrow.look = arrow_look
 	add_child(arrow)
 	arrow.reset()
 	return arrow

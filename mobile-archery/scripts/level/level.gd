@@ -118,6 +118,14 @@ func set_bow(bow: BowItem) -> void:
 	player.hold_bow(bow.stats, bow.model)
 
 
+## Gives the player other arrows.
+func set_arrows(arrows: ArrowItem) -> void:
+	player.load_arrows(arrows.stats, arrows.look)
+	arrow_system.arrow_look = arrows.look
+	if quiver != null:
+		quiver.arrow_texture = arrows.quiver_picture
+
+
 func pays_currency() -> bool:
 	return currency_spray != null
 

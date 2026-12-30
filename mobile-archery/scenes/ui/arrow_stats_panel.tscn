@@ -1,0 +1,80 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/menu/arrow_stats_panel.gd" id="1_panel"]
+[ext_resource type="Resource" path="res://resources/rock_surface.tres" id="2_rock"]
+
+[node name="ArrowStatsPanel" type="MarginContainer" node_paths=PackedStringArray("title_label", "weight_label", "speed_bar", "bounce_bar")]
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/margin_bottom = 16
+script = ExtResource("1_panel")
+title_label = NodePath("Panel/Rows/Names/Title")
+weight_label = NodePath("Panel/Rows/Names/Weight")
+speed_bar = NodePath("Panel/Rows/Stats/SpeedBar")
+bounce_bar = NodePath("Panel/Rows/Stats/BounceBar")
+bounce_surface = ExtResource("2_rock")
+
+[node name="Panel" type="PanelContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"StatsPanel"
+
+[node name="Rows" type="VBoxContainer" parent="Panel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Names" type="HBoxContainer" parent="Panel/Rows"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Panel/Rows/Names"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.8, 0.22, 1)
+theme_override_constants/outline_size = 16
+theme_override_font_sizes/font_size = 52
+text = "Arrows"
+
+[node name="Weight" type="Label" parent="Panel/Rows/Names"]
+layout_mode = 2
+theme_override_constants/outline_size = 16
+theme_override_font_sizes/font_size = 52
+text = "26 g"
+
+[node name="Stats" type="GridContainer" parent="Panel/Rows"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/h_separation = 32
+theme_override_constants/v_separation = 6
+columns = 2
+
+[node name="Speed" type="Label" parent="Panel/Rows/Stats"]
+layout_mode = 2
+theme_override_constants/outline_size = 14
+theme_override_font_sizes/font_size = 42
+text = "Speed"
+
+[node name="SpeedBar" type="ProgressBar" parent="Panel/Rows/Stats"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+step = 0.0
+show_percentage = false
+
+[node name="Bounce" type="Label" parent="Panel/Rows/Stats"]
+layout_mode = 2
+theme_override_constants/outline_size = 14
+theme_override_font_sizes/font_size = 42
+text = "Bounce"
+
+[node name="BounceBar" type="ProgressBar" parent="Panel/Rows/Stats"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+step = 0.0
+show_percentage = false

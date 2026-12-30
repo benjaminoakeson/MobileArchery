@@ -1,10 +1,22 @@
-[gd_resource type="Resource" script_class="EquipmentItem" format=3]
+[gd_resource type="Resource" script_class="ArrowItem" format=3]
 
-[ext_resource type="Script" path="res://scripts/equipment/equipment_item.gd" id="1_item"]
+[ext_resource type="Script" path="res://scripts/equipment/arrow_item.gd" id="1_item"]
 [ext_resource type="Texture2D" path="res://textures/equipment/basic_arrows.svg" id="2_picture"]
+[ext_resource type="Script" path="res://scripts/arrow/arrow_stats.gd" id="3_stats"]
+[ext_resource type="Script" path="res://scripts/arrow/arrow_look.gd" id="4_look"]
+[ext_resource type="Texture2D" path="res://textures/quiver/quiver_arrow.svg" id="5_quiver"]
+
+[sub_resource type="Resource" id="Stats"]
+script = ExtResource("3_stats")
+
+[sub_resource type="Resource" id="Look"]
+script = ExtResource("4_look")
 
 [resource]
 script = ExtResource("1_item")
+stats = SubResource("Stats")
+look = SubResource("Look")
+quiver_picture = ExtResource("5_quiver")
 id = &"basic_arrows"
 title = "Basic Arrows"
 slot = 1

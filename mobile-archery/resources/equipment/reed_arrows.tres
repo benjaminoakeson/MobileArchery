@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="ArrowItem" format=3]
+
+[ext_resource type="Script" path="res://scripts/equipment/arrow_item.gd" id="1_item"]
+[ext_resource type="Script" path="res://scripts/arrow/arrow_stats.gd" id="2_stats"]
+[ext_resource type="Script" path="res://scripts/arrow/arrow_look.gd" id="3_look"]
+[ext_resource type="Texture2D" path="res://textures/equipment/reed_arrows.svg" id="4_picture"]
+[ext_resource type="Texture2D" path="res://textures/quiver/reed_arrows.svg" id="5_quiver"]
+
+[sub_resource type="Resource" id="Stats"]
+script = ExtResource("2_stats")
+weight = 20.0
+
+[sub_resource type="StandardMaterial3D" id="Tip"]
+albedo_color = Color(0.3137, 0.3412, 0.3686, 1)
+metallic = 0
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="Shaft"]
+albedo_color = Color(0.7882, 0.7137, 0.3725, 1)
+metallic = 0
+roughness = 0.7
+
+[sub_resource type="StandardMaterial3D" id="Vanes"]
+albedo_color = Color(0.3843, 0.6588, 0.2196, 1)
+metallic = 0.0
+roughness = 0.5
+
+[sub_resource type="StandardMaterial3D" id="TopVane"]
+albedo_color = Color(0.9608, 0.9137, 0.7412, 1)
+metallic = 0.0
+roughness = 0.5
+
+[sub_resource type="Resource" id="Look"]
+script = ExtResource("3_look")
+tip = SubResource("Tip")
+shaft = SubResource("Shaft")
+vanes = SubResource("Vanes")
+top_vane = SubResource("TopVane")
+
+[resource]
+script = ExtResource("1_item")
+stats = SubResource("Stats")
+look = SubResource("Look")
+quiver_picture = ExtResource("5_quiver")
+id = &"reed_arrows"
+title = "Reed Arrows"
+slot = 1
+picture = ExtResource("4_picture")

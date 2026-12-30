@@ -8,7 +8,10 @@ extends Control
 ## The quiver was tapped, as long as it isn't put away.
 signal pressed
 
-@export var arrow_texture: Texture2D
+@export var arrow_texture: Texture2D:
+	set(value):
+		arrow_texture = value
+		queue_redraw()
 @export var count_label: Label
 ## Covers the quiver and its arrows.
 @export var button: BaseButton

@@ -7,6 +7,8 @@ signal shot_fired(shot: ShotData)
 @export var clock: SimulationClock
 ## What the player shoots with until hold_bow() changes it, along with the bow model.
 @export var bow: BowStats
+## The same for load_arrows(). Leave empty for arrows of normal weight.
+@export var arrows: ArrowStats
 ## Predicts shots for the preview. Leave empty for no preview.
 @export var arrow_system: ArrowSystem
 ## Shows where the shot would go while drawing. A testing aid that the menu turns on and off.
@@ -37,6 +39,8 @@ var active: bool = true:
 		if is_node_ready():
 			_update_draw_enabled()
 
+## Leave empty for the look of the arrow in the bow scene.
+var _arrow_look: ArrowLook
 var _busy: bool = false
 var _last_strength: float = 0.0
 var _strength: float = 0.0
@@ -53,6 +57,8 @@ func _ready() -> void:
 	if bow == null:
 		push_warning("%s has no BowStats, using defaults." % get_path())
 		bow = BowStats.new()
+	if arrows == null:
+		arrows = ArrowStats.new()
 	draw_input.full_draw_screen_fraction = bow.full_draw_screen_fraction
 	draw_input.engaged.connect(_on_draw_engaged)
 	draw_input.drawn.connect(_on_draw_changed)
@@ -102,9 +108,21 @@ func hold_bow(stats: BowStats, model: PackedScene) -> void:
 	new_model.clock = clock
 	arrow_spawn.add_child(new_model)
 	new_model.set_arrow_nocked(bow_model.nocked_arrow.visible)
+	new_model.set_arrow_look(_arrow_look)
 	bow_model.queue_free()
 	bow_model.hide()
 	bow_model = new_model
+
+
+## Gives the player other arrows. A draw with the old ones is cancelled.
+func load_arrows(stats: ArrowStats, look: ArrowLook) -> void:
+	if stats == null or look == null:
+		push_error("%s needs both the stats and the look of the arrows." % get_path())
+		return
+	draw_input.cancel()
+	arrows = stats
+	_arrow_look = look
+	bow_model.set_arrow_look(look)
 
 
 ## Holds the bow along the shot. The camera turns with it, so this stays right until the aim target or the
@@ -171,7 +189,7 @@ func _on_draw_cancelled() -> void:
 
 ## Fills in the shot that letting go right now would fire.
 func _set_up_shot(shot: ShotData, strength: float, curve: float) -> void:
-	var arrow_speed := bow.get_speed(strength, draw_input.minimum_strength)
+	var arrow_speed := bow.get_speed(strength, draw_input.minimum_strength) * arrows.get_speed_factor()
 	shot.origin = arrow_spawn.global_position
 	var direction := shot.origin.direction_to(_get_aim_point())
 	shot.velocity = direction * arrow_speed
@@ -179,6 +197,7 @@ func _set_up_shot(shot: ShotData, strength: float, curve: float) -> void:
 	var right := direction.cross(Vector3.UP).normalized()
 	shot.curve_acceleration = right * bow.get_curve_acceleration(curve, arrow_speed)
 	shot.spin = bow.get_spin(curve)
+	shot.glance_loss = arrows.get_glance_loss()
 
 
 func _get_aim_point() -> Vector3:

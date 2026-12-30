@@ -28,7 +28,7 @@ enum Motion { NONE, SNAP, EASE }
 @export var lower_string: Node3D
 ## The point of the string that is pulled. Carries the arrow.
 @export var nock: Node3D
-@export var nocked_arrow: Node3D
+@export var nocked_arrow: Arrow
 
 @export_group("Cables")
 ## Like the strings, stretched from the cams to the cable slide. Leave all three empty for a bow without cams.
@@ -93,6 +93,10 @@ func relax() -> void:
 
 func set_arrow_nocked(is_nocked: bool) -> void:
 	nocked_arrow.visible = is_nocked
+
+
+func set_arrow_look(look: ArrowLook) -> void:
+	nocked_arrow.look = look
 
 
 func _start_motion(motion: Motion) -> void:

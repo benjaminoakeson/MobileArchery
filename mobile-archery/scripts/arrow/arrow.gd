@@ -11,12 +11,21 @@ enum State { IDLE, FLYING, LANDING, LODGED }
 ## Distance from the tip to the back end.
 @export_range(0.1, 2.0, 0.01, "suffix:m") var length: float = 0.71
 
+## What it is made of. Without one it keeps the look it has.
+var look: ArrowLook:
+	set(value):
+		if value == null or look == value:
+			return
+		look = value
+		if model != null:
+			look.apply_to(model)
 var state := State.IDLE
 var previous_point: Vector3
 var current_point: Vector3
 var velocity: Vector3
 var curve_acceleration: Vector3
 var spin: float
+var glance_loss: float = 1.0
 var steps_flown: int = 0
 var recording := ShotRecording.new()
 ## How often it glanced off something.
@@ -65,6 +74,7 @@ func launch(shot: ShotData) -> void:
 	velocity = shot.velocity
 	curve_acceleration = shot.curve_acceleration
 	spin = shot.spin
+	glance_loss = shot.glance_loss
 	previous_point = shot.origin
 	current_point = shot.origin
 	_previous_roll = 0.0
@@ -109,7 +119,7 @@ func glance(hit: ArrowHit) -> void:
 	_corner_direction = _current_direction
 	_is_turning = true
 	current_point = hit.turning_point
-	velocity = hit.get_glance_velocity()
+	velocity = hit.get_glance_velocity(glance_loss)
 	curve_acceleration = Vector3.ZERO
 	spin = 0.0
 	recording.correct_last(current_point)

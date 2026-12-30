@@ -26,6 +26,16 @@
 [ext_resource type="Resource" path="res://resources/equipment/compound_bow.tres" id="24_compound_bow"]
 [ext_resource type="Resource" path="res://resources/equipment/shadow_recurve.tres" id="25_shadow_recurve"]
 [ext_resource type="Resource" path="res://resources/equipment/royal_longbow.tres" id="26_royal_longbow"]
+[ext_resource type="Resource" path="res://resources/equipment/swift_arrows.tres" id="27_swift_arrows"]
+[ext_resource type="Resource" path="res://resources/equipment/reed_arrows.tres" id="28_reed_arrows"]
+[ext_resource type="Resource" path="res://resources/equipment/target_arrows.tres" id="29_target_arrows"]
+[ext_resource type="Resource" path="res://resources/equipment/shadow_arrows.tres" id="30_shadow_arrows"]
+[ext_resource type="Resource" path="res://resources/equipment/wood_arrows.tres" id="31_wood_arrows"]
+[ext_resource type="Resource" path="res://resources/equipment/hunters_arrows.tres" id="32_hunters_arrows"]
+[ext_resource type="Resource" path="res://resources/equipment/ember_arrows.tres" id="33_ember_arrows"]
+[ext_resource type="Resource" path="res://resources/equipment/royal_arrows.tres" id="34_royal_arrows"]
+[ext_resource type="Resource" path="res://resources/equipment/bronze_arrows.tres" id="35_bronze_arrows"]
+[ext_resource type="Resource" path="res://resources/equipment/iron_arrows.tres" id="36_iron_arrows"]
 
 [node name="Main" type="Node" node_paths=PackedStringArray("level_parent", "preview_screen", "results_screen", "settings_screen", "quick_menu", "clouds", "music", "wallet", "progress", "profile", "settings", "equipment")]
 physics_interpolation_mode = 2
@@ -80,4 +90,4 @@ script = ExtResource("11_settings")
 
 [node name="Equipment" type="Node" parent="."]
 script = ExtResource("14_equipment")
-items = Array[ExtResource("15_item")]([ExtResource("16_bow"), ExtResource("19_wood_bow"), ExtResource("20_recurve_bow"), ExtResource("21_long_bow"), ExtResource("22_hunters_bow"), ExtResource("23_competition_bow"), ExtResource("24_compound_bow"), ExtResource("25_shadow_recurve"), ExtResource("26_royal_longbow"), ExtResource("17_arrows"), ExtResource("18_quiver")])
+items = Array[ExtResource("15_item")]([ExtResource("16_bow"), ExtResource("19_wood_bow"), ExtResource("20_recurve_bow"), ExtResource("21_long_bow"), ExtResource("22_hunters_bow"), ExtResource("23_competition_bow"), ExtResource("24_compound_bow"), ExtResource("25_shadow_recurve"), ExtResource("26_royal_longbow"), ExtResource("17_arrows"), ExtResource("27_swift_arrows"), ExtResource("28_reed_arrows"), ExtResource("29_target_arrows"), ExtResource("30_shadow_arrows"), ExtResource("31_wood_arrows"), ExtResource("32_hunters_arrows"), ExtResource("33_ember_arrows"), ExtResource("34_royal_arrows"), ExtResource("35_bronze_arrows"), ExtResource("36_iron_arrows"), ExtResource("18_quiver")])

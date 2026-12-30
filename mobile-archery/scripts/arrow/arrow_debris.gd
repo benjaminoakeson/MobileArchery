@@ -87,6 +87,8 @@ func _on_arrow_broke(arrow: Arrow) -> void:
 	_next = (_next + 1) % _remains.size()
 	_put_away(remains)
 	remains.time_left = settle_time
+	for piece in _get_pieces(remains):
+		piece.look = arrow.look
 	# From the hit itself, so the same shot always looks the same.
 	_random.seed = hash(arrow.hit_point)
 	var velocity := arrow.hit_normal * off_speed + arrow.hit_velocity.slide(arrow.hit_normal) * slide

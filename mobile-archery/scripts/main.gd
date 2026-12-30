@@ -96,10 +96,12 @@ func _update_menu() -> void:
 func _update_equipment() -> void:
 	preview_screen.equipment_page.show_equipment(equipment)
 	var bow := equipment.get_equipped(EquipmentItem.Slot.BOW) as BowItem
-	if bow == null:
-		push_error("%s needs a BowItem for the bow." % equipment.get_path())
+	var arrows := equipment.get_equipped(EquipmentItem.Slot.ARROWS) as ArrowItem
+	if bow == null or arrows == null:
+		push_error("%s needs a BowItem for the bow and an ArrowItem for the arrows." % equipment.get_path())
 		return
 	_level.set_bow(bow)
+	_level.set_arrows(arrows)
 
 
 ## The menu changes right away and stays in front of the clouds, so arrows can be pressed quickly.

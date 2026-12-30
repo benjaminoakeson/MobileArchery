@@ -57,14 +57,19 @@ func get_outcome(velocity: Vector3, normal: Vector3) -> Outcome:
 	return Outcome.GLANCE if _get_impact_angle(velocity, normal) <= max_glance_angle else Outcome.BREAK
 
 
-## The velocity after glancing off: mirrored, and slower the steeper it came in.
-func get_glance_velocity(velocity: Vector3, normal: Vector3) -> Vector3:
+## The velocity after glancing off: mirrored, and slower the steeper it came in. For the loss, see ShotData.
+func get_glance_velocity(velocity: Vector3, normal: Vector3, loss: float) -> Vector3:
 	var steepness := 0.0
 	if max_glance_angle > 0.0:
 		steepness = minf(_get_impact_angle(velocity, normal) / max_glance_angle, 1.0)
 	# Rounding can make the lightest skim point away from the surface already.
 	var mirrored := velocity.bounce(normal) if velocity.dot(normal) < 0.0 else velocity
-	return mirrored * lerpf(skim_speed_kept, steep_speed_kept, steepness)
+	return mirrored * get_glance_speed_kept(steepness, loss)
+
+
+## How much of its speed an arrow keeps, from 0 for only skimming the surface to 1 for the steepest glance.
+func get_glance_speed_kept(steepness: float, loss: float) -> float:
+	return pow(lerpf(skim_speed_kept, steep_speed_kept, steepness), loss)
 
 
 ## The angle between the path and the surface, from 0 to a quarter turn.

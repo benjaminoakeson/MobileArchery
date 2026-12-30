@@ -3,6 +3,14 @@ extends RigidBody3D
 ## A piece of a broken arrow that tumbles to the ground. Visual only: it bumps into scenery, but never
 ## affects arrows or the score. Its model keeps the arrow's origin, so it starts where the arrow was.
 
+## What it is made of. Without one it keeps the look it has.
+var look: ArrowLook:
+	set(value):
+		if value == null or look == value:
+			return
+		look = value
+		look.apply_to(self)
+
 ## Movement at normal game speed, kept while the game is paused.
 var _velocity: Vector3
 var _spin: Vector3

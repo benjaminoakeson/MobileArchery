@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="480" height="480" viewBox="0 0 160 160">
+  <defs>
+    <g id="arrow" stroke="#1a1a1f" stroke-linejoin="round">
+      <rect x="-4" y="-50" width="8" height="114" rx="2" fill="#7d2222" stroke-width="4.500"/>
+      <path d="M0 -73 L9 -50 Q0 -45 -9 -50Z" fill="#eab63e" stroke-width="4.500"/>
+      <path d="M-3 24 L-3 60 Q-17 60 -19 50 Q-18 36 -3 24Z" fill="#f4e6c4" stroke-width="4.500"/>
+      <path d="M3 24 L3 60 Q17 60 19 50 Q18 36 3 24Z" fill="#2f5fd0" stroke-width="4.500"/>
+      <path d="M-5 60 H5 V72 Q5 74 2.500 73 L0 69 L-2.500 73 Q-5 74 -5 72Z" fill="#2f5fd0" stroke-width="4"/>
+    </g>
+  </defs>
+  <use xlink:href="#arrow" transform="translate(80 80) rotate(-38)"/>
+  <use xlink:href="#arrow" transform="translate(80 80) rotate(38)"/>
+</svg>

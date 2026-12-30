@@ -55,6 +55,6 @@ func find(
 	return true
 
 
-## The velocity after a glance.
-func get_glance_velocity() -> Vector3:
-	return data.get_glance_velocity(velocity, normal)
+## The velocity after a glance. For the loss, see ShotData.
+func get_glance_velocity(loss: float) -> Vector3:
+	return data.get_glance_velocity(velocity, normal, loss)
