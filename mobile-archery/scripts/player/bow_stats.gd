@@ -1,6 +1,6 @@
 class_name BowStats
 extends Resource
-## How a bow turns a draw into arrow speed and curve.
+## How a bow turns a pull on the screen into arrow speed and curve.
 
 ## Distance at which max_curve is measured.
 const CURVE_DISTANCE := 10.0
@@ -9,6 +9,9 @@ const CURVE_DISTANCE := 10.0
 @export_range(1.0, 100.0, 0.5, "or_greater", "suffix:m/s") var min_speed: float = 12.0
 ## Arrow speed at full draw.
 @export_range(1.0, 150.0, 0.5, "or_greater", "suffix:m/s") var max_speed: float = 55.0
+## How far the finger pulls for a full draw, as a fraction of the screen height. A longer pull gives finer
+## control over the strength.
+@export_range(0.1, 0.8, 0.005) var full_draw_screen_fraction: float = 0.26
 
 @export_group("Curve")
 ## How far a fully curved arrow bends sideways over its first 10 m, at any draw strength.

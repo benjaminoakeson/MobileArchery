@@ -12,8 +12,6 @@ signal cancelled
 
 const NO_FINGER := -1
 
-## How far the finger pulls for a full draw, as a fraction of the screen height.
-@export_range(0.1, 0.8, 0.005) var full_draw_screen_fraction: float = 0.26
 ## The draw needed before letting go will shoot.
 @export_range(0.0, 0.5, 0.01) var minimum_strength: float = 0.05
 
@@ -23,6 +21,8 @@ const NO_FINGER := -1
 ## Pulls closer to straight down than this don't curve.
 @export_range(0.0, 45.0, 0.5, "radians_as_degrees") var straight_angle: float = deg_to_rad(5.0)
 
+## How far the finger pulls for a full draw, as a fraction of the screen height. Comes from the bow.
+var full_draw_screen_fraction: float = 0.26
 ## Turning this off cancels the current draw.
 var enabled: bool = true:
 	set(value):

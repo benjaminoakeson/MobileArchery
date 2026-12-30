@@ -305,6 +305,18 @@ corner_radius_bottom_right = 40
 corner_radius_bottom_left = 40
 corner_detail = 12
 
+[sub_resource type="StyleBoxFlat" id="Stats_panel"]
+content_margin_left = 36.0
+content_margin_top = 20.0
+content_margin_right = 36.0
+content_margin_bottom = 28.0
+bg_color = Color(0.1, 0.12, 0.17, 0.85)
+corner_radius_top_left = 40
+corner_radius_top_right = 40
+corner_radius_bottom_right = 40
+corner_radius_bottom_left = 40
+corner_detail = 12
+
 [sub_resource type="StyleBoxEmpty" id="Button_focus"]
 
 [resource]
@@ -360,6 +372,8 @@ ProgressBar/styles/background = SubResource("Bar_track")
 ProgressBar/styles/fill = SubResource("Bar_filled")
 SettingsWindow/base_type = &"PanelContainer"
 SettingsWindow/styles/panel = SubResource("Window")
+StatsPanel/base_type = &"PanelContainer"
+StatsPanel/styles/panel = SubResource("Stats_panel")
 TileButton/base_type = &"Button"
 TileButton/styles/hover = SubResource("Tile_normal")
 TileButton/styles/normal = SubResource("Tile_normal")

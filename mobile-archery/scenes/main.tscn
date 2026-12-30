@@ -18,6 +18,14 @@
 [ext_resource type="Resource" path="res://resources/equipment/basic_bow.tres" id="16_bow"]
 [ext_resource type="Resource" path="res://resources/equipment/basic_arrows.tres" id="17_arrows"]
 [ext_resource type="Resource" path="res://resources/equipment/basic_quiver.tres" id="18_quiver"]
+[ext_resource type="Resource" path="res://resources/equipment/wood_bow.tres" id="19_wood_bow"]
+[ext_resource type="Resource" path="res://resources/equipment/recurve_bow.tres" id="20_recurve_bow"]
+[ext_resource type="Resource" path="res://resources/equipment/long_bow.tres" id="21_long_bow"]
+[ext_resource type="Resource" path="res://resources/equipment/hunters_bow.tres" id="22_hunters_bow"]
+[ext_resource type="Resource" path="res://resources/equipment/competition_bow.tres" id="23_competition_bow"]
+[ext_resource type="Resource" path="res://resources/equipment/compound_bow.tres" id="24_compound_bow"]
+[ext_resource type="Resource" path="res://resources/equipment/shadow_recurve.tres" id="25_shadow_recurve"]
+[ext_resource type="Resource" path="res://resources/equipment/royal_longbow.tres" id="26_royal_longbow"]
 
 [node name="Main" type="Node" node_paths=PackedStringArray("level_parent", "preview_screen", "results_screen", "settings_screen", "quick_menu", "clouds", "music", "wallet", "progress", "profile", "settings", "equipment")]
 physics_interpolation_mode = 2
@@ -72,4 +80,4 @@ script = ExtResource("11_settings")
 
 [node name="Equipment" type="Node" parent="."]
 script = ExtResource("14_equipment")
-items = Array[ExtResource("15_item")]([ExtResource("16_bow"), ExtResource("17_arrows"), ExtResource("18_quiver")])
+items = Array[ExtResource("15_item")]([ExtResource("16_bow"), ExtResource("19_wood_bow"), ExtResource("20_recurve_bow"), ExtResource("21_long_bow"), ExtResource("22_hunters_bow"), ExtResource("23_competition_bow"), ExtResource("24_compound_bow"), ExtResource("25_shadow_recurve"), ExtResource("26_royal_longbow"), ExtResource("17_arrows"), ExtResource("18_quiver")])

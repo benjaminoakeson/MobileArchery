@@ -1,0 +1,104 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/player/bow_model.gd" id="1_bow"]
+[ext_resource type="Script" path="res://scripts/player/bow_limb.gd" id="2_limb"]
+[ext_resource type="PackedScene" path="res://models/bows/compound_bow.glb" id="3_model"]
+[ext_resource type="PackedScene" path="res://scenes/arrow.tscn" id="4_arrow"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_string"]
+albedo_color = Color(0.93, 0.9, 0.82, 1)
+roughness = 0.8
+
+[sub_resource type="CylinderMesh" id="Mesh_string"]
+material = SubResource("Mat_string")
+top_radius = 0.0028
+bottom_radius = 0.0028
+height = 1.0
+radial_segments = 6
+rings = 0
+
+[sub_resource type="StandardMaterial3D" id="Mat_cable"]
+albedo_color = Color(0.09, 0.09, 0.1, 1)
+roughness = 0.8
+
+[sub_resource type="CylinderMesh" id="Mesh_cable"]
+material = SubResource("Mat_cable")
+top_radius = 0.0022
+bottom_radius = 0.0022
+height = 1.0
+radial_segments = 6
+rings = 0
+
+[node name="Bow" type="Node3D" node_paths=PackedStringArray("upper_limb", "lower_limb", "upper_string", "lower_string", "upper_cable", "lower_cable", "cable_slide", "nock", "nocked_arrow")]
+script = ExtResource("1_bow")
+upper_limb = NodePath("UpperLimb")
+lower_limb = NodePath("LowerLimb")
+upper_string = NodePath("UpperString")
+lower_string = NodePath("LowerString")
+upper_cable = NodePath("UpperCable")
+lower_cable = NodePath("LowerCable")
+cable_slide = NodePath("CableSlide")
+nock = NodePath("Nock")
+nocked_arrow = NodePath("Nock/Arrow")
+draw_length = 0.45
+
+[node name="Model" parent="." instance=ExtResource("3_model")]
+
+[node name="UpperLimb" type="Node" parent="." node_paths=PackedStringArray("blades", "cam")]
+script = ExtResource("2_limb")
+blades = NodePath("../Model/UpperLimb")
+cam = NodePath("../Model/UpperCam")
+cam_travel = Vector3(0, -0.056, 0.044)
+cam_turn = 3.3161256
+string_radius = 0.067
+cable_offset = Vector3(0.0085, 0, -0.022)
+
+[node name="LowerLimb" type="Node" parent="." node_paths=PackedStringArray("blades", "cam")]
+script = ExtResource("2_limb")
+blades = NodePath("../Model/LowerLimb")
+cam = NodePath("../Model/LowerCam")
+cam_travel = Vector3(0, 0.056, 0.044)
+cam_turn = -3.3161256
+string_radius = 0.067
+cable_offset = Vector3(0.0085, 0, -0.022)
+
+[node name="UpperString" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.46, 0, 0, 0, 1, 0, 0.23, 0.156)
+mesh = SubResource("Mesh_string")
+
+[node name="LowerString" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.46, 0, 0, 0, 1, 0, -0.23, 0.156)
+mesh = SubResource("Mesh_string")
+
+[node name="CableSlide" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05, 0.05, 0.09)
+
+[node name="UpperCable" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.41, 0, 0, 0, 1, 0.029, 0.255, 0.086)
+
+[node name="Front" type="MeshInstance3D" parent="UpperCable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004)
+mesh = SubResource("Mesh_cable")
+
+[node name="Back" type="MeshInstance3D" parent="UpperCable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.004)
+mesh = SubResource("Mesh_cable")
+
+[node name="LowerCable" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.51, 0, 0, 0, 1, 0.029, -0.205, 0.086)
+
+[node name="Front" type="MeshInstance3D" parent="LowerCable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004)
+mesh = SubResource("Mesh_cable")
+
+[node name="Back" type="MeshInstance3D" parent="LowerCable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.004)
+mesh = SubResource("Mesh_cable")
+
+[node name="Nock" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.156)
+
+[node name="Arrow" parent="Nock" instance=ExtResource("4_arrow")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.7)
+
+[editable path="Model"]

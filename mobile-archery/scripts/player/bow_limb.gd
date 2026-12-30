@@ -1,9 +1,11 @@
 class_name BowLimb
 extends Node
-## One end of a compound bow: a limb that flexes, carrying a cam that turns as the string unwinds.
+## One end of a bow: a limb that flexes. On a compound bow it carries a cam that turns as the string unwinds,
+## on any other bow just the point where the string is tied.
 ## Positions are in the space of the bow model, with the string in its YZ plane.
 
 @export var blades: MeshInstance3D
+## A bow without cams has an empty node here, where the string leaves the limb.
 @export var cam: Node3D
 ## Shape of the blades at full draw.
 @export var drawn_shape: StringName = &"Drawn"
@@ -11,8 +13,8 @@ extends Node
 @export var cam_travel: Vector3
 ## How far the cam turns from rest to full draw.
 @export_range(-360.0, 360.0, 1.0, "radians_as_degrees") var cam_turn: float = 0.0
-## Distance from the axle at which the string runs over the cam.
-@export_range(0.005, 0.2, 0.001, "suffix:m") var string_radius: float = 0.056
+## Distance from the axle at which the string runs over the cam. 0 without a cam.
+@export_range(0.0, 0.2, 0.001, "suffix:m") var string_radius: float = 0.056
 ## Where the cables leave the cam, from the axle.
 @export var cable_offset: Vector3
 

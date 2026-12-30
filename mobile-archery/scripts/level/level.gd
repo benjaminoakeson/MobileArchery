@@ -113,6 +113,11 @@ func set_shot_preview_shown(is_shown: bool) -> void:
 	player.is_preview_shown = is_shown
 
 
+## Gives the player another bow.
+func set_bow(bow: BowItem) -> void:
+	player.hold_bow(bow.stats, bow.model)
+
+
 func pays_currency() -> bool:
 	return currency_spray != null
 

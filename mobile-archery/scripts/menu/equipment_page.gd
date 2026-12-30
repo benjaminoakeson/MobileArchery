@@ -6,9 +6,13 @@ extends Control
 signal chosen(item: EquipmentItem)
 
 @export var sections: Array[EquipmentSection] = []
+## Shows how the equipped bow shoots.
+@export var bow_panel: BowStatsPanel
 
 
 func _ready() -> void:
+	if bow_panel == null:
+		push_error("%s needs a bow panel." % get_path())
 	for section in sections:
 		section.chosen.connect(chosen.emit)
 
@@ -16,3 +20,5 @@ func _ready() -> void:
 func show_equipment(equipment: Equipment) -> void:
 	for section in sections:
 		section.show_items(equipment.get_items(section.slot), equipment.get_equipped(section.slot))
+	if bow_panel != null:
+		bow_panel.show_bow(equipment.get_equipped(EquipmentItem.Slot.BOW) as BowItem)

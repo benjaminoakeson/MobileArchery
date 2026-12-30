@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="BowItem" format=3]
+
+[ext_resource type="Script" path="res://scripts/equipment/bow_item.gd" id="1_item"]
+[ext_resource type="Script" path="res://scripts/player/bow_stats.gd" id="2_stats"]
+[ext_resource type="PackedScene" path="res://scenes/bows/competition_bow.tscn" id="3_model"]
+[ext_resource type="Texture2D" path="res://textures/equipment/competition_bow.svg" id="4_picture"]
+
+[sub_resource type="Resource" id="Stats"]
+script = ExtResource("2_stats")
+max_speed = 60.0
+full_draw_screen_fraction = 0.3
+max_curve = 1.6
+
+[resource]
+script = ExtResource("1_item")
+stats = SubResource("Stats")
+model = ExtResource("3_model")
+id = &"competition_bow"
+title = "Competition Bow"
+slot = 0
+picture = ExtResource("4_picture")

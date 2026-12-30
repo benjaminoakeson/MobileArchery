@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/bows/string_bow.tscn" id="1_base"]
+[ext_resource type="PackedScene" path="res://models/bows/wood_bow.glb" id="2_model"]
+
+[node name="Bow" instance=ExtResource("1_base")]
+draw_length = 0.43
+
+[node name="UpperLimb" parent="." index="0" node_paths=PackedStringArray("blades", "cam")]
+blades = NodePath("../Model/UpperLimb")
+cam = NodePath("../Model/UpperTip")
+cam_travel = Vector3(0, -0.0798, 0.1252)
+
+[node name="LowerLimb" parent="." index="1" node_paths=PackedStringArray("blades", "cam")]
+blades = NodePath("../Model/LowerLimb")
+cam = NodePath("../Model/LowerTip")
+cam_travel = Vector3(0, 0.0798, 0.1252)
+
+[node name="Model" parent="." index="5" instance=ExtResource("2_model")]
+
+[editable path="Model"]

@@ -5,6 +5,7 @@ extends Node3D
 signal shot_fired(shot: ShotData)
 
 @export var clock: SimulationClock
+## What the player shoots with until hold_bow() changes it, along with the bow model.
 @export var bow: BowStats
 ## Predicts shots for the preview. Leave empty for no preview.
 @export var arrow_system: ArrowSystem
@@ -52,6 +53,7 @@ func _ready() -> void:
 	if bow == null:
 		push_warning("%s has no BowStats, using defaults." % get_path())
 		bow = BowStats.new()
+	draw_input.full_draw_screen_fraction = bow.full_draw_screen_fraction
 	draw_input.engaged.connect(_on_draw_engaged)
 	draw_input.drawn.connect(_on_draw_changed)
 	draw_input.released.connect(_on_draw_released)
@@ -79,6 +81,30 @@ func set_busy(is_busy: bool) -> void:
 	if not _busy:
 		bow_model.set_arrow_nocked(true)
 	_update_draw_enabled()
+
+
+## Puts another bow in the player's hands. A draw with the old one is cancelled.
+func hold_bow(stats: BowStats, model: PackedScene) -> void:
+	if stats == null or model == null:
+		push_error("%s needs both the stats and the model of a bow." % get_path())
+		return
+	draw_input.cancel()
+	bow = stats
+	draw_input.full_draw_screen_fraction = bow.full_draw_screen_fraction
+	if bow_model.scene_file_path == model.resource_path:
+		return
+	var root := model.instantiate()
+	var new_model := root as BowModel
+	if new_model == null:
+		push_error("%s needs a BowModel as its root." % model.resource_path)
+		root.free()
+		return
+	new_model.clock = clock
+	arrow_spawn.add_child(new_model)
+	new_model.set_arrow_nocked(bow_model.nocked_arrow.visible)
+	bow_model.queue_free()
+	bow_model.hide()
+	bow_model = new_model
 
 
 ## Holds the bow along the shot. The camera turns with it, so this stays right until the aim target or the

@@ -3,8 +3,9 @@
 [ext_resource type="Script" path="res://scripts/menu/equipment_page.gd" id="1_page"]
 [ext_resource type="Script" path="res://scripts/menu/safe_area.gd" id="2_safe"]
 [ext_resource type="PackedScene" path="res://scenes/ui/equipment_section.tscn" id="3_section"]
+[ext_resource type="PackedScene" path="res://scenes/ui/bow_stats_panel.tscn" id="4_stats"]
 
-[node name="EquipmentPage" type="Control" node_paths=PackedStringArray("sections")]
+[node name="EquipmentPage" type="Control" node_paths=PackedStringArray("sections", "bow_panel")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -14,6 +15,7 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_page")
 sections = [NodePath("Scroll/SafeArea/Sections/Bows"), NodePath("Scroll/SafeArea/Sections/Arrows"), NodePath("Scroll/SafeArea/Sections/Quivers")]
+bow_panel = NodePath("Scroll/SafeArea/Sections/Bows/Stats")
 
 [node name="Scroll" type="ScrollContainer" parent="."]
 layout_mode = 1
@@ -42,6 +44,9 @@ theme_override_constants/separation = 24
 layout_mode = 2
 slot = 0
 title = "Bows"
+
+[node name="Stats" parent="Scroll/SafeArea/Sections/Bows" index="1" instance=ExtResource("4_stats")]
+layout_mode = 2
 
 [node name="Arrows" parent="Scroll/SafeArea/Sections" instance=ExtResource("3_section")]
 layout_mode = 2

@@ -1,0 +1,82 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/menu/bow_stats_panel.gd" id="1_panel"]
+
+[node name="BowStatsPanel" type="MarginContainer" node_paths=PackedStringArray("title_label", "power_bar", "draw_bar", "curve_bar")]
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/margin_bottom = 16
+script = ExtResource("1_panel")
+title_label = NodePath("Panel/Rows/Title")
+power_bar = NodePath("Panel/Rows/Stats/PowerBar")
+draw_bar = NodePath("Panel/Rows/Stats/DrawBar")
+curve_bar = NodePath("Panel/Rows/Stats/CurveBar")
+
+[node name="Panel" type="PanelContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"StatsPanel"
+
+[node name="Rows" type="VBoxContainer" parent="Panel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="Panel/Rows"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8, 0.22, 1)
+theme_override_constants/outline_size = 16
+theme_override_font_sizes/font_size = 52
+text = "Bow"
+
+[node name="Stats" type="GridContainer" parent="Panel/Rows"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/h_separation = 32
+theme_override_constants/v_separation = 6
+columns = 2
+
+[node name="Power" type="Label" parent="Panel/Rows/Stats"]
+layout_mode = 2
+theme_override_constants/outline_size = 14
+theme_override_font_sizes/font_size = 42
+text = "Power"
+
+[node name="PowerBar" type="ProgressBar" parent="Panel/Rows/Stats"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+step = 0.0
+show_percentage = false
+
+[node name="Draw" type="Label" parent="Panel/Rows/Stats"]
+layout_mode = 2
+theme_override_constants/outline_size = 14
+theme_override_font_sizes/font_size = 42
+text = "Draw"
+
+[node name="DrawBar" type="ProgressBar" parent="Panel/Rows/Stats"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+step = 0.0
+show_percentage = false
+
+[node name="Curve" type="Label" parent="Panel/Rows/Stats"]
+layout_mode = 2
+theme_override_constants/outline_size = 14
+theme_override_font_sizes/font_size = 42
+text = "Curve"
+
+[node name="CurveBar" type="ProgressBar" parent="Panel/Rows/Stats"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+step = 0.0
+show_percentage = false

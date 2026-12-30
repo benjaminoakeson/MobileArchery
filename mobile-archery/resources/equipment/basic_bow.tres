@@ -1,10 +1,14 @@
-[gd_resource type="Resource" script_class="EquipmentItem" format=3]
+[gd_resource type="Resource" script_class="BowItem" format=3]
 
-[ext_resource type="Script" path="res://scripts/equipment/equipment_item.gd" id="1_item"]
+[ext_resource type="Script" path="res://scripts/equipment/bow_item.gd" id="1_item"]
 [ext_resource type="Texture2D" path="res://textures/equipment/basic_bow.svg" id="2_picture"]
+[ext_resource type="Resource" uid="uid://kg6g7cc1brxb" path="res://resources/basic_bow.tres" id="3_stats"]
+[ext_resource type="PackedScene" path="res://scenes/bow.tscn" id="4_model"]
 
 [resource]
 script = ExtResource("1_item")
+stats = ExtResource("3_stats")
+model = ExtResource("4_model")
 id = &"basic_bow"
 title = "Basic Bow"
 slot = 0

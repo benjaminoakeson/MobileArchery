@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="BowItem" format=3]
+
+[ext_resource type="Script" path="res://scripts/equipment/bow_item.gd" id="1_item"]
+[ext_resource type="Script" path="res://scripts/player/bow_stats.gd" id="2_stats"]
+[ext_resource type="PackedScene" path="res://scenes/bows/recurve_bow.tscn" id="3_model"]
+[ext_resource type="Texture2D" path="res://textures/equipment/recurve_bow.svg" id="4_picture"]
+
+[sub_resource type="Resource" id="Stats"]
+script = ExtResource("2_stats")
+max_speed = 50.0
+full_draw_screen_fraction = 0.25
+max_curve = 2.8
+
+[resource]
+script = ExtResource("1_item")
+stats = SubResource("Stats")
+model = ExtResource("3_model")
+id = &"recurve_bow"
+title = "Recurve Bow"
+slot = 0
+picture = ExtResource("4_picture")
