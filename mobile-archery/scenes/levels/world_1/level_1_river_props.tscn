@@ -1,0 +1,56 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://models/props/mill.glb" id="1_sm17m"]
+[ext_resource type="PackedScene" path="res://models/props/mill_goods.glb" id="2_c1lvr"]
+[ext_resource type="PackedScene" path="res://models/props/jetty.glb" id="3_4r1su"]
+[ext_resource type="PackedScene" path="res://models/props/rowboat.glb" id="4_bkdbf"]
+[ext_resource type="PackedScene" path="res://models/props/net_rack.glb" id="5_re4l2"]
+[ext_resource type="PackedScene" path="res://models/props/flour_cart.glb" id="6_ol2tb"]
+[ext_resource type="PackedScene" path="res://models/props/fishing_place.glb" id="7_88ecj"]
+[ext_resource type="PackedScene" path="res://models/props/fish_rack.glb" id="8_m2nws"]
+
+[node name="RiverProps" type="Node3D" unique_id=1253348969]
+
+[node name="Mill" type="Node3D" parent="." unique_id=949228945]
+
+[node name="House" parent="Mill" unique_id=327800678 instance=ExtResource("1_sm17m")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 24, 0.001, -84.2)
+visibility_range_end = 55.0
+
+[node name="Goods" parent="Mill" unique_id=1009829195 instance=ExtResource("2_c1lvr")]
+transform = Transform3D(0.5568369, -0.26332718, -0.7877763, 0.10373621, 0.96303886, -0.248586, 0.8241186, 0.056700926, 0.56357217, 27.2, 0.35536462, -81)
+visibility_range_end = 60.0
+
+[node name="Riverside" type="Node3D" parent="." unique_id=1008382739]
+
+[node name="Jetty" parent="Riverside" unique_id=1402115722 instance=ExtResource("3_4r1su")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3, 0.36, -67.8)
+visibility_range_end = 100.0
+
+[node name="Rowboat" parent="Riverside" unique_id=1218154082 instance=ExtResource("4_bkdbf")]
+transform = Transform3D(0.9999422, 0, 0.010752067, 0, 1, 0, -0.010752067, 0, 0.9999422, 0.8, -0.25, -63.95)
+visibility_range_end = 100.0
+
+[node name="NetRack" parent="Riverside" unique_id=1667591955 instance=ExtResource("5_re4l2")]
+transform = Transform3D(-0.99031633, 0, 0.1388294, 0, 1, 0, -0.1388294, 0, -0.99031633, 2.9, 0.6594292, -49.3)
+visibility_range_end = 60.0
+
+[node name="WaterfallPool" type="Node3D" parent="." unique_id=664208099]
+
+[node name="FlourCart" parent="WaterfallPool" unique_id=766002916 instance=ExtResource("6_ol2tb")]
+transform = Transform3D(0.87019116, 0.0053321, 0.49268547, 0.01228953, 0.9993955, -0.032522004, -0.492561, 0.03435523, 0.86959964, -16, 1.0392181, -86.3)
+visibility_range_end = 60.0
+
+[node name="RiverBend" type="Node3D" parent="." unique_id=1375841319]
+
+[node name="FishingPlace" parent="RiverBend" unique_id=1580374052 instance=ExtResource("7_88ecj")]
+transform = Transform3D(-0.48260477, 0, 0.8758383, 0, 1, 0, -0.8758383, 0, -0.48260477, 13.1, -0.75569457, 6.9)
+visibility_range_end = 60.0
+
+[node name="Rowboat" parent="RiverBend" unique_id=1523083646 instance=ExtResource("4_bkdbf")]
+transform = Transform3D(0.8755777, 0, 0.48307732, 0, 1, 0, -0.48307732, 0, 0.8755777, 24.7, -1.07, 8.6)
+visibility_range_end = 100.0
+
+[node name="FishRack" parent="RiverBend" unique_id=1838216303 instance=ExtResource("8_m2nws")]
+transform = Transform3D(-0.8, 0, 0.6, 0, 1, 0, -0.6, 0, -0.8, 7.2, -0.36565608, 21.4)
+visibility_range_end = 60.0

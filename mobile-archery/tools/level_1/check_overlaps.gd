@@ -6,9 +6,12 @@ const LEVEL := "res://scenes/levels/world_1/level_1.tscn"
 const KINDS: Array[String] = ["Rocks", "Wood", "Trees", "Undergrowth"]
 const WATERS: Array[String] = ["River", "UpperRiver", "Gorge", "HighStream"]
 const CELL := 4.0
-## These may stand on the path, or have air below them.
+## These may stand on the path, have air below them, or be in the water.
 const ON_PATH_ALLOWED: Array[String] = ["ootbridge", "Cliff", "Wall", "Cave", "Torch"]
-const IN_AIR_ALLOWED: Array[String] = ["ootbridge", "Cave", "Fence", "Arch", "Props"]
+const IN_AIR_ALLOWED: Array[String] = ["ootbridge", "Cave", "Fence", "Arch", "Props", "MillWheel"]
+const IN_WATER_ALLOWED: Array[String] = ["ootbridge", "Rowboat", "MillWheel"]
+## Everything with this in its path belongs together, so its wood may touch its stone.
+const ONE_BUILDING := "Mill"
 const IN_AIR_FROM := 0.06
 
 
@@ -122,7 +125,7 @@ func _check(id: int) -> void:
 			_check_plant(id, base, [0.08], 0.0)
 	if not _is_any_in(ON_PATH_ALLOWED, item.path):
 		_check_path(id)
-	if (item.kind == "Trees" or item.kind == "Wood") and not item.path.contains("ootbridge"):
+	if (item.kind == "Trees" or item.kind == "Wood") and not _is_any_in(IN_WATER_ALLOWED, item.path):
 		for water in _waters:
 			var level := water.get_height(at.x, at.z)
 			if not is_nan(level) and level > base + 0.05:
@@ -143,7 +146,7 @@ func _check_wood(id: int) -> void:
 			continue
 		seen += 1
 		var around := _find_around(point, "Rocks", id)
-		if around != null:
+		if around != null and not (around.path.contains(ONE_BUILDING) and _items[id].path.contains(ONE_BUILDING)):
 			hidden += 1
 			rock = around
 	if rock != null:

@@ -4,6 +4,9 @@ extends ArrowSurface
 
 ## Everything below this node with a HullMesh can be hit, also when a TreePatch planted it.
 @export var solids: Node3D
+## Left out along with everything below them, because they have a surface of their own. Needed for things
+## that move, since this surface only knows where its solids were at the start.
+@export var except: Array[Node3D] = []
 ## Solids are looked up by the square they are in, so only those near the arrow are tested.
 @export_range(1.0, 50.0, 0.5, "or_greater", "suffix:m") var cell_size: float = 6.0
 
@@ -39,9 +42,11 @@ func rebuild() -> void:
 		return
 	var to_surface := global_transform.affine_inverse()
 	for solid: MeshInstance3D in solids.find_children("*", "MeshInstance3D", true, false):
+		if _is_left_out(solid):
+			continue
 		_add_solid(solid.mesh as HullMesh, to_surface * solid.global_transform)
 	for group: MultiMeshInstance3D in solids.find_children("*", "MultiMeshInstance3D", true, false):
-		if group.multimesh == null:
+		if group.multimesh == null or _is_left_out(group):
 			continue
 		for i in group.multimesh.instance_count:
 			_add_solid(
@@ -68,6 +73,13 @@ func add_physics_shapes(body: SurfaceBody) -> void:
 		if not shapes.has(mesh):
 			shapes[mesh] = mesh.create_trimesh_shape()
 		body.add_shape(shapes[mesh], _to_solids[i].affine_inverse())
+
+
+func _is_left_out(node: Node) -> bool:
+	for other in except:
+		if is_instance_valid(other) and (other == node or other.is_ancestor_of(node)):
+			return true
+	return false
 
 
 func _add_solid(mesh: HullMesh, solid: Transform3D) -> void:

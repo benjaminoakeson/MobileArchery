@@ -127,13 +127,13 @@ class Props(Wood):
                 out = Vector((math.cos(way), math.sin(way), 0)) * size * 0.46
                 self.box(foot + out + UP * size * height, (size * 0.10, size * 0.80, size * 0.12), SAWN, turn=way)
 
-    def sack(self, foot, size=1.0):
+    def sack(self, foot, size=1.0, color=BURLAP):
         foot = Vector(foot)
-        low = scaled(BURLAP, 0.8)
-        self.tube(foot, foot + UP * 0.20 * size, 0.20 * size, 0.25 * size, 9, low, BURLAP)
-        self.tube(foot + UP * 0.20 * size, foot + UP * 0.45 * size, 0.25 * size, 0.13 * size, 9, BURLAP)
+        low = scaled(color, 0.8)
+        self.tube(foot, foot + UP * 0.20 * size, 0.20 * size, 0.25 * size, 9, low, color)
+        self.tube(foot + UP * 0.20 * size, foot + UP * 0.45 * size, 0.25 * size, 0.13 * size, 9, color)
         self.tube(foot + UP * 0.45 * size, foot + UP * 0.50 * size, 0.07 * size, sides=7, color=ROPE)
-        self.tube(foot + UP * 0.50 * size, foot + UP * 0.60 * size, 0.06 * size, 0.13 * size, 7, BURLAP)
+        self.tube(foot + UP * 0.50 * size, foot + UP * 0.60 * size, 0.06 * size, 0.13 * size, 7, color)
 
     def wheel(self, middle, radius, axis=Vector((1, 0, 0))):
         middle = Vector(middle)
@@ -396,8 +396,8 @@ def sawhorse(p):
     p.pole((0.55, 0.75, 0.10), (1.35, 0.95, 0.10), 0.12, sides=9)
 
 
-def handcart(p):
-    """Stands on its wheels and a leg, with firewood on it. Its handles point to the front."""
+def cart(p):
+    """Stands on its wheels and a leg. Its handles point to the front. Returns the height of its floor."""
     axle = 0.50
     for x in (-1, 1):
         p.wheel((x * 0.70, 0.18, axle), 0.52)
@@ -410,10 +410,16 @@ def handcart(p):
     for i in range(6):
         p.plank((0, -0.55 + i * 0.29, axle + 0.24), (0.27, 1.02, 0.04), Matrix.Rotation(math.pi / 2, 3, "Z"), scaled(WEATHERED, p.rng.uniform(0.8, 1.0)))
     p.plank((0, 1.02, axle + 0.44), (0.035, 1.04, 0.24), Matrix.Rotation(math.pi / 2, 3, "Z"), scaled(WEATHERED, 0.85))
+    return axle + 0.26
+
+
+def handcart(p):
+    """A cart with firewood on it."""
+    floor = cart(p)
     for row, count in enumerate((4, 3)):
         for i in range(count):
             x = (i - (count - 1) / 2) * 0.235
-            p.pole((x, -0.42 + p.rng.uniform(-0.06, 0.06), axle + 0.375 + row * 0.20), (x, 0.88 + p.rng.uniform(-0.06, 0.06), axle + 0.375 + row * 0.20), 0.108, sides=8)
+            p.pole((x, -0.42 + p.rng.uniform(-0.06, 0.06), floor + 0.115 + row * 0.20), (x, 0.88 + p.rng.uniform(-0.06, 0.06), floor + 0.115 + row * 0.20), 0.108, sides=8)
 
 
 def lantern_post(p):
@@ -496,28 +502,41 @@ def fire_ring(rock):
 PROPS = {f.__name__: f for f in (tent, pavilion, campfire, bow_rack, straw_dummy, hunting_stand, camp_supplies, chopping_block, log_stack, sawhorse, handcart, lantern_post, toll_box, signpost)}
 STONE = {f.__name__: f for f in (milestone, fire_ring)}
 
-if __name__ == "__main__":
+
+def make(things, stones, file, finish=None):
+    """Builds and exports what is asked for after the --, or everything, and saves that as a Blender file.
+    finish may change a thing before it is exported."""
     arguments = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.context.preferences.filepaths.save_version = 0
     OUTPUT.mkdir(exist_ok=True)
-    rocks.ROCKS.update(STONE)
-    rocks.SMALLER_SQUARES.update({"milestone": 0.35, "fire": 0.35})
-    for column, chosen in enumerate(arguments or [*PROPS, *STONE]):
+    rocks.ROCKS.update(stones)
+    rocks.SMALLER_SQUARES.update({name.split("_")[0]: 0.35 for name in stones})
+    for column, chosen in enumerate(arguments or [*things, *stones]):
         inward = 0
-        if chosen in STONE:
+        if chosen in stones:
             thing, block_count, triangles = rocks.build(chosen)
         else:
             pieces = Props(chosen)
-            PROPS[chosen](pieces)
+            things[chosen](pieces)
             thing, block_count, triangles, inward = build(chosen, pieces)
-        if chosen == "milestone":
-            # Darker around the crown, or it doesn't show from the road.
-            for point, color in zip(thing.data.vertices, thing.data.color_attributes["Color"].data):
-                if point.co.y > -0.1249:
-                    color.color = (*(c * 0.72 for c in color.color[:3]), color.color[3])
+        if finish:
+            finish(chosen, thing)
         rocks.export(thing, OUTPUT / f"{chosen}.glb")
         print("PROP", chosen, "BLOCKS", block_count, "TRIANGLES", triangles, "FACING INWARD", inward)
         thing.location = (column * 5, 0, 0)
     if not arguments:
-        bpy.ops.wm.save_as_mainfile(filepath=str(HERE / "props.blend"), compress=True)
+        bpy.ops.wm.save_as_mainfile(filepath=str(HERE / file), compress=True)
+
+
+def darken_crown(name, thing):
+    """Darker around the crown of the milestone, or it doesn't show from the road."""
+    if name != "milestone":
+        return
+    for point, color in zip(thing.data.vertices, thing.data.color_attributes["Color"].data):
+        if point.co.y > -0.1249:
+            color.color = (*(c * 0.72 for c in color.color[:3]), color.color[3])
+
+
+if __name__ == "__main__":
+    make(PROPS, STONE, "props.blend", darken_crown)

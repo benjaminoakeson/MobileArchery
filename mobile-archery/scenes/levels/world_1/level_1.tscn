@@ -67,6 +67,9 @@
 [ext_resource type="PackedScene" uid="uid://c1nl58vqmbk1j" path="res://models/rocks/stones_1.glb" id="n19"]
 [ext_resource type="PackedScene" uid="uid://gaphvx3jweqd" path="res://models/rocks/stones_2.glb" id="n20"]
 [ext_resource type="Script" uid="uid://133auelnf7eo" path="res://scripts/surfaces/hull_surface.gd" id="n21"]
+[ext_resource type="PackedScene" path="res://scenes/levels/world_1/level_1_river_props.tscn" id="river_props"]
+[ext_resource type="PackedScene" path="res://scenes/mill_wheel.tscn" id="mill_wheel"]
+[ext_resource type="PackedScene" path="res://models/props/mill_base.glb" id="mill_base"]
 [ext_resource type="Resource" path="res://resources/rock_surface.tres" id="n22"]
 [ext_resource type="PackedScene" uid="uid://ct5j3jv1h7hvk" path="res://models/plants/footbridge.glb" id="n23"]
 [ext_resource type="PackedScene" uid="uid://etdov84smgy3" path="res://models/plants/log_1.glb" id="n24"]
@@ -921,6 +924,12 @@ visibility_range_end = 60.0
 transform = Transform3D(0.81697, 0.0, 0.57668, 0.0, 1.0, 0.0, -0.57668, 0.0, 0.81697, -42.6, 0.1359, -44.9)
 visibility_range_end = 60.0
 
+[node name="RiverProps" type="Node3D" parent="Rocks"]
+
+[node name="MillBase" parent="Rocks/RiverProps" instance=ExtResource("mill_base")]
+transform = Transform3D(0.0, 0.0, -1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 0.0, 24.0, 0.001, -84.2)
+visibility_range_end = 55.0
+
 [node name="OuterRocks" type="Node3D" parent="Rocks" unique_id=751138718 node_paths=PackedStringArray("ground", "spots")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -48)
 script = ExtResource("n15")
@@ -1050,9 +1059,10 @@ max_slope = 18.0
 spots = NodePath("../../Spots")
 tile_size = 75.0
 
-[node name="Surface" type="Node3D" parent="Wood" unique_id=122346042 node_paths=PackedStringArray("solids")]
+[node name="Surface" type="Node3D" parent="Wood" unique_id=122346042 node_paths=PackedStringArray("solids", "except")]
 script = ExtResource("n21")
 solids = NodePath("..")
+except = [NodePath("../MillWheel")]
 data = ExtResource("n27")
 
 [node name="Body" type="StaticBody3D" parent="Wood/Surface" unique_id=1856466359 node_paths=PackedStringArray("surface")]
@@ -1075,6 +1085,12 @@ offset = -2.7
 ground = NodePath("../../Ground")
 
 [node name="ForestProps" parent="Wood" instance=ExtResource("forest_props")]
+
+[node name="RiverProps" parent="Wood" instance=ExtResource("river_props")]
+
+[node name="MillWheel" parent="Wood" node_paths=PackedStringArray("clock") instance=ExtResource("mill_wheel")]
+transform = Transform3D(0.0, 0.0, -1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 0.0, 21.58, 1.4, -84.2)
+clock = NodePath("../../SimulationClock")
 
 [node name="Torches" type="Node3D" parent="Wood" unique_id=561697407]
 
@@ -1539,7 +1555,7 @@ view_distance = 40.0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -24)
 script = ExtResource("n15")
 trees = Array[PackedScene]([ExtResource("n45")])
-count = 160
+count = 159
 layout_seed = 27
 size = Vector2(150, 150)
 spacing = 1.1
