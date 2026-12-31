@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://c7tm4rkers3o1"]
+
+[ext_resource type="Script" path="res://scripts/level/target_marker.gd" id="1_marker"]
+[ext_resource type="PackedScene" uid="uid://b6sp3c1altgt2" path="res://scenes/special_target.tscn" id="2_special"]
+[ext_resource type="PackedScene" uid="uid://bco0k77qjvwxi" path="res://scenes/main_target.tscn" id="3_main"]
+
+[node name="TargetMarker" type="Marker3D"]
+script = ExtResource("1_marker")
+kinds = Array[PackedScene]([ExtResource("2_special"), ExtResource("3_main")])

@@ -3,7 +3,7 @@ class_name ShootingSpots
 extends Node3D
 ## The places in a level to shoot from: every ShootingSpot below this node. Picking one moves the
 ## player and the target there. In the editor, moving the picked spot takes them along, and every shot
-## shows as a line with its length.
+## shows as a line with its length, green for extra targets. Those only hang at the picked spot.
 ##
 ## Only a change moves them, so they can still be placed by hand after that.
 
@@ -14,6 +14,7 @@ const NO_SPOT := "Placed by hand"
 ## Waits this long after the last change in the editor before plants move, in seconds.
 const SETTLE_TIME := 0.4
 const LINE_COLOR := Color(1.0, 0.75, 0.1)
+const EXTRA_LINE_COLOR := Color(0.35, 1.0, 0.4)
 ## Lengths further away than this from the editor's view are hidden, in meters.
 const LABEL_RANGE := 120.0
 
@@ -32,6 +33,9 @@ const LABEL_RANGE := 120.0
 @export_range(0.0, 3.0, 0.01, "suffix:m") var player_height: float = 1.0
 
 var _shown: Array[Vector3] = []
+## The same for every extra target, and which kinds they are.
+var _shown_extra: Array[Vector3] = []
+var _shown_kinds: PackedStringArray = []
 var _settle_left: float = 0.0
 var _lines: MeshInstance3D
 ## The length of each line, in the order of the spots.
@@ -40,13 +44,17 @@ var _labels: Array[Label3D] = []
 
 func _ready() -> void:
 	set_process(Engine.is_editor_hint())
+	_show_extra_targets()
 	if Engine.is_editor_hint():
 		_shown = _get_points()
+		_shown_extra = _get_extra_points()
+		_shown_kinds = _get_extra_kinds()
 		_draw_lines()
 
 
 ## Only in the editor: follows changes to the spots and the ground.
 func _process(delta: float) -> void:
+	_follow_extra_targets()
 	var points := _get_points()
 	if points != _shown:
 		var index := get_spots().find(_find_spot(spot))
@@ -83,7 +91,10 @@ func get_spots() -> Array[ShootingSpot]:
 
 ## Moves the player and the target to the picked spot, facing each other.
 func apply() -> void:
-	if spot == NO_SPOT or not is_inside_tree():
+	if not is_inside_tree():
+		return
+	_show_extra_targets()
+	if spot == NO_SPOT:
 		return
 	var place := _find_spot(spot)
 	if place == null:
@@ -124,6 +135,43 @@ func _get_points() -> Array[Vector3]:
 	return points
 
 
+## The feet and the target for every extra target.
+func _get_extra_points() -> Array[Vector3]:
+	var points: Array[Vector3] = []
+	for place in get_spots():
+		for marker in place.get_target_markers():
+			points.append(place.get_stand_point(ground))
+			points.append(marker.global_position)
+	return points
+
+
+func _get_extra_kinds() -> PackedStringArray:
+	var kinds := PackedStringArray()
+	for place in get_spots():
+		for marker in place.get_target_markers():
+			kinds.append(marker.kind)
+	return kinds
+
+
+## Only the picked spot has its extra targets.
+func _show_extra_targets() -> void:
+	var picked := _find_spot(spot)
+	for place in get_spots():
+		place.set_extra_targets_shown(place == picked, ground)
+
+
+## Only in the editor. Leaves lanes_changed alone, because extra targets have no lane.
+func _follow_extra_targets() -> void:
+	var points := _get_extra_points()
+	var kinds := _get_extra_kinds()
+	if points == _shown_extra and kinds == _shown_kinds:
+		return
+	_shown_extra = points
+	_shown_kinds = kinds
+	_show_extra_targets()
+	_draw_lines()
+
+
 func _draw_lines() -> void:
 	if _lines == null:
 		_lines = MeshInstance3D.new()
@@ -131,7 +179,7 @@ func _draw_lines() -> void:
 		_lines.top_level = true
 		var material := StandardMaterial3D.new()
 		material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-		material.albedo_color = LINE_COLOR
+		material.vertex_color_use_as_albedo = true
 		material.no_depth_test = true
 		# Also in front of water and other transparent things.
 		material.render_priority = Material.RENDER_PRIORITY_MAX - 2
@@ -141,32 +189,35 @@ func _draw_lines() -> void:
 	var mesh := _lines.mesh as ImmediateMesh
 	mesh.clear_surfaces()
 	_draw_lengths()
-	if _shown.is_empty():
+	var ends := _shown + _shown_extra
+	if ends.is_empty():
 		return
 	mesh.surface_begin(Mesh.PRIMITIVE_LINES)
-	for i in range(0, _shown.size(), 2):
-		var eyes := _shown[i] + Vector3.UP * player_height
-		for point: Vector3 in [_shown[i], eyes, eyes, _shown[i + 1]]:
+	for i in range(0, ends.size(), 2):
+		var eyes := ends[i] + Vector3.UP * player_height
+		mesh.surface_set_color(LINE_COLOR if i < _shown.size() else EXTRA_LINE_COLOR)
+		for point: Vector3 in [ends[i], eyes, eyes, ends[i + 1]]:
 			mesh.surface_add_vertex(point)
 	mesh.surface_end()
 
 
 ## Writes on every line how far it is from the player's eyes to the middle of the target.
 func _draw_lengths() -> void:
-	while _labels.size() * 2 > _shown.size():
+	var ends := _shown + _shown_extra
+	while _labels.size() * 2 > ends.size():
 		_labels.pop_back().queue_free()
-	while _labels.size() * 2 < _shown.size():
+	while _labels.size() * 2 < ends.size():
 		_labels.append(_create_label())
 	for i in _labels.size():
-		var eyes := _shown[i * 2] + Vector3.UP * player_height
-		var goal := _shown[i * 2 + 1]
+		var eyes := ends[i * 2] + Vector3.UP * player_height
+		var goal := ends[i * 2 + 1]
+		_labels[i].modulate = LINE_COLOR if i * 2 < _shown.size() else EXTRA_LINE_COLOR
 		_labels[i].text = "%.1f m" % eyes.distance_to(goal)
 		_labels[i].global_position = eyes.lerp(goal, 0.5)
 
 
 func _create_label() -> Label3D:
 	var label := Label3D.new()
-	label.modulate = LINE_COLOR
 	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	label.no_depth_test = true
 	label.outline_render_priority = Material.RENDER_PRIORITY_MAX - 1

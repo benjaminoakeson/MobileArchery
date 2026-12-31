@@ -11,11 +11,10 @@ func _initialize() -> void:
 	root.add_child(level)
 	await process_frame
 	await process_frame
-	var target := level.get_node("MainTarget")
 	var ground: MeshInstance3D = level.get_node("Ground")
 	var surfaces: Array[ArrowSurface] = []
 	for surface in ArrowSurface.active:
-		if not target.is_ancestor_of(surface):
+		if surface.target == null:
 			surfaces.append(surface)
 	var blocked := 0
 	var spots := (level.get_node("Spots") as ShootingSpots).get_spots()

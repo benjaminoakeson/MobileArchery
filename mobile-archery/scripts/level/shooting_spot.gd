@@ -3,6 +3,8 @@ class_name ShootingSpot
 extends Node3D
 ## A place in a level to shoot from, and where the target hangs for it. Place it as a child of
 ## ShootingSpots, which does the rest. In the editor, a line shows the way from the player to the target.
+##
+## Every TargetMarker below it hangs an extra target there, such as a special one.
 
 ## Where the middle of the target goes. The target always turns to the player.
 @export var target_point: Node3D
@@ -28,8 +30,30 @@ func get_target_point() -> Vector3:
 	return target_point.global_position if is_instance_valid(target_point) else global_position
 
 
-## The start and end of the way from the player to the target, seen from above. It goes on for a bit at
-## both ends, to leave room for the cameras.
+## The markers below this spot that have a target.
+func get_target_markers() -> Array[TargetMarker]:
+	var markers: Array[TargetMarker] = []
+	for child in get_children():
+		var marker := child as TargetMarker
+		if marker != null and marker.has_target():
+			markers.append(marker)
+	return markers
+
+
+## Hangs the extra targets of this spot, or takes them away.
+func set_extra_targets_shown(is_shown: bool, ground: MeshInstance3D) -> void:
+	for child in get_children():
+		var marker := child as TargetMarker
+		if marker == null:
+			continue
+		if is_shown:
+			marker.show_target(get_stand_point(ground))
+		else:
+			marker.hide_target()
+
+
+## The start and end of the way from the player to the main target, seen from above. It goes on for a bit
+## at both ends, to leave room for the cameras. Extra targets have none, so that plants can hide them.
 func get_lane(room_behind: float) -> PackedVector2Array:
 	var from := Vector2(global_position.x, global_position.z)
 	var target := get_target_point()
