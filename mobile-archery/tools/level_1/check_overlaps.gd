@@ -10,8 +10,8 @@ const CELL := 4.0
 const ON_PATH_ALLOWED: Array[String] = ["ootbridge", "Cliff", "Wall", "Cave", "Torch"]
 const IN_AIR_ALLOWED: Array[String] = ["ootbridge", "Cave", "Fence", "Arch", "Props", "MillWheel"]
 const IN_WATER_ALLOWED: Array[String] = ["ootbridge", "Rowboat", "MillWheel"]
-## Everything with this in its path belongs together, so its wood may touch its stone.
-const ONE_BUILDING := "Mill"
+## Everything with the same one of these in its path belongs together, so its wood may touch its stone.
+const BUILDINGS: Array[String] = ["Mill", "Shrine"]
 const IN_AIR_FROM := 0.06
 
 
@@ -146,7 +146,7 @@ func _check_wood(id: int) -> void:
 			continue
 		seen += 1
 		var around := _find_around(point, "Rocks", id)
-		if around != null and not (around.path.contains(ONE_BUILDING) and _items[id].path.contains(ONE_BUILDING)):
+		if around != null and not _is_same_building(around.path, _items[id].path):
 			hidden += 1
 			rock = around
 	if rock != null:
@@ -195,6 +195,13 @@ func _check_air(id: int) -> void:
 				worst = gap
 	if worst > IN_AIR_FROM:
 		_note("in the air", id, "%.2f m" % worst)
+
+
+func _is_same_building(one: String, other: String) -> bool:
+	for building in BUILDINGS:
+		if one.contains(building) and other.contains(building):
+			return true
+	return false
 
 
 func _is_any_in(parts: Array[String], path: String) -> bool:

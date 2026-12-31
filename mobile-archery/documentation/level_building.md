@@ -62,9 +62,9 @@ Cliffs face +Z and reach 2.5 m into the ground. Place them side by side in front
 Moving the path moves the plants and the fence, but not the trail painted on the ground. Paint dirt all along it, also over bare rock: that's what keeps trees and stones off the trail.
 
 ## Props
-Tents, carts, lanterns, signs and other things people left are in `models/props`, made by `models/source/props.py` and, for the River set, `river_props.py`. They are placed in `scenes/levels/world_1/level_1_forest_props.tscn` and `level_1_river_props.tscn`, one group per place.
+Tents, carts, lanterns, signs and other things people left are in `models/props`, made by `models/source/props.py` and, for the River and Highlands sets, `river_props.py` and `highland_props.py`. They are placed in `scenes/levels/world_1/level_1_forest_props.tscn`, `level_1_river_props.tscn` and `level_1_highland_props.tscn`, one group per place.
 
-- **Wood, cloth, straw and metal** go below `Wood`, where arrows stick in them. **Stone** goes below `Rocks` (`Rocks/ForestProps`, `Rocks/RiverProps`), where arrows glance off or break.
+- **Wood, cloth, straw and metal** go below `Wood`, where arrows stick in them. **Stone** goes below `Rocks` (`Rocks/ForestProps`, `Rocks/RiverProps`, `Rocks/HighlandProps`), where arrows glance off or break.
 - Plants keep out of props by themselves. Then lower the `Count` of the patches, as `run.sh planting compare` says, or new plants show up elsewhere.
 - **Keep the way of curved shots free too.** The bow that bends the most swings out to the side by 0.0085 x distance², halfway to the target: 2.7 m at ForestTrail, 7.7 m at Glade.
 - **Look at them from the player's spot,** and from the replay camera, which looks back past the player. Boulders and trees easily hide them.

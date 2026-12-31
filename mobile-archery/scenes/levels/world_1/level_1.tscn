@@ -102,6 +102,10 @@
 [ext_resource type="Texture2D" uid="uid://gvb4s8uf8p1u" path="res://textures/dirt/DirtTexture.png" id="n51"]
 [ext_resource type="PackedScene" uid="uid://c4oppjxvkkwy6" path="res://models/plants/reeds_1.glb" id="n52"]
 [ext_resource type="Script" uid="uid://cwm6lnanqj41b" path="res://scripts/arrow/arrow_debris.gd" id="n53"]
+[ext_resource type="PackedScene" path="res://scenes/levels/world_1/level_1_highland_props.tscn" id="highland_props"]
+[ext_resource type="PackedScene" path="res://models/props/archer_1.glb" id="archer_1"]
+[ext_resource type="PackedScene" path="res://models/props/archer_2.glb" id="archer_2"]
+[ext_resource type="PackedScene" path="res://models/props/shrine.glb" id="shrine"]
 [ext_resource type="PackedScene" path="res://scenes/arrow_front.tscn" id="n54"]
 [ext_resource type="PackedScene" path="res://scenes/arrow_back.tscn" id="n55"]
 [ext_resource type="PackedScene" path="res://scenes/arrow_dropped.tscn" id="n56"]
@@ -930,6 +934,20 @@ visibility_range_end = 60.0
 transform = Transform3D(0.0, 0.0, -1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 0.0, 24.0, 0.001, -84.2)
 visibility_range_end = 55.0
 
+[node name="HighlandProps" type="Node3D" parent="Rocks"]
+
+[node name="Archer1" parent="Rocks/HighlandProps" instance=ExtResource("archer_1")]
+transform = Transform3D(0.05349, 0.0, 0.99857, 0.0, 1.0, 0.0, -0.99857, 0.0, 0.05349, -6.4, 18.41888, -138.39999)
+visibility_range_end = 90.0
+
+[node name="Archer2" parent="Rocks/HighlandProps" instance=ExtResource("archer_2")]
+transform = Transform3D(-0.07568, 0.0, 0.99713, 0.0, 1.0, 0.0, -0.99713, 0.0, -0.07568, -6.4, 18.4903, -129.8)
+visibility_range_end = 90.0
+
+[node name="Shrine" parent="Rocks/HighlandProps" instance=ExtResource("shrine")]
+transform = Transform3D(0.78211, 0.0, -0.62314, 0.0, 1.0, 0.0, 0.62314, 0.0, 0.78211, 16.3, 18.48288, -177.3)
+visibility_range_end = 60.0
+
 [node name="OuterRocks" type="Node3D" parent="Rocks" unique_id=751138718 node_paths=PackedStringArray("ground", "spots")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -48)
 script = ExtResource("n15")
@@ -1091,6 +1109,8 @@ ground = NodePath("../../Ground")
 [node name="MillWheel" parent="Wood" node_paths=PackedStringArray("clock") instance=ExtResource("mill_wheel")]
 transform = Transform3D(0.0, 0.0, -1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 0.0, 21.58, 1.4, -84.2)
 clock = NodePath("../../SimulationClock")
+
+[node name="HighlandProps" parent="Wood" instance=ExtResource("highland_props")]
 
 [node name="Torches" type="Node3D" parent="Wood" unique_id=561697407]
 
@@ -1761,7 +1781,7 @@ view_distance = 90.0
 [node name="FlowerBushes" type="Node3D" parent="Undergrowth/TrailPlants" unique_id=1278769140 node_paths=PackedStringArray("path", "ground", "avoid", "spots")]
 script = ExtResource("n15")
 trees = Array[PackedScene]([ExtResource("n41")])
-count = 30
+count = 29
 layout_seed = 64
 size = Vector2(10, 10)
 path = NodePath("../../../Trail")
@@ -1946,7 +1966,7 @@ view_distance = 70.0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -166)
 script = ExtResource("n15")
 trees = Array[PackedScene]([ExtResource("n37"), ExtResource("n42"), ExtResource("n39")])
-count = 207
+count = 206
 layout_seed = 71
 size = Vector2(56, 44)
 spacing = 1.3

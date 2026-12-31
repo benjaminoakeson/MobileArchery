@@ -1,0 +1,67 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://models/props/watchtower.glb" id="1_6jwhw"]
+[ext_resource type="PackedScene" path="res://models/props/fire_basket.glb" id="2_adpdr"]
+[ext_resource type="Shader" path="res://shaders/flame.gdshader" id="3_rm5kn"]
+[ext_resource type="Shader" path="res://shaders/smoke.gdshader" id="4_g4x7w"]
+[ext_resource type="PackedScene" path="res://models/props/lantern_post.glb" id="5_btaji"]
+[ext_resource type="PackedScene" path="res://models/props/shrine_gifts.glb" id="6_odwhq"]
+[ext_resource type="PackedScene" path="res://models/props/bench.glb" id="7_gaswj"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lnuwk"]
+shader = ExtResource("3_rm5kn")
+
+[sub_resource type="QuadMesh" id="QuadMesh_jdhr7"]
+material = SubResource("ShaderMaterial_lnuwk")
+size = Vector2(0.55, 0.85)
+center_offset = Vector3(0, 0.425, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_eknun"]
+shader = ExtResource("4_g4x7w")
+
+[sub_resource type="QuadMesh" id="QuadMesh_6ap2p"]
+material = SubResource("ShaderMaterial_eknun")
+size = Vector2(1.5, 4)
+center_offset = Vector3(0, 2, 0)
+
+[node name="HighlandProps" type="Node3D" unique_id=1687703996]
+
+[node name="Lookout" type="Node3D" parent="." unique_id=90422695]
+
+[node name="Watchtower" parent="Lookout" unique_id=1996524411 instance=ExtResource("1_6jwhw")]
+transform = Transform3D(0.1775268, 0, -0.984116, 0, 1, 0, 0.984116, 0, 0.1775268, 55.5, 9.301076, 0.8)
+visibility_range_end = 120.0
+
+[node name="FireBasket" parent="Lookout" unique_id=1988309397 instance=ExtResource("2_adpdr")]
+transform = Transform3D(0.1586781, 0, -0.9873304, 0, 1, 0, 0.9873304, 0, 0.1586781, 51.2, 9.412176, 2.2)
+visibility_range_end = 60.0
+
+[node name="Fire" type="Node3D" parent="Lookout" unique_id=1234987854]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 51.2, 10.612176, 2.2)
+
+[node name="Flame" type="MeshInstance3D" parent="Lookout/Fire" unique_id=768631719]
+cast_shadow = 0
+visibility_range_end = 60.0
+mesh = SubResource("QuadMesh_jdhr7")
+
+[node name="Smoke" type="MeshInstance3D" parent="Lookout/Fire" unique_id=145166196]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+cast_shadow = 0
+visibility_range_end = 60.0
+mesh = SubResource("QuadMesh_6ap2p")
+
+[node name="NorthBridge" type="Node3D" parent="." unique_id=1731044997]
+
+[node name="LanternPost" parent="NorthBridge" unique_id=1307914991 instance=ExtResource("5_btaji")]
+transform = Transform3D(-0.9566739, 0, -0.29116163, 0, 1, 0, 0.29116163, 0, -0.9566739, 21.4, 18.92199, -135.4)
+visibility_range_end = 60.0
+
+[node name="HighFalls" type="Node3D" parent="." unique_id=238996813]
+
+[node name="ShrineGifts" parent="HighFalls" unique_id=628813068 instance=ExtResource("6_odwhq")]
+transform = Transform3D(0.782108, 0, -0.62314296, 0, 1, 0, 0.62314296, 0, 0.782108, 16.3, 18.48288, -177.3)
+visibility_range_end = 50.0
+
+[node name="Bench" parent="HighFalls" unique_id=2071142515 instance=ExtResource("7_gaswj")]
+transform = Transform3D(-0.9349935, -0.06150258, 0.34929144, -0.053393643, 0.9980345, 0.03280636, -0.3506226, 0.012023787, -0.93643963, 2.2, 18.494398, -157.2)
+visibility_range_end = 60.0
