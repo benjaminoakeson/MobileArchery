@@ -21,15 +21,24 @@ uniform vec4 center_mark_color : source_color = vec4(0.2, 0.12, 0.02, 1.0);
 /** Mark radius as a fraction of the target radius. */
 uniform float center_mark_radius : hint_range(0.0, 0.1, 0.001) = 0.012;
 
+group_uniforms outline;
+/** Outline around the face, as a fraction of the target radius. It also covers the side. 0 is no outline. */
+uniform float outline_width : hint_range(0.0, 0.3, 0.001) = 0.0;
+uniform vec3 outline_color : source_color = vec3(1.0, 0.76, 0.16);
+/** How much of its color the outline shows without any light. */
+uniform float outline_glow : hint_range(0.0, 1.0, 0.01) = 0.0;
+
 group_uniforms surface;
 uniform vec3 side_color : source_color = vec3(0.93, 0.94, 0.96);
 uniform float roughness : hint_range(0.0, 1.0, 0.01) = 0.7;
 uniform float specular : hint_range(0.0, 1.0, 0.01) = 0.3;
 
 varying float is_face;
+varying float is_back;
 
 void vertex() {
 	is_face = step(0.01, NORMAL.y);
+	is_back = step(NORMAL.y, -0.99);
 }
 
 // How much of a pixel lies beyond an edge, from the signed distance to that edge.
@@ -54,7 +63,12 @@ void fragment() {
 	float mark = 1.0 - coverage(radius - center_mark_radius, pixel);
 	color = mix(color, center_mark_color.rgb, mark * center_mark_color.a);
 
-	ALBEDO = mix(side_color, color, is_face);
+	// On the face it is a band at the rim, and the side is all outline.
+	float outline = mix(1.0 - is_back, coverage(radius - (1.0 - outline_width), pixel), is_face);
+	outline *= step(0.0001, outline_width);
+
+	ALBEDO = mix(mix(side_color, color, is_face), outline_color, outline);
+	EMISSION = outline_color * outline * outline_glow;
 	ROUGHNESS = roughness;
 	SPECULAR = specular;
 }
