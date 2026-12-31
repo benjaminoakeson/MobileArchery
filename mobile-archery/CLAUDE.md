@@ -31,7 +31,8 @@ Main reference: the archery minigame in Wii Sports Resort. A stationary player s
 
 ## Scoring
 - Like Wii Sports Resort: a target has 10 equally wide concentric colored zones, worth 10 points in the center down to 1 in the outermost, which includes the rounded rim. Not hitting a target is a "miss".
-- Score comes from the simulated hit point's distance to the target center. Zone sizes, colors and points are exported data.
+- The **special target** (`scenes/special_target.tscn`) is half the size of the main one, in shades of green, with only 3 zones worth 25, 20 and 15. It is only in the test arena so far.
+- Score comes from the simulated hit point's distance to the target center. Zone sizes, colors and points are exported data. The number of zones is set twice, as `ring_points` on the `Target` and as `ring_count` in its material.
 - **Tricks** multiply the points of a hit, and with that also its gold, gems and XP. A ricochet gives ×3, and every further bounce adds 2 (×5, ×7). Spin gives ×2, but only if the curve moved the arrow sideways by at least the width of the target, so that it would have missed without it. A shot that does both gets both.
 - `TrickRules` turns an arrow that landed into a `ShotScore`. The numbers are in `resources/tricks/`.
 

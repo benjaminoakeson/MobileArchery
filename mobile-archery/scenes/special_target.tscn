@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://b6sp3c1altgt2"]
+
+[ext_resource type="PackedScene" uid="uid://bco0k77qjvwxi" path="res://scenes/main_target.tscn" id="1_base"]
+[ext_resource type="Material" uid="uid://c4gsp3ta1rn6m" path="res://materials/special_target.tres" id="2_rings"]
+[ext_resource type="Script" uid="uid://cliidahu0xufe" path="res://scripts/rounded_disc_mesh.gd" id="3_disc"]
+[ext_resource type="Resource" uid="uid://d1sp3ctgsrf4a" path="res://resources/special_target_surface.tres" id="4_data"]
+
+[sub_resource type="PrimitiveMesh" id="RoundedDiscMesh_face"]
+script = ExtResource("3_disc")
+radius = 0.305
+thickness = 0.075
+edge_radius = 0.025
+
+[node name="SpecialTarget" instance=ExtResource("1_base")]
+ring_points = PackedInt32Array(25, 20, 15)
+
+[node name="Face" parent="." index="0"]
+material_override = ExtResource("2_rings")
+mesh = SubResource("RoundedDiscMesh_face")
+
+[node name="Surface" parent="Face" index="0"]
+shape = SubResource("RoundedDiscMesh_face")
+data = ExtResource("4_data")
