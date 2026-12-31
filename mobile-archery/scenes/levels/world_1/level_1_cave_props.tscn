@@ -1,0 +1,148 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://models/props/log_stack.glb" id="1_1eb8r"]
+[ext_resource type="PackedScene" path="res://models/props/horse_rail.glb" id="2_k8i8x"]
+[ext_resource type="Shader" path="res://shaders/flame.gdshader" id="3_cintl"]
+[ext_resource type="PackedScene" path="res://models/props/cave_stores.glb" id="4_briw7"]
+[ext_resource type="PackedScene" path="res://models/props/cave_camp.glb" id="5_08j4l"]
+[ext_resource type="PackedScene" path="res://models/props/wall_drawings.glb" id="6_6qe12"]
+[ext_resource type="PackedScene" path="res://models/props/basin_flowers.glb" id="7_hgs1j"]
+[ext_resource type="Shader" path="res://shaders/smoke.gdshader" id="8_xyxhy"]
+[ext_resource type="PackedScene" path="res://models/props/signal_fire.glb" id="9_qicr6"]
+[ext_resource type="PackedScene" path="res://models/props/chopping_block.glb" id="10_wtw1d"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_d7kic"]
+shader = ExtResource("3_cintl")
+
+[sub_resource type="QuadMesh" id="QuadMesh_5rbcq"]
+material = SubResource("ShaderMaterial_d7kic")
+size = Vector2(0.62, 1)
+center_offset = Vector3(0, 0.5, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_g5nr2"]
+shader = ExtResource("3_cintl")
+
+[sub_resource type="QuadMesh" id="QuadMesh_uhha1"]
+material = SubResource("ShaderMaterial_g5nr2")
+size = Vector2(0.62, 1)
+center_offset = Vector3(0, 0.5, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7v6p0"]
+shader = ExtResource("3_cintl")
+
+[sub_resource type="QuadMesh" id="QuadMesh_54nlw"]
+material = SubResource("ShaderMaterial_7v6p0")
+size = Vector2(0.6, 0.75)
+center_offset = Vector3(0, 0.375, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pmdgq"]
+shader = ExtResource("8_xyxhy")
+
+[sub_resource type="QuadMesh" id="QuadMesh_6n6ly"]
+material = SubResource("ShaderMaterial_pmdgq")
+size = Vector2(1.1, 3.2)
+center_offset = Vector3(0, 1.6, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_p58pa"]
+shader = ExtResource("3_cintl")
+shader_parameter/brightness = 1.0
+shader_parameter/cover = 1.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_c32od"]
+material = SubResource("ShaderMaterial_p58pa")
+size = Vector2(1, 1.6)
+center_offset = Vector3(0, 0.8, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7d5js"]
+shader = ExtResource("8_xyxhy")
+shader_parameter/color = Color(0.45, 0.47, 0.52, 1)
+shader_parameter/opacity = 0.75
+
+[sub_resource type="QuadMesh" id="QuadMesh_8bouo"]
+material = SubResource("ShaderMaterial_7d5js")
+size = Vector2(2.2, 6)
+center_offset = Vector3(0, 3, 0)
+
+[node name="CaveProps" type="Node3D" unique_id=1538915784]
+
+[node name="CaveEntrance" type="Node3D" parent="." unique_id=588982005]
+
+[node name="Firewood" parent="CaveEntrance" unique_id=1498579788 instance=ExtResource("1_1eb8r")]
+transform = Transform3D(0.99318516, 0, -0.116547234, 0, 1, 0, 0.116547234, 0, 0.99318516, -138.3, 19.495651, -83.6)
+visibility_range_end = 40.0
+
+[node name="HorseRail" parent="CaveEntrance" unique_id=1004256912 instance=ExtResource("2_k8i8x")]
+transform = Transform3D(-0.25405416, -0.04986723, -0.96590364, -0.19261038, 0.9812753, -1.8626451e-08, 0.9478174, 0.18604305, -0.25890204, -139, 16.673891, -52.8)
+visibility_range_end = 60.0
+
+[node name="BowlFire1" type="Node3D" parent="CaveEntrance" unique_id=1443551710]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -145.6, 21.5998, -77.6)
+
+[node name="Flame" type="MeshInstance3D" parent="CaveEntrance/BowlFire1" unique_id=1884151229]
+cast_shadow = 0
+visibility_range_end = 50.0
+mesh = SubResource("QuadMesh_5rbcq")
+
+[node name="BowlFire2" type="Node3D" parent="CaveEntrance" unique_id=327237566]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -138.2, 20.724697, -77.6)
+
+[node name="Flame" type="MeshInstance3D" parent="CaveEntrance/BowlFire2" unique_id=512027318]
+cast_shadow = 0
+visibility_range_end = 50.0
+mesh = SubResource("QuadMesh_uhha1")
+
+[node name="CaveChamber" type="Node3D" parent="." unique_id=217652398]
+
+[node name="Stores" parent="CaveChamber" unique_id=600565946 instance=ExtResource("4_briw7")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -147.4, 19.518175, -87)
+visibility_range_end = 36.0
+
+[node name="Camp" parent="CaveChamber" unique_id=315873285 instance=ExtResource("5_08j4l")]
+transform = Transform3D(0.93491024, 0, 0.3548843, 0, 1, 0, -0.3548843, 0, 0.93491024, -155.6, 19.628357, -115.7)
+visibility_range_end = 60.0
+
+[node name="Drawings" parent="CaveChamber" unique_id=1627338 instance=ExtResource("6_6qe12")]
+transform = Transform3D(0.50262046, 0, 0.8645072, 0, 1, 0, -0.8645072, 0, 0.50262046, -158.6, 21.4, -117.45)
+visibility_range_end = 60.0
+
+[node name="BasinFlowers" parent="CaveChamber" unique_id=1408727883 instance=ExtResource("7_hgs1j")]
+transform = Transform3D(0.99923193, 0, 0.03918557, 0, 1, 0, -0.03918557, 0, 0.99923193, -147.1, 19.61028, -111.6)
+visibility_range_end = 60.0
+
+[node name="CampFire" type="Node3D" parent="CaveChamber" unique_id=298891486]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -155.6, 19.708357, -115.7)
+
+[node name="Flame" type="MeshInstance3D" parent="CaveChamber/CampFire" unique_id=1881654827]
+cast_shadow = 0
+visibility_range_end = 60.0
+mesh = SubResource("QuadMesh_54nlw")
+
+[node name="Smoke" type="MeshInstance3D" parent="CaveChamber/CampFire" unique_id=1534445374]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+cast_shadow = 0
+visibility_range_end = 60.0
+mesh = SubResource("QuadMesh_6n6ly")
+
+[node name="Hillside" type="Node3D" parent="." unique_id=280834160]
+
+[node name="SignalFire" parent="Hillside" unique_id=1947423528 instance=ExtResource("9_qicr6")]
+transform = Transform3D(-0.91381156, 0, -0.40613848, 0, 1, 0, 0.40613848, 0, -0.91381156, -134.6, 39.520832, -103.6)
+visibility_range_end = 120.0
+
+[node name="ChoppingBlock" parent="Hillside" unique_id=1520837791 instance=ExtResource("10_wtw1d")]
+transform = Transform3D(-0.98763555, 0, -0.15676755, 0, 1, 0, 0.15676755, 0, -0.98763555, -147.3, 32.33, -117.5)
+visibility_range_end = 40.0
+
+[node name="Fire" type="Node3D" parent="Hillside" unique_id=933716186]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -134.6, 41.020832, -103.6)
+
+[node name="Flame" type="MeshInstance3D" parent="Hillside/Fire" unique_id=1215494362]
+cast_shadow = 0
+visibility_range_end = 120.0
+mesh = SubResource("QuadMesh_c32od")
+
+[node name="Smoke" type="MeshInstance3D" parent="Hillside/Fire" unique_id=1817309578]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0)
+cast_shadow = 0
+visibility_range_end = 120.0
+mesh = SubResource("QuadMesh_8bouo")

@@ -50,7 +50,7 @@ Each step depends on the ones before it. After changing one, redo or check those
 | 4. Waterfalls | `models/source/waterfall.py` | `Waterfall`, `HighWaterfall` |
 | 5. Cliffs, walls, cave, boulders | `models/source/rocks.py`, `cave.py` | `Rocks` |
 | 6. Bridges, fence, torches, logs | `models/source/wood.py` | `Wood` |
-| 6b. Props | `models/source/props.py`, `river_props.py`, `highland_props.py`, `cliff_props.py` | `ForestProps`, `RiverProps` and `HighlandProps` in `Wood` and `Rocks`, `Wood/CliffProps`, `Wood/MillWheel` |
+| 6b. Props | `models/source/props.py`, `river_props.py`, `highland_props.py`, `cliff_props.py`, `cave_props.py` | `ForestProps`, `RiverProps`, `HighlandProps` and `CaveProps` in `Wood` and `Rocks`, `Wood/CliffProps`, `Wood/MillWheel` |
 | 7. Trees, then undergrowth | `TreePatch` nodes | `Trees`, `Undergrowth` |
 | 8. Shooting spots | `scenes/shooting_spot.tscn` | `Spots` |
 | 9. Checks | see below | |
@@ -145,7 +145,7 @@ Then do the rest by hand:
 - Compare the draw calls printed there with the numbers below.
 - Run the game and read the logs.
 
-Known and fine: two bridges, the stone arch standing on the path, and about 90 things "in the air", which are mostly walls and pillars that bulge out. Known and not fixed yet: the trail fades out for 4 m south of the cave, at -141, -66, and so does an old path for 3 m, at -117, 15.
+Known and fine: two bridges, the stone arch and the edge of a chest in the cave standing on the path, a chopping block that is sunk a little into the roof of the cave, and about 90 things "in the air", which are mostly walls and pillars that bulge out. Known and not fixed yet: the trail fades out for 4 m south of the cave, at -141, -66, and so does an old path for 3 m, at -117, 15.
 
 ## Traps
 - **`--headless` lies about planted things.** Without a renderer, `MultiMesh.get_instance_transform()` returns no position, so every tree, stone and fence post seems to stand in the middle of its tile. Checks then pass that shouldn't. Use `gamescope` for anything that reads planted instances, as `run.sh` does. Baking ground and water is fine.
@@ -160,7 +160,7 @@ Known and fine: two bridges, the stone arch standing on the path, and about 90 t
 ## What it costs
 Measured on a desktop in portrait, at all 17 spots:
 
-- 58 to 231 draw calls. The most are at Hillside, 231, and Bridge, 216. The aim is to stay below about 200. The props of the Forest set add 6 at Bridge and 11 at Glade, those of the River set 2 to 5 at its own spots and 3 at Bridge, those of the Highlands set 1 to 3 at five spots, those of the Cliffs set 1 to 3 at seven.
+- 58 to 231 draw calls. The most are at Hillside, 231, and Bridge, 216. The aim is to stay below about 200. The props of the Forest set add 6 at Bridge and 11 at Glade, those of the River set 2 to 5 at its own spots and 3 at Bridge, those of the Highlands set 1 to 3 at five spots, those of the Cliffs set 1 to 3 at seven, those of the Cave set 14 at CaveEntrance and 9 at CaveChamber. Hillside gets a signal fire but stays at 231, because `CaveInside` hides what is under the roof.
 - That is facing the target. Turning around takes up to 334 draw calls and 162,000 triangles, at the outer spots when they look across the whole forest.
 - 45,000 to 118,000 triangles.
 - Everything is planted in about 0.2 s when the level loads.

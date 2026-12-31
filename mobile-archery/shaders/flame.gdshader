@@ -1,10 +1,13 @@
 shader_type spatial;
-render_mode unshaded, blend_add, depth_draw_never, cull_disabled, shadows_disabled;
+render_mode unshaded, blend_premul_alpha, depth_draw_never, cull_disabled, shadows_disabled;
 // A small flame on a quad that always turns to the camera. No textures.
 
 uniform vec3 inner_color : source_color = vec3(1.0, 0.86, 0.45);
 uniform vec3 outer_color : source_color = vec3(1.0, 0.36, 0.08);
 uniform float brightness : hint_range(0.0, 4.0, 0.05) = 1.5;
+/** How much of what is behind it a flame hides. At 0 it only adds light, which can't be seen against a bright
+ * sky. */
+uniform float cover : hint_range(0.0, 1.0, 0.05) = 0.0;
 /** How fast it flickers. */
 uniform float speed : hint_range(0.0, 5.0, 0.05) = 1.0;
 
@@ -31,6 +34,7 @@ void fragment() {
 	float width = 1.35 * sqrt(max(rise, 0.0)) * pow(max(1.0 - rise, 0.0), 0.8);
 	float body = smoothstep(width, width * 0.35, from_middle) * step(0.02, width);
 	float heart = smoothstep(width * 0.75, 0.0, from_middle) * (1.0 - rise);
-	ALBEDO = mix(outer_color, inner_color, heart) * brightness * body;
-	ALPHA = body;
+	// The colors are multiplied with how solid the flame is here, and ALPHA only hides what is behind.
+	ALBEDO = mix(outer_color, inner_color, heart) * brightness * body * body;
+	ALPHA = body * cover;
 }

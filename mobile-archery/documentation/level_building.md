@@ -62,9 +62,12 @@ Cliffs face +Z and reach 2.5 m into the ground. Place them side by side in front
 Moving the path moves the plants and the fence, but not the trail painted on the ground. Paint dirt all along it, also over bare rock: that's what keeps trees and stones off the trail.
 
 ## Props
-Tents, carts, lanterns, signs and other things people left are in `models/props`, made by `models/source/props.py` and, for the River, Highlands and Cliffs sets, `river_props.py`, `highland_props.py` and `cliff_props.py`. They are placed in `scenes/levels/world_1/level_1_forest_props.tscn`, `level_1_river_props.tscn`, `level_1_highland_props.tscn` and `level_1_cliff_props.tscn`, one group per place.
+Tents, carts, lanterns, signs and other things people left are in `models/props`, made by `models/source/props.py` and, for the River, Highlands, Cliffs and Cave sets, `river_props.py`, `highland_props.py`, `cliff_props.py` and `cave_props.py`. They are placed in `scenes/levels/world_1/level_1_forest_props.tscn`, `level_1_river_props.tscn`, `level_1_highland_props.tscn`, `level_1_cliff_props.tscn` and `level_1_cave_props.tscn`, one group per place.
 
-- **Wood, cloth, straw and metal** go below `Wood`, where arrows stick in them. **Stone** goes below `Rocks` (`Rocks/ForestProps`, `Rocks/RiverProps`, `Rocks/HighlandProps`), where arrows glance off or break.
+- **Wood, cloth, straw and metal** go below `Wood`, where arrows stick in them. **Stone** goes below `Rocks` (`Rocks/ForestProps`, `Rocks/RiverProps`, `Rocks/HighlandProps`, `Rocks/CaveProps`), where arrows glance off or break.
+- **Flowers and paint on a wall** use `decoration_import.gd` as their import script. Arrows fly through them and hit what is behind.
+- **Fire against the sky** needs the `cover` of its flame at 1 and dark smoke, or it can't be seen.
+- **Things under a roof** are drawn even when the camera is above it. List them in a `HiddenFromAbove`, like `CaveInside`.
 - Plants keep out of props by themselves. Then lower the `Count` of the patches, as `run.sh planting compare` says, or new plants show up elsewhere.
 - **Keep the way of curved shots free too.** The bow that bends the most swings out to the side by 0.0085 x distance², halfway to the target: 2.7 m at ForestTrail, 7.7 m at Glade.
 - **Look at them from the player's spot,** and from the replay camera, which looks back past the player. Boulders and trees easily hide them.

@@ -7,11 +7,11 @@ const KINDS: Array[String] = ["Rocks", "Wood", "Trees", "Undergrowth"]
 const WATERS: Array[String] = ["River", "UpperRiver", "Gorge", "HighStream"]
 const CELL := 4.0
 ## These may stand on the path, have air below them, or be in the water.
-const ON_PATH_ALLOWED: Array[String] = ["ootbridge", "Cliffs", "CliffFence", "Wall", "Cave", "Torch", "Gate", "Crane"]
-const IN_AIR_ALLOWED: Array[String] = ["ootbridge", "Cave", "Fence", "Arch", "Props", "MillWheel"]
+const ON_PATH_ALLOWED: Array[String] = ["ootbridge", "Cliffs", "CliffFence", "Wall", "Rocks/Cave/", "CaveRock", "Torch", "Gate", "Crane"]
+const IN_AIR_ALLOWED: Array[String] = ["ootbridge", "Rocks/Cave/", "CaveRock", "Fence", "Arch", "Props", "MillWheel"]
 const IN_WATER_ALLOWED: Array[String] = ["ootbridge", "RopeBridge", "Rowboat", "MillWheel"]
 ## Everything with the same one of these in its path belongs together, so its wood may touch its stone.
-const BUILDINGS: Array[String] = ["Mill", "Shrine"]
+const BUILDINGS: Array[String] = ["Mill", "Shrine", "Basin"]
 const IN_AIR_FROM := 0.06
 
 
@@ -171,8 +171,22 @@ func _check_path(id: int) -> void:
 		var point := _items[id].place.origin + out * _items[id].radius * (0.9 if i < 8 else 0.45)
 		if _ground.get_texture_index(point.x, point.z) == _dirt:
 			on += 1
-	if on > 0:
+	if on > 0 and (_items[id].kind != "Wood" or _touches_path(id)):
 		_note("on a path", id, "%d%% of it" % roundi(100.0 * on / 17.0))
+
+
+## The circle above is larger than most things, so this looks at their real points near the ground.
+func _touches_path(id: int) -> bool:
+	if _items[id].mesh == null:
+		return true
+	for point: Vector3 in _items[id].mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]:
+		point = _items[id].place * point
+		if (
+			absf(point.y - _ground.get_height(point.x, point.z)) < 1.0
+			and _ground.get_texture_index(point.x, point.z) == _dirt
+		):
+			return true
+	return false
 
 
 ## Compares the underside, seen from below, with the ground.

@@ -102,6 +102,10 @@
 [ext_resource type="Texture2D" uid="uid://gvb4s8uf8p1u" path="res://textures/dirt/DirtTexture.png" id="n51"]
 [ext_resource type="PackedScene" uid="uid://c4oppjxvkkwy6" path="res://models/plants/reeds_1.glb" id="n52"]
 [ext_resource type="Script" uid="uid://cwm6lnanqj41b" path="res://scripts/arrow/arrow_debris.gd" id="n53"]
+[ext_resource type="PackedScene" path="res://scenes/levels/world_1/level_1_cave_props.tscn" id="cave_props"]
+[ext_resource type="PackedScene" path="res://models/props/fire_bowl.glb" id="fire_bowl"]
+[ext_resource type="PackedScene" path="res://models/props/basin.glb" id="basin"]
+[ext_resource type="Script" path="res://scripts/level/hidden_from_above.gd" id="hidden_from_above"]
 [ext_resource type="PackedScene" path="res://scenes/levels/world_1/level_1_cliff_props.tscn" id="cliff_props"]
 [ext_resource type="PackedScene" path="res://scenes/levels/world_1/level_1_highland_props.tscn" id="highland_props"]
 [ext_resource type="PackedScene" path="res://models/props/archer_1.glb" id="archer_1"]
@@ -459,6 +463,11 @@ stages = [NodePath("../../Spots/CliffPath"), NodePath("../../Spots/GorgePillar")
 [node name="Cave" type="Node" parent="Sets" unique_id=474030915 node_paths=PackedStringArray("stages")]
 script = ExtResource("36_ow3ch")
 stages = [NodePath("../../Spots/CaveEntrance"), NodePath("../../Spots/CaveChamber"), NodePath("../../Spots/Hillside")]
+
+[node name="CaveInside" type="Node" parent="." node_paths=PackedStringArray("things")]
+script = ExtResource("hidden_from_above")
+things = [NodePath("../Wood/CaveProps/CaveChamber"), NodePath("../Wood/Torches"), NodePath("../Rocks/CaveProps/CampRing"), NodePath("../Rocks/CaveProps/Basin")]
+roof_height = 30.0
 
 [node name="Rocks" type="Node3D" parent="." unique_id=723346152]
 
@@ -949,6 +958,24 @@ visibility_range_end = 90.0
 transform = Transform3D(0.78211, 0.0, -0.62314, 0.0, 1.0, 0.0, 0.62314, 0.0, 0.78211, 16.3, 18.48288, -177.3)
 visibility_range_end = 60.0
 
+[node name="CaveProps" type="Node3D" parent="Rocks"]
+
+[node name="FireBowl1" parent="Rocks/CaveProps" instance=ExtResource("fire_bowl")]
+transform = Transform3D(0.95144, 0.0, 0.30782, 0.0, 1.0, 0.0, -0.30782, 0.0, 0.95144, -145.60001, 20.5798, -77.6)
+visibility_range_end = 50.0
+
+[node name="FireBowl2" parent="Rocks/CaveProps" instance=ExtResource("fire_bowl")]
+transform = Transform3D(0.97652, 0.0, -0.21541, 0.0, 1.0, 0.0, 0.21541, 0.0, 0.97652, -138.2, 19.7047, -77.6)
+visibility_range_end = 50.0
+
+[node name="CampRing" parent="Rocks/CaveProps" instance=ExtResource("fire_ring")]
+transform = Transform3D(0.93491, 0.0, 0.35488, 0.0, 1.0, 0.0, -0.35488, 0.0, 0.93491, -155.60001, 19.62836, -115.7)
+visibility_range_end = 50.0
+
+[node name="Basin" parent="Rocks/CaveProps" instance=ExtResource("basin")]
+transform = Transform3D(0.99923, 0.0, 0.03919, 0.0, 1.0, 0.0, -0.03919, 0.0, 0.99923, -147.10001, 19.61028, -111.6)
+visibility_range_end = 60.0
+
 [node name="OuterRocks" type="Node3D" parent="Rocks" unique_id=751138718 node_paths=PackedStringArray("ground", "spots")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -48)
 script = ExtResource("n15")
@@ -1123,6 +1150,8 @@ clock = NodePath("../../SimulationClock")
 [node name="HighlandProps" parent="Wood" instance=ExtResource("highland_props")]
 
 [node name="CliffProps" parent="Wood" instance=ExtResource("cliff_props")]
+
+[node name="CaveProps" parent="Wood" instance=ExtResource("cave_props")]
 
 [node name="Torches" type="Node3D" parent="Wood" unique_id=561697407]
 
