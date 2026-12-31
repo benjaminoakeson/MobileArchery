@@ -14,4 +14,5 @@ A spot has a `SpecialTarget` marker next to its `Target`. If it doesn't show in 
 ## Another kind of target
 1. Make a scene that inherits `scenes/main_target.tscn`, with its own mesh, material and `Ring Points`. `scenes/special_target.tscn` is an example. The mesh has to be the same one on `Face` and on `Surface`.
 2. Set `ring_count` in the material to the number of `Ring Points`.
+   For an outline with its own points, fill in `Outline Points`, and set the same `Outline Width` on the target and in the material. Without points it is only decoration.
 3. Add the scene to `Kinds` in `scenes/target_marker.tscn`. Its file name becomes its name in the list.

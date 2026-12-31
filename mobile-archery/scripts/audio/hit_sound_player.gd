@@ -22,11 +22,12 @@ func play_glance(_arrow: Arrow, data: SurfaceData) -> void:
 	_play_on(self, data.hit_sound)
 
 
-## A bullseye replaces the sound of the surface.
+## A bullseye or a hit on the outline replaces the sound of the surface.
 func _get_hit_sound(arrow: Arrow) -> AudioStream:
 	var target: Target = arrow.hit_surface.target
-	if target != null and target.bullseye_sound != null and target.is_bullseye(arrow.hit_local_point):
-		return target.bullseye_sound
+	if target != null and target.bullseye_sound != null:
+		if target.is_bullseye(arrow.hit_local_point) or target.is_outline(arrow.hit_local_point):
+			return target.bullseye_sound
 	return arrow.hit_data.hit_sound
 
 
