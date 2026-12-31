@@ -26,8 +26,6 @@ signal ended
 
 var _fired: int = 0
 var _scores: Array[ShotScore] = []
-## The arrow of each shot in _scores, or null for one that hit nothing.
-var _arrows: Array[Arrow] = []
 var _is_running: bool = false
 ## Game time that is left of the end pause.
 var _pause_left: float = 0.0
@@ -51,7 +49,6 @@ func _ready() -> void:
 func begin() -> void:
 	_fired = 0
 	_scores.clear()
-	_arrows.clear()
 	_is_running = true
 	_pause_left = end_pause
 	if shot_camera != null:
@@ -68,16 +65,6 @@ func stop() -> void:
 		shot_camera.stop()
 
 
-## What a shot of the last round is worth, tricks included. Shots count from 0.
-func get_points(shot: int) -> int:
-	return _scores[shot].get_total() if shot < _scores.size() else 0
-
-
-## The arrow of a shot of the last round, or null if it is gone or hit nothing.
-func get_arrow(shot: int) -> Arrow:
-	return _arrows[shot] if shot < _arrows.size() and is_instance_valid(_arrows[shot]) else null
-
-
 func _on_arrow_fired(_arrow: Arrow) -> void:
 	if not _is_running:
 		return
@@ -91,11 +78,11 @@ func _on_arrow_fired(_arrow: Arrow) -> void:
 
 
 func _on_arrow_landed(arrow: Arrow) -> void:
-	_add_shot(arrow, tricks.get_score(arrow))
+	_add_shot(tricks.get_score(arrow))
 
 
 func _on_arrow_missed(_arrow: Arrow) -> void:
-	_add_shot(null, ShotScore.new())
+	_add_shot(ShotScore.new())
 
 
 func _on_view_changed(is_active: bool) -> void:
@@ -103,11 +90,10 @@ func _on_view_changed(is_active: bool) -> void:
 		_finish_if_done()
 
 
-func _add_shot(arrow: Arrow, score: ShotScore) -> void:
+func _add_shot(score: ShotScore) -> void:
 	if not _is_running:
 		return
 	_scores.append(score)
-	_arrows.append(arrow)
 	if score.points > 0:
 		shot_scored.emit(score)
 

@@ -35,6 +35,10 @@ class Flight:
 	var start: Transform3D
 	## Counts up from below 0 while it waits for its turn.
 	var time: float
+	var has_set_off: bool = false
+	## Where it set off on the screen, and how far from the camera.
+	var screen_start: Vector2
+	var start_distance: float
 
 
 func _ready() -> void:
@@ -65,18 +69,23 @@ func _process(delta: float) -> void:
 func _move(flight: Flight, camera: Camera3D) -> bool:
 	if flight.time <= 0.0:
 		return true
-	if camera == null or not is_instance_valid(goal) or camera.is_position_behind(flight.start.origin):
+	if camera == null or not is_instance_valid(goal):
 		return false
-	# Follows a curve on the screen, because both the camera and the goal can move on the way.
-	var from := camera.unproject_position(flight.start.origin)
+	# Follows a curve on the screen, because the goal can move on the way, and the camera can even jump.
+	if not flight.has_set_off:
+		if camera.is_position_behind(flight.start.origin):
+			return false
+		flight.has_set_off = true
+		flight.screen_start = camera.unproject_position(flight.start.origin)
+		flight.start_distance = -(camera.global_transform.affine_inverse() * flight.start.origin).z
+	var from := flight.screen_start
 	var to := goal.get_global_transform_with_canvas() * (goal.size * 0.5)
 	var above := Vector2(to.x, minf(from.y, to.y) - arc_height * get_viewport().get_visible_rect().size.y)
 	var progress := flight.time / fly_time
 	# Slow at first, as if it hangs in the air.
 	var weight := progress * progress * (2.0 - progress)
 	var point := from.lerp(above, weight).lerp(above.lerp(to, weight), weight)
-	var start_distance := -(camera.global_transform.affine_inverse() * flight.start.origin).z
-	var distance := lerpf(start_distance, arrive_distance, weight)
+	var distance := lerpf(flight.start_distance, arrive_distance, weight)
 	var turned := flight.start.basis.rotated(Vector3.UP, flight.time * turn_speed * TAU)
 	flight.item.global_transform = Transform3D(turned, camera.project_position(point, distance))
 	flight.item.set_model_size(spray.get_item_size(flight.item) * lerpf(1.0, arrive_size, weight))

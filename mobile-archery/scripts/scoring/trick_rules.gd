@@ -20,6 +20,8 @@ func get_score(arrow: Arrow) -> ShotScore:
 	score.points = target.get_points(arrow.hit_local_point)
 	if score.points == 0:
 		return score
+	score.target = target
+	score.arrow = arrow
 	if ricochet != null and arrow.bounces > 0:
 		score.add_trick(ricochet, arrow.bounces)
 	if spin != null and arrow.bend > 0.0 and arrow.bend >= spin_bend * target.get_width():

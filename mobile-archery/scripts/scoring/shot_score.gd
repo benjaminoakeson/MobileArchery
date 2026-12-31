@@ -7,6 +7,10 @@ var points: int = 0
 var tricks: Array[TrickData] = []
 ## What each of the tricks multiplies the points by.
 var multipliers: PackedInt32Array = []
+## The target it hit, or null for a miss.
+var target: Target
+## The arrow that is stuck in it, or null for a miss.
+var arrow: Arrow
 
 
 func add_trick(trick: TrickData, times: int = 1) -> void:

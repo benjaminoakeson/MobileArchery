@@ -56,6 +56,7 @@ func _ready() -> void:
 	_level.set_currency_goal(results_screen.wallet_display.opening)
 	_level.quick_menu_requested.connect(_on_quick_menu_requested)
 	results_screen.shot_shown.connect(_level.pay_shot)
+	results_screen.target_changed.connect(_level.show_target)
 	settings.shot_preview_changed.connect(_level.set_shot_preview_shown)
 	_level.set_shot_preview_shown(settings.is_shot_preview_shown())
 	preview_screen.confirmed.connect(_on_play_confirmed)

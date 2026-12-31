@@ -44,6 +44,7 @@ Main reference: the archery minigame in Wii Sports Resort. A stationary player s
 ## Rewards
 - Everything is earned and saved right away. What the results screen shows only catches up with it, so nothing is lost by skipping or leaving.
 - **Gold:** a shot pays one coin per point, but the most valuable gems that fit come first: emerald 10, sapphire 20, ruby 40, topaz 100. A shot that pays gems gets a flash and a vibration. Tricks slam in one by one and multiply the points before they are paid. Pieces burst out of the arrow and are caught in the air by the bag (`CurrencySpray`, `CurrencyCollector`, `WalletDisplay`).
+- **Counting:** the results screen counts the shots at the main target first. Then the `ResultsCamera` jumps to each special target that was hit and counts the shots there, with the same swing. It starts at the special target if the main one wasn't hit. Misses are counted at the first target that is shown. The swing gets smaller where something solid is in the way.
 - **XP:** after the last stage of a set, `XpFinale` streams it into a bar. A new level bursts out of the bar, and a new rank gets the whole screen (`RankReveal`). It stays under about 4 seconds, and every tap speeds up one part.
 - **Sounds:** short, warm hits in G major, never sparkly or glittering. `tools/sounds/reward_sounds.py` makes them.
 - No random rewards.

@@ -1,11 +1,14 @@
 class_name ResultsScreen
 extends MenuScreen
 ## Adds up the points of a round: each shot's points pop up, tricks multiply them, and they fly into the
-## score. After the last stage of a set, the score of the whole set follows, and its XP. The button shows up
-## once all of that is over. Tapping hurries one part along: the count, or one of the moments of the XP.
+## score. The shots at one target come before those at the next. After the last stage of a set, the score of
+## the whole set follows, and its XP. The button shows up once all of that is over. Tapping hurries one part
+## along: the count at a target, or one of the moments of the XP.
 
-## The final points of a shot are shown. Shots count from 0.
-signal shot_shown(shot: int)
+## The final points of a shot are shown.
+signal shot_shown(score: ShotScore)
+## The shots at another target are next. Isn't sent for the first one.
+signal target_changed(target: Target)
 
 enum Part { NONE, COUNT, SET_TOTAL, XP }
 
@@ -43,7 +46,7 @@ const NO_SET_TOTAL := -1
 @export_range(0.0, 1.0, 0.01) var trick_height: float = 0.62
 
 @export_group("Counting")
-## Pause before the first shot, while the camera moves to the target.
+## Pause before the first shot at each target, while the camera moves there.
 @export_range(0.0, 5.0, 0.05, "suffix:s") var start_pause: float = 1.2
 ## Time for a shot's points to pop up.
 @export_range(0.05, 2.0, 0.05, "suffix:s") var pop_time: float = 0.3
@@ -73,7 +76,6 @@ var _punch_tween: Tween
 var _trick_tween: Tween
 var _scores: Array[ShotScore] = []
 var _total: int = 0
-var _shots_shown: int = 0
 var _set_total: int = NO_SET_TOTAL
 var _xp_steps: Array[LevelProgress] = []
 ## What a tap hurries along.
@@ -109,7 +111,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		_skip()
 
 
-## Counts the points of a round. With a set total, that shows up at the end, and then the XP for it.
+## Counts the points of a round, in this order. Shots at the same target have to be together. With a set total,
+## that shows up at the end, and then the XP for it.
 func show_scores(
 	scores: Array[ShotScore], button_text: String, set_total: int = NO_SET_TOTAL,
 	xp_steps: Array[LevelProgress] = []
@@ -123,7 +126,6 @@ func show_scores(
 	set_score.modulate.a = 0.0
 	set_score.visible = set_total != NO_SET_TOTAL
 	_total = 0
-	_shots_shown = 0
 	total_label.text = "0"
 	button.hide()
 	button.disabled = true
@@ -134,7 +136,13 @@ func show_scores(
 		_count_tween.kill()
 	_count_tween = _create_tween()
 	_count_tween.tween_interval(start_pause)
+	var target: Target = null
 	for score in _scores:
+		if score.target != null and score.target != target:
+			if target != null:
+				_count_tween.tween_callback(_go_to_target.bind(score.target))
+				_count_tween.tween_interval(start_pause)
+			target = score.target
 		_count_tween.tween_callback(_show_shot.bind(score))
 		(
 			_count_tween.tween_method(_pop, 0.0, 1.0, pop_time)
@@ -184,6 +192,12 @@ func _create_tween() -> Tween:
 	return create_tween().set_speed_scale(_speed)
 
 
+## The shots at each target are a part of their own, so a tap doesn't hurry the next one.
+func _go_to_target(target: Target) -> void:
+	_start_part(Part.COUNT)
+	target_changed.emit(target)
+
+
 func _show_shot(score: ShotScore) -> void:
 	_set_text(points_label, "+%d" % score.points)
 	_pop(0.0)
@@ -218,8 +232,7 @@ func _pay_shot(score: ShotScore) -> void:
 		flash.flash(gem_flash)
 		gem_sound.play()
 		Input.vibrate_handheld(gem_vibration)
-	_shots_shown += 1
-	shot_shown.emit(_shots_shown - 1)
+	shot_shown.emit(score)
 
 
 func _pop(amount: float) -> void:

@@ -3,7 +3,7 @@ extends Node3D
 ## Root of a level. Moves between its preview and rounds of shots, and between the stages of its sets.
 ## Run on its own, without a menu, it goes straight into a round and keeps starting new ones.
 
-## The round is over, with the score of every shot in order.
+## The round is over, with the score of every shot. They are in the order to count them in, target by target.
 signal round_finished(scores: Array[ShotScore])
 ## Paid out currency worth this much has reached its goal on the screen.
 signal currency_collected(value: int)
@@ -16,7 +16,7 @@ enum State { PREVIEW, STARTING, READY, ROUND, FINISHED }
 @export var arrow_system: ArrowSystem
 @export var preview_camera: PreviewCamera
 @export var shot_round: ShotRound
-## Shows the target after a round. Leave empty to stay at the player's view.
+## Shows the targets that were hit after a round, its own one first. Leave empty to stay at the player's view.
 @export var results_camera: ResultsCamera
 ## Pays out the points of a round. Leave empty for no currency.
 @export var currency_spray: CurrencySpray
@@ -98,9 +98,15 @@ func start_round() -> bool:
 
 
 ## Sprays the points of a shot of the finished round out of its arrow, as currency.
-func pay_shot(shot: int) -> void:
-	if currency_spray != null and _state == State.FINISHED:
-		currency_spray.pay(shot_round.get_points(shot), shot_round.get_arrow(shot))
+func pay_shot(score: ShotScore) -> void:
+	if currency_spray != null and _state == State.FINISHED and is_instance_valid(score.arrow):
+		currency_spray.pay(score.get_total(), score.arrow)
+
+
+## Jumps to another target that was hit in the finished round. Gliding there would go through plants.
+func show_target(target: Target) -> void:
+	if results_camera != null and _state == State.FINISHED:
+		results_camera.show_view(target, true)
 
 
 ## Stops game time in the middle of a round. Leaving the round starts it again.
@@ -173,8 +179,35 @@ func _on_round_finished(scores: Array[ShotScore]) -> void:
 		player.camera.make_current()
 		_begin_round()
 		return
-	if results_camera != null:
-		results_camera.show_view()
-	else:
+	if results_camera == null:
 		player.camera.make_current()
-	round_finished.emit(scores)
+		round_finished.emit(scores)
+		return
+	var targets := _get_hit_targets(scores)
+	results_camera.show_view(results_camera.target if targets.is_empty() else targets[0])
+	round_finished.emit(_sort_by_target(scores, targets))
+
+
+## Every target that was hit, once. The main one comes first, then the others in the order they were hit.
+func _get_hit_targets(scores: Array[ShotScore]) -> Array[Target]:
+	var targets: Array[Target] = []
+	for score in scores:
+		if score.target == null or targets.has(score.target):
+			continue
+		if score.target == results_camera.target:
+			targets.push_front(score.target)
+		else:
+			targets.append(score.target)
+	return targets
+
+
+## Puts the shots at the same target together. Misses go with the first target.
+func _sort_by_target(scores: Array[ShotScore], targets: Array[Target]) -> Array[ShotScore]:
+	if targets.is_empty():
+		return scores
+	var sorted: Array[ShotScore] = []
+	for target in targets:
+		for score in scores:
+			if score.target == target or (score.target == null and target == targets[0]):
+				sorted.append(score)
+	return sorted
