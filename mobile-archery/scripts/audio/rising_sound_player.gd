@@ -5,7 +5,7 @@ extends AudioStreamPlayer
 
 @export var sound: AudioStream
 ## Semitones above the sound itself, one for each time. Stays at the last one from there on.
-@export var steps: PackedInt32Array = [0, 2, 4, 5, 7, 9, 11, 12, 14]
+@export var steps: PackedInt32Array = PackedInt32Array([0, 2, 4, 5, 7, 9, 11, 12, 14])
 @export_range(0.05, 5.0, 0.05, "suffix:s") var restart_time: float = 0.5
 @export_range(1, 32) var voices: int = 10
 

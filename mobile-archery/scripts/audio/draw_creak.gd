@@ -9,7 +9,7 @@ extends AudioStreamPlayer
 ## One clip per part of the draw, weakest first. Import them uncompressed (PCM), mono.
 @export var clips: Array[AudioStreamWAV] = []
 ## Draw strength where each clip hands over to the next, one per clip.
-@export var clip_ends: PackedFloat32Array = [0.3333, 0.6667, 1.0]
+@export var clip_ends: PackedFloat32Array = PackedFloat32Array([0.3333, 0.6667, 1.0])
 
 @export_group("Loudness")
 ## Strength changes slower than this are silent, so an unsteady finger doesn't creak.

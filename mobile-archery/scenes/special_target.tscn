@@ -11,7 +11,7 @@ radius = 0.305
 thickness = 0.075
 edge_radius = 0.025
 
-[node name="SpecialTarget" instance=ExtResource("1_base")]
+[node name="SpecialTarget" unique_id=2098965224 instance=ExtResource("1_base")]
 ring_points = PackedInt32Array(25, 20, 15)
 outline_points = 50
 outline_width = 0.03

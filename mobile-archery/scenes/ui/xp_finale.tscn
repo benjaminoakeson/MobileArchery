@@ -18,7 +18,7 @@
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -2.0, 0.0, 0, 0]
 point_count = 2
 
-[node name="XpFinale" type="Control" node_paths=PackedStringArray("panel", "summary", "gained_label", "level_label", "rank_label", "xp_bar", "orbs", "sparks", "level_up_label", "rank_reveal", "flash", "orb_sounds", "level_sound", "rank_sound")]
+[node name="XpFinale" type="Control" unique_id=961973529 node_paths=PackedStringArray("panel", "summary", "gained_label", "level_label", "rank_label", "xp_bar", "orbs", "sparks", "level_up_label", "rank_reveal", "flash", "orb_sounds", "level_sound", "rank_sound")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -43,7 +43,7 @@ orb_sounds = NodePath("OrbSounds")
 level_sound = NodePath("LevelSound")
 rank_sound = NodePath("RankSound")
 
-[node name="Panel" type="PanelContainer" parent="."]
+[node name="Panel" type="PanelContainer" parent="." unique_id=641768889]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.5
@@ -59,40 +59,40 @@ grow_vertical = 2
 mouse_filter = 2
 theme_type_variation = &"SettingsWindow"
 
-[node name="Column" type="VBoxContainer" parent="Panel"]
+[node name="Column" type="VBoxContainer" parent="Panel" unique_id=2048487194]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 28
 
-[node name="Row" type="HBoxContainer" parent="Panel/Column"]
+[node name="Row" type="HBoxContainer" parent="Panel/Column" unique_id=2103325458]
 layout_mode = 2
 mouse_filter = 2
 
-[node name="Names" type="VBoxContainer" parent="Panel/Column/Row"]
+[node name="Names" type="VBoxContainer" parent="Panel/Column/Row" unique_id=74223974]
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 2
 theme_override_constants/separation = -12
 
-[node name="Level" type="Label" parent="Panel/Column/Row/Names"]
+[node name="Level" type="Label" parent="Panel/Column/Row/Names" unique_id=806224633]
 layout_mode = 2
 theme_override_font_sizes/font_size = 84
 text = "Level 1"
 
-[node name="Rank" type="Label" parent="Panel/Column/Row/Names"]
+[node name="Rank" type="Label" parent="Panel/Column/Row/Names" unique_id=272981237]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.8, 0.22, 1)
 theme_override_font_sizes/font_size = 60
 text = "Rookie"
 
-[node name="Gained" type="Label" parent="Panel/Column/Row"]
+[node name="Gained" type="Label" parent="Panel/Column/Row" unique_id=1414149452]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.45, 0.82, 1, 1)
 theme_override_constants/outline_size = 24
 theme_override_font_sizes/font_size = 104
 text = "+140 XP"
 
-[node name="Xp" type="ProgressBar" parent="Panel/Column" node_paths=PackedStringArray("label")]
+[node name="Xp" type="ProgressBar" parent="Panel/Column" unique_id=1330457926 node_paths=PackedStringArray("label")]
 custom_minimum_size = Vector2(0, 84)
 layout_mode = 2
 mouse_filter = 2
@@ -101,7 +101,7 @@ show_percentage = false
 script = ExtResource("3_bar")
 label = NodePath("Label")
 
-[node name="Label" type="Label" parent="Panel/Column/Xp"]
+[node name="Label" type="Label" parent="Panel/Column/Xp" unique_id=1940864145]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -114,7 +114,7 @@ text = "0 / 100 XP"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Orbs" type="Control" parent="."]
+[node name="Orbs" type="Control" parent="." unique_id=1826902349]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -125,7 +125,7 @@ mouse_filter = 2
 script = ExtResource("4_orbs")
 texture = ExtResource("5_orb")
 
-[node name="Sparks" type="CPUParticles2D" parent="."]
+[node name="Sparks" type="CPUParticles2D" parent="." unique_id=1626106515]
 emitting = false
 amount = 48
 local_coords = true
@@ -144,7 +144,7 @@ scale_amount_min = 0.35
 scale_amount_max = 0.8
 scale_amount_curve = SubResource("Curve_shrink")
 
-[node name="LevelUp" type="Label" parent="."]
+[node name="LevelUp" type="Label" parent="." unique_id=1611540703]
 visible = false
 layout_mode = 1
 anchors_preset = -1
@@ -162,7 +162,7 @@ text = "Level 2!"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="RankReveal" type="Control" parent="." node_paths=PackedStringArray("badge", "rank_label", "level_label")]
+[node name="RankReveal" type="Control" parent="." unique_id=2053010479 node_paths=PackedStringArray("badge", "rank_label", "level_label")]
 visible = false
 layout_mode = 1
 anchors_preset = 15
@@ -176,7 +176,7 @@ badge = NodePath("Badge")
 rank_label = NodePath("Names/Rank")
 level_label = NodePath("Names/Level")
 
-[node name="Shade" type="ColorRect" parent="RankReveal"]
+[node name="Shade" type="ColorRect" parent="RankReveal" unique_id=2117108152]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -186,7 +186,7 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0.03, 0.05, 0.09, 0.88)
 
-[node name="Rays" type="Control" parent="RankReveal"]
+[node name="Rays" type="Control" parent="RankReveal" unique_id=1774037618]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.5
@@ -198,7 +198,7 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("7_rays")
 
-[node name="Badge" type="TextureRect" parent="RankReveal"]
+[node name="Badge" type="TextureRect" parent="RankReveal" unique_id=1741043288]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.5
@@ -216,7 +216,7 @@ texture = ExtResource("8_badge")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Names" type="VBoxContainer" parent="RankReveal"]
+[node name="Names" type="VBoxContainer" parent="RankReveal" unique_id=1598158858]
 layout_mode = 1
 anchors_preset = -1
 anchor_top = 0.4
@@ -228,7 +228,7 @@ grow_horizontal = 2
 mouse_filter = 2
 theme_override_constants/separation = -16
 
-[node name="Rank" type="Label" parent="RankReveal/Names"]
+[node name="Rank" type="Label" parent="RankReveal/Names" unique_id=1751518905]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.8, 0.22, 1)
 theme_override_constants/outline_size = 40
@@ -236,25 +236,25 @@ theme_override_font_sizes/font_size = 200
 text = "Beginner"
 horizontal_alignment = 1
 
-[node name="Level" type="Label" parent="RankReveal/Names"]
+[node name="Level" type="Label" parent="RankReveal/Names" unique_id=173071618]
 layout_mode = 2
 theme_override_font_sizes/font_size = 90
 text = "Level 5"
 horizontal_alignment = 1
 
-[node name="Flash" parent="." instance=ExtResource("9_flash")]
+[node name="Flash" parent="." unique_id=1183427597 instance=ExtResource("9_flash")]
 layout_mode = 1
 
-[node name="OrbSounds" type="AudioStreamPlayer" parent="."]
+[node name="OrbSounds" type="AudioStreamPlayer" parent="." unique_id=1876063119]
 bus = &"SFX"
 script = ExtResource("10_rising")
 sound = ExtResource("s_orb")
 steps = PackedInt32Array(0, 2, 4, 5, 7, 9, 11, 12, 14, 16, 17, 19, 21, 23, 24)
 
-[node name="LevelSound" type="AudioStreamPlayer" parent="."]
+[node name="LevelSound" type="AudioStreamPlayer" parent="." unique_id=208931372]
 stream = ExtResource("s_level")
 bus = &"SFX"
 
-[node name="RankSound" type="AudioStreamPlayer" parent="."]
+[node name="RankSound" type="AudioStreamPlayer" parent="." unique_id=346004487]
 stream = ExtResource("s_rank")
 bus = &"SFX"

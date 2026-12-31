@@ -74,6 +74,7 @@ Main reference: the archery minigame in Wii Sports Resort. A stationary player s
 - Composition over inheritance: small, single-purpose component nodes that can be reused and removed independently. Signals go up, calls go down. No hard-coded paths into other scenes.
 - Every tunable value is a typed `@export` with a sensible default, using `@export_range` (with units) and `@export_group` where useful. No magic numbers. Use custom `Resource`s for data shared between objects, such as arrow, target or upgrade stats.
 - Static typing everywhere.
+- Write the default of an exported packed array as `PackedInt32Array([1, 2])`, never as `[1, 2]`. With a plain list, exported builds lose the values that scenes set, without any error. Desktop runs don't show it.
 - Efficient on phones: no allocations, node lookups or `load()` in per-frame code; cache references; turn off processing when idle; pool objects that spawn often, such as arrows and debris.
 - Stable: handle missing exports, freed nodes, app pause/resume and varying frame rates. Use `push_error`/`push_warning` for bad setup instead of failing silently.
 - UI must adapt to different portrait aspect ratios and safe areas (notches).

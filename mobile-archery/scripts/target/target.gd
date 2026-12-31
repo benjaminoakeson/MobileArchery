@@ -10,7 +10,7 @@ const OUTLINE := -2
 
 @export var surface: DiscSurface
 ## Points for each ring, from the center outward. Keep the count in step with the shader's rings.
-@export var ring_points: PackedInt32Array = [10, 9, 8, 7, 6, 5, 4, 3, 2, 1]
+@export var ring_points: PackedInt32Array = PackedInt32Array([10, 9, 8, 7, 6, 5, 4, 3, 2, 1])
 ## Played instead of the surface's hit sound for a hit in the center ring or on the outline. Leave empty for none.
 @export var bullseye_sound: AudioStream
 
