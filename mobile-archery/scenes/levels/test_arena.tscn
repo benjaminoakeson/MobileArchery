@@ -14,6 +14,7 @@
 [ext_resource type="Material" uid="uid://cshk0u5hsm636" path="res://materials/ground/grass.tres" id="12_o4ynd"]
 [ext_resource type="Script" uid="uid://bp65q35xhe1l" path="res://scripts/surfaces/box_surface.gd" id="13_box"]
 [ext_resource type="Resource" uid="uid://cpb7e3jvnqfbp" path="res://resources/grass_surface.tres" id="14_grass"]
+[ext_resource type="PackedScene" uid="uid://b6sp3c1altgt2" path="res://scenes/special_target.tscn" id="15_special"]
 
 [sub_resource type="Sky" id="Sky_gt1ig"]
 sky_material = ExtResource("11_sky")
@@ -99,6 +100,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1.5, -20)
 [node name="Target30m" parent="." unique_id=1935225016 instance=ExtResource("2_3wevi")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1.5, -30)
 
+[node name="SpecialTarget" parent="." unique_id=1604827315 instance=ExtResource("15_special")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 1.5, -10)
+
 [node name="HitSound" type="AudioStreamPlayer" parent="." unique_id=1722776252 node_paths=PackedStringArray("close_player")]
 bus = &"SFX"
 script = ExtResource("9_3h0lk")
@@ -136,3 +140,4 @@ data = ExtResource("14_grass")
 [connection signal="scored" from="MainTarget" to="HUD/ShotResult" method="show_score"]
 [connection signal="scored" from="Target20m" to="HUD/ShotResult" method="show_score"]
 [connection signal="scored" from="Target30m" to="HUD/ShotResult" method="show_score"]
+[connection signal="scored" from="SpecialTarget" to="HUD/ShotResult" method="show_score"]

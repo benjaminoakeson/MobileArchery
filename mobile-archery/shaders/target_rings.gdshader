@@ -2,12 +2,13 @@ shader_type spatial;
 // Archery target face for a RoundedDiscMesh or CylinderMesh. The rings go on the +Y side, including its
 // rounded rim; the side and back use side_color. Works from the UVs, so it fits a mesh of any size.
 
-const int RING_COUNT = 10;
 // Where both meshes place the +Y face in UV space.
 const vec2 CAP_CENTER = vec2(0.25, 0.75);
 const float CAP_RADIUS = 0.25;
 
 group_uniforms rings;
+/** How many of the ring colors are used. Keep it in step with the points of the target. */
+uniform int ring_count : hint_range(2, 10) = 10;
 /** Ring colors from the center outward. All rings are equally wide. */
 uniform vec3 ring_colors[10] : source_color;
 /** Line on the outer edge of each ring, from the center outward. Alpha 0 hides it. */
@@ -42,8 +43,8 @@ void fragment() {
 	float pixel = max(fwidth(radius), 0.00001);
 
 	// Only the nearest ring boundary can affect this pixel.
-	int inner = clamp(int(round(radius * float(RING_COUNT))), 1, RING_COUNT - 1) - 1;
-	float dist = radius - float(inner + 1) / float(RING_COUNT);
+	int inner = clamp(int(round(radius * float(ring_count))), 1, ring_count - 1) - 1;
+	float dist = radius - float(inner + 1) / float(ring_count);
 	vec3 color = mix(ring_colors[inner], ring_colors[inner + 1], coverage(dist, pixel));
 
 	float half_line = line_width * 0.5;
