@@ -2,6 +2,9 @@
 
 Every spot below `Spots` has a main target and room for special ones. For the spots themselves, see `level_building.md`.
 
+## Seeing the targets of a spot
+Click a spot in the editor, or a marker in it: `Spot` on the `Spots` node switches to it, and its targets show up. While `Spot` is on "Placed by hand", clicking changes nothing, so that the player and target stay where you put them. Pick a spot from the list to go on.
+
 ## Special targets
 A spot has a `SpecialTarget` marker next to its `Target`. If it doesn't show in the scene tree, turn on Editable Children for the spot.
 

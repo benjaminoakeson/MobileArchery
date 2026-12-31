@@ -6,6 +6,8 @@ extends Node3D
 ## shows as a line with its length, green for extra targets. Those only hang at the picked spot.
 ##
 ## Only a change moves them, so they can still be placed by hand after that.
+##
+## Selecting a spot in the editor, or anything in it, picks it too, unless they are placed by hand.
 
 ## Plants that keep the lanes free have to be planted again.
 signal lanes_changed
@@ -36,6 +38,8 @@ var _shown: Array[Vector3] = []
 ## The same for every extra target, and which kinds they are.
 var _shown_extra: Array[Vector3] = []
 var _shown_kinds: PackedStringArray = []
+## The spot that is selected in the editor, or null.
+var _selected: ShootingSpot
 var _settle_left: float = 0.0
 var _lines: MeshInstance3D
 ## The length of each line, in the order of the spots.
@@ -54,6 +58,7 @@ func _ready() -> void:
 
 ## Only in the editor: follows changes to the spots and the ground.
 func _process(delta: float) -> void:
+	_follow_selection()
 	_follow_extra_targets()
 	var points := _get_points()
 	if points != _shown:
@@ -158,6 +163,30 @@ func _show_extra_targets() -> void:
 	var picked := _find_spot(spot)
 	for place in get_spots():
 		place.set_extra_targets_shown(place == picked, ground)
+
+
+## Only in the editor: picks the spot that gets selected. Leaves the player and target alone while they are
+## placed by hand, because that would be lost.
+func _follow_selection() -> void:
+	# By name, because an exported game doesn't have this class.
+	var editor := Engine.get_singleton(&"EditorInterface")
+	var selected := _find_selected_spot(editor.get_selection().get_selected_nodes())
+	if selected == _selected:
+		return
+	_selected = selected
+	if selected != null and spot != NO_SPOT and spot != selected.name:
+		spot = selected.name
+		notify_property_list_changed()
+
+
+## The spot that one of these nodes is, or is a part of.
+func _find_selected_spot(nodes: Array[Node]) -> ShootingSpot:
+	for node in nodes:
+		if is_ancestor_of(node):
+			for place in get_spots():
+				if place == node or place.is_ancestor_of(node):
+					return place
+	return null
 
 
 ## Only in the editor. Leaves lanes_changed alone, because extra targets have no lane.
