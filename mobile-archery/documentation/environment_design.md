@@ -30,7 +30,7 @@ The map is about 450 x 450 m. X points east, -Z north. Positions are X, Z, and h
 | Older paths through the forest | the middle of the map | 0 to 2 | ForestTrail |
 | Plateau above the cliff, with the upper river | north of Z -104 | 18 to 21 | NorthBridge |
 | High waterfall | 13, -194 | 18 to 41 | HighFalls |
-| Gorge with the cliff path and its fence | 140, -115 | water 2.6, path 17 to 21 | CliffPath, GorgePillar |
+| Gorge with the cliff path, its fence and a rope bridge | 140, -115 | water 2.6, path 17 to 21 | CliffPath, GorgePillar |
 | Cave, open to the sky in the middle | -146, -112 | 19.6 | CaveEntrance, CaveChamber |
 | Hillside down to the lake | -141, -50 | 17 to 0 | Hillside |
 | Lake | -158, 110 | -2.1 | Lake |
@@ -50,7 +50,7 @@ Each step depends on the ones before it. After changing one, redo or check those
 | 4. Waterfalls | `models/source/waterfall.py` | `Waterfall`, `HighWaterfall` |
 | 5. Cliffs, walls, cave, boulders | `models/source/rocks.py`, `cave.py` | `Rocks` |
 | 6. Bridges, fence, torches, logs | `models/source/wood.py` | `Wood` |
-| 6b. Props | `models/source/props.py`, `river_props.py`, `highland_props.py` | `ForestProps`, `RiverProps` and `HighlandProps` in `Wood` and `Rocks`, `Wood/MillWheel` |
+| 6b. Props | `models/source/props.py`, `river_props.py`, `highland_props.py`, `cliff_props.py` | `ForestProps`, `RiverProps` and `HighlandProps` in `Wood` and `Rocks`, `Wood/CliffProps`, `Wood/MillWheel` |
 | 7. Trees, then undergrowth | `TreePatch` nodes | `Trees`, `Undergrowth` |
 | 8. Shooting spots | `scenes/shooting_spot.tscn` | `Spots` |
 | 9. Checks | see below | |
@@ -160,7 +160,7 @@ Known and fine: two bridges, the stone arch standing on the path, and about 90 t
 ## What it costs
 Measured on a desktop in portrait, at all 17 spots:
 
-- 58 to 231 draw calls. The most are at Hillside, 231, and Bridge, 215. The aim is to stay below about 200. The props of the Forest set add 6 at Bridge and 11 at Glade, those of the River set 2 to 5 at its own spots and 3 at Bridge, those of the Highlands set 1 or 2 at six spots.
+- 58 to 231 draw calls. The most are at Hillside, 231, and Bridge, 216. The aim is to stay below about 200. The props of the Forest set add 6 at Bridge and 11 at Glade, those of the River set 2 to 5 at its own spots and 3 at Bridge, those of the Highlands set 1 to 3 at five spots, those of the Cliffs set 1 to 3 at seven.
 - That is facing the target. Turning around takes up to 334 draw calls and 162,000 triangles, at the outer spots when they look across the whole forest.
 - 45,000 to 118,000 triangles.
 - Everything is planted in about 0.2 s when the level loads.

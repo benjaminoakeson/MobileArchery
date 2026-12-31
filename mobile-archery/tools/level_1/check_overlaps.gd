@@ -7,9 +7,9 @@ const KINDS: Array[String] = ["Rocks", "Wood", "Trees", "Undergrowth"]
 const WATERS: Array[String] = ["River", "UpperRiver", "Gorge", "HighStream"]
 const CELL := 4.0
 ## These may stand on the path, have air below them, or be in the water.
-const ON_PATH_ALLOWED: Array[String] = ["ootbridge", "Cliff", "Wall", "Cave", "Torch"]
+const ON_PATH_ALLOWED: Array[String] = ["ootbridge", "Cliffs", "CliffFence", "Wall", "Cave", "Torch", "Gate", "Crane"]
 const IN_AIR_ALLOWED: Array[String] = ["ootbridge", "Cave", "Fence", "Arch", "Props", "MillWheel"]
-const IN_WATER_ALLOWED: Array[String] = ["ootbridge", "Rowboat", "MillWheel"]
+const IN_WATER_ALLOWED: Array[String] = ["ootbridge", "RopeBridge", "Rowboat", "MillWheel"]
 ## Everything with the same one of these in its path belongs together, so its wood may touch its stone.
 const BUILDINGS: Array[String] = ["Mill", "Shrine"]
 const IN_AIR_FROM := 0.06
