@@ -1,0 +1,152 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://models/props/pavilion.glb" id="1_4x48l"]
+[ext_resource type="PackedScene" path="res://models/props/tent.glb" id="2_sxq65"]
+[ext_resource type="PackedScene" path="res://models/props/campfire.glb" id="3_k4ahh"]
+[ext_resource type="PackedScene" path="res://models/props/bow_rack.glb" id="4_t3pnl"]
+[ext_resource type="PackedScene" path="res://models/props/camp_supplies.glb" id="5_1ges5"]
+[ext_resource type="PackedScene" path="res://models/props/hunting_stand.glb" id="6_t04lt"]
+[ext_resource type="PackedScene" path="res://models/props/straw_dummy.glb" id="7_ubwml"]
+[ext_resource type="Shader" path="res://shaders/flame.gdshader" id="8_mjctf"]
+[ext_resource type="Shader" path="res://shaders/smoke.gdshader" id="9_gd160"]
+[ext_resource type="Script" path="res://scripts/level/path_row.gd" id="10_nuenn"]
+[ext_resource type="PackedScene" path="res://models/plants/fence.glb" id="11_cn30w"]
+[ext_resource type="PackedScene" path="res://models/props/log_stack.glb" id="12_isrqw"]
+[ext_resource type="PackedScene" path="res://models/props/chopping_block.glb" id="13_io2wd"]
+[ext_resource type="PackedScene" path="res://models/props/sawhorse.glb" id="14_b65tq"]
+[ext_resource type="PackedScene" path="res://models/props/handcart.glb" id="15_dhgm4"]
+[ext_resource type="PackedScene" path="res://models/props/lantern_post.glb" id="16_pqydr"]
+[ext_resource type="PackedScene" path="res://models/props/toll_box.glb" id="17_4vx88"]
+[ext_resource type="PackedScene" path="res://models/props/signpost.glb" id="18_tmx75"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_q0iuv"]
+shader = ExtResource("8_mjctf")
+
+[sub_resource type="QuadMesh" id="QuadMesh_xgh3r"]
+material = SubResource("ShaderMaterial_q0iuv")
+size = Vector2(0.75, 0.95)
+center_offset = Vector3(0, 0.475, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dxk2w"]
+shader = ExtResource("9_gd160")
+
+[sub_resource type="QuadMesh" id="QuadMesh_u4a5i"]
+material = SubResource("ShaderMaterial_dxk2w")
+size = Vector2(2.2, 5.4)
+center_offset = Vector3(0, 2.7, 0)
+
+[sub_resource type="Curve3D" id="Curve3D_7yyof"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -51.2, 1.7988937, -14.8, 0, 0, 0, 0, 0, 0, -51.05, 1.4647428, -17.8, 0, 0, 0, 0, 0, 0, -51.1, 0.9732109, -20.8, 0, 0, 0, 0, 0, 0, -51.2, 0.58712995, -23.8, 0, 0, 0, 0, 0, 0, -51.4, 0.45192364, -26.8, 0, 0, 0, 0, 0, 0, -51.7, 0.40619183, -29.8),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0)
+}
+point_count = 6
+
+[node name="ForestProps" type="Node3D" unique_id=451085587]
+
+[node name="Glade" type="Node3D" parent="." unique_id=41332376]
+
+[node name="Pavilion" parent="Glade" unique_id=2091852860 instance=ExtResource("1_4x48l")]
+transform = Transform3D(0.9368787, 0.08537502, 0.3390714, -0.09060269, 0.99588704, -0.00041329674, -0.33771208, -0.030333573, 0.94076055, -56.6, 1.6005573, -21.6)
+visibility_range_end = 100.0
+
+[node name="TentLeft" parent="Glade" unique_id=677100534 instance=ExtResource("2_sxq65")]
+transform = Transform3D(0.48759672, 0.24772206, 0.83718765, -0.13434261, 0.9687704, -0.20841298, -0.86267114, -0.010848487, 0.50564885, -60.2, 2.6367025, -18.6)
+visibility_range_end = 100.0
+
+[node name="TentRight" parent="Glade" unique_id=803637047 instance=ExtResource("2_sxq65")]
+transform = Transform3D(0.90214676, 0.12262829, -0.41363445, -0.027214255, 0.97301966, 0.22911166, 0.43057, -0.1954356, 0.8811438, -52.9, 1.0920506, -20.9)
+visibility_range_end = 100.0
+
+[node name="Campfire" parent="Glade" unique_id=1154171484 instance=ExtResource("3_k4ahh")]
+transform = Transform3D(0.8405488, 0.099422686, 0.53253436, -0.098302566, 0.9946877, -0.030545294, -0.53274226, -0.02667468, 0.845857, -56, 1.9111166, -16.6)
+visibility_range_end = 60.0
+
+[node name="BowRack" parent="Glade" unique_id=1331052126 instance=ExtResource("4_t3pnl")]
+transform = Transform3D(0.93942225, 0, 0.34276217, 0, 1, 0, -0.34276217, 0, 0.93942225, -52.7, 1.7006384, -16.4)
+visibility_range_end = 60.0
+
+[node name="Supplies" parent="Glade" unique_id=2023295094 instance=ExtResource("5_1ges5")]
+transform = Transform3D(-0.38521367, 0.07241092, -0.91998214, 0.025119202, 0.9973702, 0.06798418, 0.9224855, 0.0030792179, -0.38601953, -39.8, 1.8816146, -0.4)
+visibility_range_end = 60.0
+
+[node name="HuntingStand" parent="Glade" unique_id=748133415 instance=ExtResource("6_t04lt")]
+transform = Transform3D(0.49452427, 0, 0.8691639, 0, 1, 0, -0.8691639, 0, 0.49452427, -75.2, 5.3726625, -12.2)
+visibility_range_end = 100.0
+
+[node name="DummyLeft" parent="Glade" unique_id=946205637 instance=ExtResource("7_ubwml")]
+transform = Transform3D(0.7128014, 0, 0.701366, 0, 1, 0, -0.701366, 0, 0.7128014, -64.4, 3.651858, -17.7)
+visibility_range_end = 60.0
+
+[node name="DummyRight" parent="Glade" unique_id=5823295 instance=ExtResource("7_ubwml")]
+transform = Transform3D(0.7424449, 0, 0.66990715, 0, 1, 0, -0.66990715, 0, 0.7424449, -62.7, 3.1657114, -19.4)
+visibility_range_end = 60.0
+
+[node name="Fire" type="Node3D" parent="Glade" unique_id=105750328]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -56, 1.9111166, -16.6)
+
+[node name="Flame" type="MeshInstance3D" parent="Glade/Fire" unique_id=765304997]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+cast_shadow = 0
+visibility_range_end = 60.0
+mesh = SubResource("QuadMesh_xgh3r")
+
+[node name="Smoke" type="MeshInstance3D" parent="Glade/Fire" unique_id=401234171]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+cast_shadow = 0
+visibility_range_end = 60.0
+mesh = SubResource("QuadMesh_u4a5i")
+
+[node name="FenceLine" type="Path3D" parent="Glade" unique_id=159651970]
+curve = SubResource("Curve3D_7yyof")
+
+[node name="Fence" type="Node3D" parent="Glade" unique_id=2119669963 node_paths=PackedStringArray("path")]
+script = ExtResource("10_nuenn")
+model = ExtResource("11_cn30w")
+path = NodePath("../FenceLine")
+
+[node name="Woodcutter" type="Node3D" parent="." unique_id=1497646457]
+
+[node name="LogStack" parent="Woodcutter" unique_id=1498579788 instance=ExtResource("12_isrqw")]
+transform = Transform3D(0.439984, -0.17807631, -0.88017213, 0.07482656, 0.98400253, -0.16167867, 0.89488274, 0.005275786, 0.4462702, 57, 3.5527396, -37.4)
+visibility_range_end = 60.0
+
+[node name="ChoppingBlock" parent="Woodcutter" unique_id=1520837791 instance=ExtResource("13_io2wd")]
+transform = Transform3D(0.39637706, -0.10093798, -0.91252226, -0.017244099, 0.992944, -0.11732418, 0.91792583, 0.06224023, 0.39183965, 52.8, 2.7913423, -33.8)
+visibility_range_end = 60.0
+
+[node name="Sawhorse" parent="Woodcutter" unique_id=1734484215 instance=ExtResource("14_b65tq")]
+transform = Transform3D(0.6717174, -0.1623314, -0.7228031, 0.11869566, 0.98667455, -0.11128664, 0.7312367, -0.011040415, 0.6820345, 54.6, 3.226468, -38.9)
+visibility_range_end = 60.0
+
+[node name="Handcart" parent="Woodcutter" unique_id=365941577 instance=ExtResource("15_dhgm4")]
+transform = Transform3D(0.9736978, -0.07040251, -0.21669358, 0.07892061, 0.9964019, 0.030899025, 0.21373853, -0.047187902, 0.97575057, 41.8, 1.4745142, -47.2)
+visibility_range_end = 60.0
+
+[node name="Bridge" type="Node3D" parent="." unique_id=195168523]
+
+[node name="LanternWestLeft" parent="Bridge" unique_id=1307914991 instance=ExtResource("16_pqydr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.2, 0.22066139, -45.9)
+visibility_range_end = 100.0
+
+[node name="LanternWestRight" parent="Bridge" unique_id=1615261460 instance=ExtResource("16_pqydr")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -32.2, 0.08987092, -39.1)
+visibility_range_end = 100.0
+
+[node name="LanternEastLeft" parent="Bridge" unique_id=779033203 instance=ExtResource("16_pqydr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.9, 0.068170704, -44.5)
+visibility_range_end = 100.0
+
+[node name="LanternEastRight" parent="Bridge" unique_id=80626215 instance=ExtResource("16_pqydr")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -16.3, 0.10323456, -39.6)
+visibility_range_end = 100.0
+
+[node name="TollBox" parent="Bridge" unique_id=404307884 instance=ExtResource("17_4vx88")]
+transform = Transform3D(-0.7727263, 0, -0.63473946, 0, 1, 0, 0.63473946, 0, -0.7727263, -33.7, 0.029957755, -39)
+visibility_range_end = 60.0
+
+[node name="Crossroads" type="Node3D" parent="." unique_id=1735889649]
+
+[node name="Signpost" parent="Crossroads" unique_id=580584027 instance=ExtResource("18_tmx75")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, -0.05935679, -17)
+visibility_range_end = 100.0

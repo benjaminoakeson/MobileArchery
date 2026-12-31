@@ -8,7 +8,7 @@ const WATERS: Array[String] = ["River", "UpperRiver", "Gorge", "HighStream"]
 const CELL := 4.0
 ## These may stand on the path, or have air below them.
 const ON_PATH_ALLOWED: Array[String] = ["ootbridge", "Cliff", "Wall", "Cave", "Torch"]
-const IN_AIR_ALLOWED: Array[String] = ["ootbridge", "Cave", "Fence", "Arch"]
+const IN_AIR_ALLOWED: Array[String] = ["ootbridge", "Cave", "Fence", "Arch", "Props"]
 const IN_AIR_FROM := 0.06
 
 

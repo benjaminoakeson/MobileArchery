@@ -184,9 +184,8 @@ def torch(wood):
 WOOD = {"log_1": log_1, "log_2": log_2, "stump_1": stump, "footbridge": footbridge, "fence": fence, "torch": torch}
 
 
-def build(name):
-    wood = Wood(name)
-    WOOD[name](wood)
+def build(name, wood):
+    """Joins the blocks into one object."""
     mesh = bpy.data.meshes.new(name)
     mesh.from_pydata(wood.verts, [], wood.faces)
     corners = [loop.vertex_index for loop in mesh.loops]
@@ -203,14 +202,17 @@ def build(name):
     return bpy.data.objects.new(name, mesh), wood.count, sum(len(f) - 2 for f in wood.faces), inward
 
 
-arguments = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-bpy.ops.wm.read_factory_settings(use_empty=True)
-bpy.context.preferences.filepaths.save_version = 0
-OUTPUT.mkdir(exist_ok=True)
-for row, chosen in enumerate(arguments or WOOD):
-    wood_object, block_count, triangles, inward = build(chosen)
-    export(wood_object, OUTPUT / f"{chosen}.glb")
-    print("WOOD", chosen, "BLOCKS", block_count, "TRIANGLES", triangles, "FACING INWARD", inward)
-    wood_object.location = (0, row * 4, 0)
-if not arguments:
-    bpy.ops.wm.save_as_mainfile(filepath=str(HERE / "wood.blend"), compress=True)
+if __name__ == "__main__":
+    arguments = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    bpy.context.preferences.filepaths.save_version = 0
+    OUTPUT.mkdir(exist_ok=True)
+    for row, chosen in enumerate(arguments or WOOD):
+        pieces = Wood(chosen)
+        WOOD[chosen](pieces)
+        wood_object, block_count, triangles, inward = build(chosen, pieces)
+        export(wood_object, OUTPUT / f"{chosen}.glb")
+        print("WOOD", chosen, "BLOCKS", block_count, "TRIANGLES", triangles, "FACING INWARD", inward)
+        wood_object.location = (0, row * 4, 0)
+    if not arguments:
+        bpy.ops.wm.save_as_mainfile(filepath=str(HERE / "wood.blend"), compress=True)

@@ -102,6 +102,9 @@
 [ext_resource type="PackedScene" path="res://scenes/arrow_front.tscn" id="n54"]
 [ext_resource type="PackedScene" path="res://scenes/arrow_back.tscn" id="n55"]
 [ext_resource type="PackedScene" path="res://scenes/arrow_dropped.tscn" id="n56"]
+[ext_resource type="PackedScene" path="res://scenes/levels/world_1/level_1_forest_props.tscn" id="forest_props"]
+[ext_resource type="PackedScene" path="res://models/props/fire_ring.glb" id="fire_ring"]
+[ext_resource type="PackedScene" path="res://models/props/milestone.glb" id="milestone"]
 
 [sub_resource type="Sky" id="Sky_gt1ig"]
 sky_material = ExtResource("8_1dnv2")
@@ -904,6 +907,20 @@ visibility_range_end = 110.0
 transform = Transform3D(-1.57569, 0, 0.277837, 0, 1.6, 0, -0.277837, 0, -1.57569, -20, 19.5326, -141)
 visibility_range_end = 110.0
 
+[node name="ForestProps" type="Node3D" parent="Rocks"]
+
+[node name="CampFireRing" parent="Rocks/ForestProps" instance=ExtResource("fire_ring")]
+transform = Transform3D(0.84055, 0.09942, 0.53253, -0.0983, 0.99469, -0.03055, -0.53274, -0.02667, 0.84586, -56.0, 1.89112, -16.6)
+visibility_range_end = 60.0
+
+[node name="CrossroadsMilestone" parent="Rocks/ForestProps" instance=ExtResource("milestone")]
+transform = Transform3D(0.65415, 0.0, 0.75636, 0.0, 1.0, 0.0, -0.75636, 0.0, 0.65415, 26.3, -0.06803, -6.2)
+visibility_range_end = 60.0
+
+[node name="BridgeMilestone" parent="Rocks/ForestProps" instance=ExtResource("milestone")]
+transform = Transform3D(0.81697, 0.0, 0.57668, 0.0, 1.0, 0.0, -0.57668, 0.0, 0.81697, -42.6, 0.1359, -44.9)
+visibility_range_end = 60.0
+
 [node name="OuterRocks" type="Node3D" parent="Rocks" unique_id=751138718 node_paths=PackedStringArray("ground", "spots")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -48)
 script = ExtResource("n15")
@@ -1018,7 +1035,7 @@ tile_size = 75.0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -25)
 script = ExtResource("n15")
 trees = Array[PackedScene]([ExtResource("n24"), ExtResource("n26")])
-count = 14
+count = 12
 layout_seed = 13
 size = Vector2(150, 140)
 spacing = 16.0
@@ -1056,6 +1073,8 @@ from = 37.3
 to = 147.1
 offset = -2.7
 ground = NodePath("../../Ground")
+
+[node name="ForestProps" parent="Wood" instance=ExtResource("forest_props")]
 
 [node name="Torches" type="Node3D" parent="Wood" unique_id=561697407]
 
@@ -1098,7 +1117,7 @@ view_distance = 150.0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -20)
 script = ExtResource("n15")
 trees = Array[PackedScene]([ExtResource("n28"), ExtResource("n29")])
-count = 165
+count = 164
 size = Vector2(230, 170)
 spacing = 5.5
 ground = NodePath("../../Ground")
@@ -1379,7 +1398,7 @@ surface = NodePath("..")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -24)
 script = ExtResource("n15")
 trees = Array[PackedScene]([ExtResource("n37")])
-count = 1823
+count = 1819
 layout_seed = 21
 size = Vector2(150, 150)
 spacing = 1.1
@@ -1403,7 +1422,7 @@ view_distance = 48.0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -24)
 script = ExtResource("n15")
 trees = Array[PackedScene]([ExtResource("n38")])
-count = 396
+count = 395
 layout_seed = 22
 size = Vector2(150, 150)
 spacing = 1.1
@@ -1473,7 +1492,7 @@ view_distance = 80.0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -24)
 script = ExtResource("n15")
 trees = Array[PackedScene]([ExtResource("n42"), ExtResource("n43")])
-count = 234
+count = 231
 layout_seed = 25
 size = Vector2(150, 150)
 spacing = 1.4
@@ -1564,7 +1583,7 @@ view_distance = 42.0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -24)
 script = ExtResource("n15")
 trees = Array[PackedScene]([ExtResource("n47")])
-count = 81
+count = 80
 layout_seed = 29
 size = Vector2(150, 150)
 spacing = 1.2
@@ -1606,7 +1625,7 @@ view_distance = 28.0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -24)
 script = ExtResource("n15")
 trees = Array[PackedScene]([ExtResource("n49"), ExtResource("n50")])
-count = 123
+count = 121
 layout_seed = 31
 size = Vector2(150, 150)
 spacing = 3.0

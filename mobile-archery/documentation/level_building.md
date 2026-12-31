@@ -61,6 +61,18 @@ Cliffs face +Z and reach 2.5 m into the ground. Place them side by side in front
 
 Moving the path moves the plants and the fence, but not the trail painted on the ground. Paint dirt all along it, also over bare rock: that's what keeps trees and stones off the trail.
 
+## Props
+Tents, carts, lanterns, signs and other things people left are in `models/props`, made by `models/source/props.py`. Those of the Forest set are in `scenes/levels/world_1/level_1_forest_props.tscn`, one group per place.
+
+- **Wood, cloth, straw and metal** go below `Wood`, where arrows stick in them. **Stone** goes below `Rocks` (`Rocks/ForestProps`), where arrows glance off or break.
+- Plants keep out of props by themselves. Then lower the `Count` of the patches, as `run.sh planting compare` says, or new plants show up elsewhere.
+- **Keep the way of curved shots free too.** The bow that bends the most swings out to the side by 0.0085 x distance², halfway to the target: 2.7 m at ForestTrail, 7.7 m at Glade.
+- **Look at them from the player's spot,** and from the replay camera, which looks back past the player. Boulders and trees easily hide them.
+- Every prop is a draw call. `Visibility Range End` hides small ones from 60 m and large ones from 100 m.
+- The front of a prop faces +Z. Tents and carts lean with the slope, posts stand upright.
+- The arms of the signpost point to where the paths of the crossroads go, so don't turn it.
+- Cloth moves where the alpha of its vertex color is above 0. That is only visual, arrows hit it where it hangs still.
+
 ## The cave
 The cave in level 1 is made to fit. Its rocks stand in a trench in the ground, built by `models/source/cave.py`, which holds the line it follows. The three parts all sit at the position of the `Cave` node, so only move them together with the ground.
 
